@@ -128,6 +128,18 @@ function parse(code: string) {
   return { syntaxErrors, statements, nodeKinds, identifiers, outputText }
 }
 
+/** Finds lines in JSDoc blocks which don't start with ` *` after the indentation */
+function getMalformedJsDocLines(code: string) {
+  const scanner = ts.createScanner(ts.ScriptTarget.Latest, false, ts.LanguageVariant.Standard, code)
+  const malformed: string[] = []
+  for (let token = scanner.scan(); token !== ts.SyntaxKind.EndOfFileToken; token = scanner.scan()) {
+    if (token !== ts.SyntaxKind.MultiLineCommentTrivia || !scanner.getTokenText().startsWith('/**')) continue
+    const [, ...lines] = scanner.getTokenText().split('\n')
+    malformed.push(...lines.filter((line) => !/^(?: {2})* \*/.test(line)))
+  }
+  return malformed
+}
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /** Runs a generated client with its imports stubbed */
 function load(outputText: string) {
@@ -148,7 +160,11 @@ describe.each(optionCombinations)('When generating a $mode client from a hostile
   const benign = parse(generateClient(buildSpec(' x'), options))
 
   test.each(payloads.map((payload) => [JSON.stringify(payload), payload]))('%s cannot inject code', (_, payload) => {
-    const hostile = parse(generateClient(buildSpec(payload), options))
+    const code = generateClient(buildSpec(payload), options)
+    const hostile = parse(code)
+
+    expect(code).not.toMatch(/[\r\u2028\u2029]/)
+    expect(getMalformedJsDocLines(code)).toEqual([])
 
     expect(hostile.syntaxErrors).toEqual([])
     expect(hostile.identifiers).not.toContain('pwned')
@@ -234,8 +250,43 @@ describe.each(optionCombinations)('When generating a $mode client from a hostile
   })
 })
 
-test('On complete actions, which are emitted as code, are restricted by the spec validation', () => {
+describe.each(optionCombinations)(
+  'When generating a $mode client from an unvalidated spec with preserveNames $preserveNames',
+  (options) => {
+    const hostileAction = 'NoOpOC} = (globalThis.pwned = 1, {}) as any as {x: OnApplicationComplete.NoOp' as 'NoOp'
+
+    test.each<[string, (spec: Arc56Contract) => void]>([
+      ['methods.actions.call', (spec) => spec.methods[0].actions.call.push(hostileAction)],
+      ['methods.actions.create', (spec) => spec.methods[0].actions.create.push(hostileAction)],
+      ['bareActions.call', (spec) => spec.bareActions.call.push(hostileAction)],
+      ['bareActions.create', (spec) => spec.bareActions.create.push(hostileAction)],
+    ])('an unknown on-complete action in %s is rejected', (_, inject) => {
+      const spec = buildSpec('')
+      inject(spec)
+      expect(() => generateClient(spec, options)).toThrow('Unknown on-complete action "NoOpOC}')
+    })
+
+    // Types are only ever emitted via the parsed ABI type
+    const hostileType = 'uint64; pwned()'
+    test.each<[string, (spec: Arc56Contract) => void]>([
+      ['an argument', (spec) => (spec.methods[0].args[0].type = hostileType)],
+      ['an argument struct', (spec) => (spec.methods[0].args[0].struct = hostileType)],
+      ['a return value', (spec) => (spec.methods[0].returns.type = hostileType)],
+      ['a return value struct', (spec) => (spec.methods[0].returns.struct = hostileType)],
+      ['a struct field', (spec) => (spec.structs.struct[0].type = hostileType)],
+      ['a state key', (spec) => (spec.state.keys.global.globalKey.valueType = hostileType)],
+      ['map keys', (spec) => (spec.state.maps.box.boxMap.keyType = hostileType)],
+      ['map values', (spec) => (spec.state.maps.box.boxMap.valueType = hostileType)],
+    ])('an invalid type for %s is rejected', (_, inject) => {
+      const spec = buildSpec('')
+      inject(spec)
+      expect(() => generateClient(spec, options)).toThrow('; pwned()')
+    })
+  },
+)
+
+test('An invalid type for a template variable is rejected', () => {
   const spec = buildSpec('')
-  spec.methods[0].actions.call = ['NoOp; pwned()' as 'NoOp']
-  expect(() => validateApplicationJson(spec, 'spec.json')).toThrow('Could not parse spec.json as ARC-56')
+  spec.templateVariables!.template.type = 'uint64; pwned()'
+  expect(() => generateClient(spec, { mode: 'full', preserveNames: false })).toThrow('; pwned()')
 })
