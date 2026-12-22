@@ -87,10 +87,10 @@ export type VotingRoundArgs = {
    * The object representation of the arguments for each method
    */
   obj: {
-    'get_preconditions(byte[])(uint64,uint64,uint64,uint64)': {
+    "get_preconditions(byte[])(uint64,uint64,uint64,uint64)": {
       signature: Uint8Array
     }
-    'create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void': {
+    "create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void": {
       vote_id: string
       snapshot_public_key: Uint8Array
       metadata_ipfs_cid: string
@@ -100,11 +100,11 @@ export type VotingRoundArgs = {
       quorum: bigint | number
       nft_image_url: string
     }
-    'bootstrap(pay)void': {
+    "bootstrap(pay)void": {
       fund_min_bal_req: AppMethodCallTransactionArgument
     }
-    'close()void': Record<string, never>
-    'vote(pay,byte[],uint8[])void': {
+    "close()void": Record<string, never>
+    "vote(pay,byte[],uint8[])void": {
       fund_min_bal_req: AppMethodCallTransactionArgument
       signature: Uint8Array
       answer_ids: bigint[] | number[]
@@ -114,11 +114,11 @@ export type VotingRoundArgs = {
    * The tuple representation of the arguments for each method
    */
   tuple: {
-    'get_preconditions(byte[])(uint64,uint64,uint64,uint64)': [signature: Uint8Array]
-    'create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void': [vote_id: string, snapshot_public_key: Uint8Array, metadata_ipfs_cid: string, start_time: bigint | number, end_time: bigint | number, option_counts: bigint[] | number[], quorum: bigint | number, nft_image_url: string]
-    'bootstrap(pay)void': [fund_min_bal_req: AppMethodCallTransactionArgument]
-    'close()void': []
-    'vote(pay,byte[],uint8[])void': [fund_min_bal_req: AppMethodCallTransactionArgument, signature: Uint8Array, answer_ids: bigint[] | number[]]
+    "get_preconditions(byte[])(uint64,uint64,uint64,uint64)": [signature: Uint8Array]
+    "create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void": [vote_id: string, snapshot_public_key: Uint8Array, metadata_ipfs_cid: string, start_time: bigint | number, end_time: bigint | number, option_counts: bigint[] | number[], quorum: bigint | number, nft_image_url: string]
+    "bootstrap(pay)void": [fund_min_bal_req: AppMethodCallTransactionArgument]
+    "close()void": []
+    "vote(pay,byte[],uint8[])void": [fund_min_bal_req: AppMethodCallTransactionArgument, signature: Uint8Array, answer_ids: bigint[] | number[]]
   }
 }
 
@@ -126,11 +126,11 @@ export type VotingRoundArgs = {
  * The return type for each method
  */
 export type VotingRoundReturns = {
-  'get_preconditions(byte[])(uint64,uint64,uint64,uint64)': VotingPreconditions
-  'create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void': void
-  'bootstrap(pay)void': void
-  'close()void': void
-  'vote(pay,byte[],uint8[])void': void
+  "get_preconditions(byte[])(uint64,uint64,uint64,uint64)": VotingPreconditions
+  "create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void": void
+  "bootstrap(pay)void": void
+  "close()void": void
+  "vote(pay,byte[],uint8[])void": void
 }
 
 /**
@@ -141,30 +141,30 @@ export type VotingRoundTypes = {
    * Maps method signatures / names to their argument and return types.
    */
   methods:
-    & Record<'get_preconditions(byte[])(uint64,uint64,uint64,uint64)' | 'get_preconditions', {
-      argsObj: VotingRoundArgs['obj']['get_preconditions(byte[])(uint64,uint64,uint64,uint64)']
-      argsTuple: VotingRoundArgs['tuple']['get_preconditions(byte[])(uint64,uint64,uint64,uint64)']
-      returns: VotingRoundReturns['get_preconditions(byte[])(uint64,uint64,uint64,uint64)']
+    & Record<"get_preconditions(byte[])(uint64,uint64,uint64,uint64)" | "get_preconditions", {
+      argsObj: VotingRoundArgs['obj']["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"]
+      argsTuple: VotingRoundArgs['tuple']["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"]
+      returns: VotingRoundReturns["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"]
     }>
-    & Record<'create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void' | 'create', {
-      argsObj: VotingRoundArgs['obj']['create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void']
-      argsTuple: VotingRoundArgs['tuple']['create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void']
-      returns: VotingRoundReturns['create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void']
+    & Record<"create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void" | "create", {
+      argsObj: VotingRoundArgs['obj']["create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void"]
+      argsTuple: VotingRoundArgs['tuple']["create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void"]
+      returns: VotingRoundReturns["create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void"]
     }>
-    & Record<'bootstrap(pay)void' | 'bootstrap', {
-      argsObj: VotingRoundArgs['obj']['bootstrap(pay)void']
-      argsTuple: VotingRoundArgs['tuple']['bootstrap(pay)void']
-      returns: VotingRoundReturns['bootstrap(pay)void']
+    & Record<"bootstrap(pay)void" | "bootstrap", {
+      argsObj: VotingRoundArgs['obj']["bootstrap(pay)void"]
+      argsTuple: VotingRoundArgs['tuple']["bootstrap(pay)void"]
+      returns: VotingRoundReturns["bootstrap(pay)void"]
     }>
-    & Record<'close()void' | 'close', {
-      argsObj: VotingRoundArgs['obj']['close()void']
-      argsTuple: VotingRoundArgs['tuple']['close()void']
-      returns: VotingRoundReturns['close()void']
+    & Record<"close()void" | "close", {
+      argsObj: VotingRoundArgs['obj']["close()void"]
+      argsTuple: VotingRoundArgs['tuple']["close()void"]
+      returns: VotingRoundReturns["close()void"]
     }>
-    & Record<'vote(pay,byte[],uint8[])void' | 'vote', {
-      argsObj: VotingRoundArgs['obj']['vote(pay,byte[],uint8[])void']
-      argsTuple: VotingRoundArgs['tuple']['vote(pay,byte[],uint8[])void']
-      returns: VotingRoundReturns['vote(pay,byte[],uint8[])void']
+    & Record<"vote(pay,byte[],uint8[])void" | "vote", {
+      argsObj: VotingRoundArgs['obj']["vote(pay,byte[],uint8[])void"]
+      argsTuple: VotingRoundArgs['tuple']["vote(pay,byte[],uint8[])void"]
+      returns: VotingRoundReturns["vote(pay,byte[],uint8[])void"]
     }>
   /**
    * Defines the shape of the state of the application.
@@ -267,8 +267,8 @@ export type GlobalKeysState = VotingRoundTypes['state']['global']['keys']
  * Defines supported create method params for this smart contract
  */
 export type VotingRoundCreateCallParams =
-  | Expand<CallParams<VotingRoundArgs['obj']['create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void'] | VotingRoundArgs['tuple']['create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void']> & {method: 'create'} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
-  | Expand<CallParams<VotingRoundArgs['obj']['create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void'] | VotingRoundArgs['tuple']['create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void']> & {method: 'create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void'} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
+  | Expand<CallParams<VotingRoundArgs['obj']["create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void"] | VotingRoundArgs['tuple']["create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void"]> & {method: "create"} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
+  | Expand<CallParams<VotingRoundArgs['obj']["create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void"] | VotingRoundArgs['tuple']["create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void"]> & {method: "create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void"} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
 /**
  * Defines supported delete method params for this smart contract
  */
@@ -300,8 +300,8 @@ export abstract class VotingRoundParamsFactory {
     return {
       _resolveByMethod<TParams extends VotingRoundCreateCallParams & {method: string}>(params: TParams) {
         switch(params.method) {
-          case 'create':
-          case 'create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void':
+          case "create":
+          case "create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void":
             return VotingRoundParamsFactory.create.create(params)
         }
         throw new Error(`Unknown ' + verb + ' method`)
@@ -313,10 +313,10 @@ export abstract class VotingRoundParamsFactory {
        * @param params Parameters for the call
        * @returns An `AppClientMethodCallParams` object for the call
        */
-      create(params: CallParams<VotingRoundArgs['obj']['create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void'] | VotingRoundArgs['tuple']['create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void']> & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC}): AppClientMethodCallParams & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC} {
+      create(params: CallParams<VotingRoundArgs['obj']["create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void"] | VotingRoundArgs['tuple']["create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void"]> & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC}): AppClientMethodCallParams & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC} {
         return {
           ...params,
-          method: 'create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void' as const,
+          method: "create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void" as const,
           args: Array.isArray(params.args) ? params.args : [params.args.vote_id, params.args.snapshot_public_key, params.args.metadata_ipfs_cid, params.args.start_time, params.args.end_time, params.args.option_counts, params.args.quorum, params.args.nft_image_url],
         }
       },
@@ -329,10 +329,10 @@ export abstract class VotingRoundParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static get_preconditions(params: CallParams<VotingRoundArgs['obj']['get_preconditions(byte[])(uint64,uint64,uint64,uint64)'] | VotingRoundArgs['tuple']['get_preconditions(byte[])(uint64,uint64,uint64,uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static get_preconditions(params: CallParams<VotingRoundArgs['obj']["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"] | VotingRoundArgs['tuple']["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'get_preconditions(byte[])(uint64,uint64,uint64,uint64)' as const,
+      method: "get_preconditions(byte[])(uint64,uint64,uint64,uint64)" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.signature],
     }
   }
@@ -342,10 +342,10 @@ export abstract class VotingRoundParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static bootstrap(params: CallParams<VotingRoundArgs['obj']['bootstrap(pay)void'] | VotingRoundArgs['tuple']['bootstrap(pay)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static bootstrap(params: CallParams<VotingRoundArgs['obj']["bootstrap(pay)void"] | VotingRoundArgs['tuple']["bootstrap(pay)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'bootstrap(pay)void' as const,
+      method: "bootstrap(pay)void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.fund_min_bal_req],
     }
   }
@@ -355,10 +355,10 @@ export abstract class VotingRoundParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static close(params: CallParams<VotingRoundArgs['obj']['close()void'] | VotingRoundArgs['tuple']['close()void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static close(params: CallParams<VotingRoundArgs['obj']["close()void"] | VotingRoundArgs['tuple']["close()void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'close()void' as const,
+      method: "close()void" as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -368,10 +368,10 @@ export abstract class VotingRoundParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static vote(params: CallParams<VotingRoundArgs['obj']['vote(pay,byte[],uint8[])void'] | VotingRoundArgs['tuple']['vote(pay,byte[],uint8[])void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static vote(params: CallParams<VotingRoundArgs['obj']["vote(pay,byte[],uint8[])void"] | VotingRoundArgs['tuple']["vote(pay,byte[],uint8[])void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'vote(pay,byte[],uint8[])void' as const,
+      method: "vote(pay,byte[],uint8[])void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.fund_min_bal_req, params.args.signature, params.args.answer_ids],
     }
   }
@@ -468,7 +468,7 @@ export class VotingRoundFactory {
        * @param params The params for the smart contract call
        * @returns The create params
        */
-      create: (params: CallParams<VotingRoundArgs['obj']['create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void'] | VotingRoundArgs['tuple']['create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void']> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+      create: (params: CallParams<VotingRoundArgs['obj']["create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void"] | VotingRoundArgs['tuple']["create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void"]> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
         return this.appFactory.params.create(VotingRoundParamsFactory.create.create(params))
       },
     },
@@ -504,7 +504,7 @@ export class VotingRoundFactory {
        * @param params The params for the smart contract call
        * @returns The create transaction
        */
-      create: (params: CallParams<VotingRoundArgs['obj']['create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void'] | VotingRoundArgs['tuple']['create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void']> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+      create: (params: CallParams<VotingRoundArgs['obj']["create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void"] | VotingRoundArgs['tuple']["create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void"]> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
         return this.appFactory.createTransaction.create(VotingRoundParamsFactory.create.create(params))
       },
     },
@@ -525,9 +525,9 @@ export class VotingRoundFactory {
        * @param params The params for the smart contract call
        * @returns The create result
        */
-      create: async (params: CallParams<VotingRoundArgs['obj']['create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void'] | VotingRoundArgs['tuple']['create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void']> & AppClientCompilationParams & CreateSchema & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+      create: async (params: CallParams<VotingRoundArgs['obj']["create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void"] | VotingRoundArgs['tuple']["create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void"]> & AppClientCompilationParams & CreateSchema & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
         const result = await this.appFactory.send.create(VotingRoundParamsFactory.create.create(params))
-        return { result: { ...result.result, return: result.result.return as unknown as (undefined | VotingRoundReturns['create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void']) }, appClient: new VotingRoundClient(result.appClient) }
+        return { result: { ...result.result, return: result.result.return as unknown as (undefined | VotingRoundReturns["create(string,byte[],string,uint64,uint64,uint8[],uint64,string)void"]) }, appClient: new VotingRoundClient(result.appClient) }
       },
     },
 
@@ -654,7 +654,7 @@ export class VotingRoundClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    get_preconditions: (params: CallParams<VotingRoundArgs['obj']['get_preconditions(byte[])(uint64,uint64,uint64,uint64)'] | VotingRoundArgs['tuple']['get_preconditions(byte[])(uint64,uint64,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    get_preconditions: (params: CallParams<VotingRoundArgs['obj']["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"] | VotingRoundArgs['tuple']["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(VotingRoundParamsFactory.get_preconditions(params))
     },
 
@@ -664,7 +664,7 @@ export class VotingRoundClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    bootstrap: (params: CallParams<VotingRoundArgs['obj']['bootstrap(pay)void'] | VotingRoundArgs['tuple']['bootstrap(pay)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    bootstrap: (params: CallParams<VotingRoundArgs['obj']["bootstrap(pay)void"] | VotingRoundArgs['tuple']["bootstrap(pay)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(VotingRoundParamsFactory.bootstrap(params))
     },
 
@@ -674,7 +674,7 @@ export class VotingRoundClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    close: (params: CallParams<VotingRoundArgs['obj']['close()void'] | VotingRoundArgs['tuple']['close()void']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    close: (params: CallParams<VotingRoundArgs['obj']["close()void"] | VotingRoundArgs['tuple']["close()void"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.params.call(VotingRoundParamsFactory.close(params))
     },
 
@@ -684,7 +684,7 @@ export class VotingRoundClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    vote: (params: CallParams<VotingRoundArgs['obj']['vote(pay,byte[],uint8[])void'] | VotingRoundArgs['tuple']['vote(pay,byte[],uint8[])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    vote: (params: CallParams<VotingRoundArgs['obj']["vote(pay,byte[],uint8[])void"] | VotingRoundArgs['tuple']["vote(pay,byte[],uint8[])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(VotingRoundParamsFactory.vote(params))
     },
 
@@ -727,7 +727,7 @@ export class VotingRoundClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    get_preconditions: (params: CallParams<VotingRoundArgs['obj']['get_preconditions(byte[])(uint64,uint64,uint64,uint64)'] | VotingRoundArgs['tuple']['get_preconditions(byte[])(uint64,uint64,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    get_preconditions: (params: CallParams<VotingRoundArgs['obj']["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"] | VotingRoundArgs['tuple']["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(VotingRoundParamsFactory.get_preconditions(params))
     },
 
@@ -737,7 +737,7 @@ export class VotingRoundClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    bootstrap: (params: CallParams<VotingRoundArgs['obj']['bootstrap(pay)void'] | VotingRoundArgs['tuple']['bootstrap(pay)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    bootstrap: (params: CallParams<VotingRoundArgs['obj']["bootstrap(pay)void"] | VotingRoundArgs['tuple']["bootstrap(pay)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(VotingRoundParamsFactory.bootstrap(params))
     },
 
@@ -747,7 +747,7 @@ export class VotingRoundClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    close: (params: CallParams<VotingRoundArgs['obj']['close()void'] | VotingRoundArgs['tuple']['close()void']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    close: (params: CallParams<VotingRoundArgs['obj']["close()void"] | VotingRoundArgs['tuple']["close()void"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.createTransaction.call(VotingRoundParamsFactory.close(params))
     },
 
@@ -757,7 +757,7 @@ export class VotingRoundClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    vote: (params: CallParams<VotingRoundArgs['obj']['vote(pay,byte[],uint8[])void'] | VotingRoundArgs['tuple']['vote(pay,byte[],uint8[])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    vote: (params: CallParams<VotingRoundArgs['obj']["vote(pay,byte[],uint8[])void"] | VotingRoundArgs['tuple']["vote(pay,byte[],uint8[])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(VotingRoundParamsFactory.vote(params))
     },
 
@@ -800,9 +800,9 @@ export class VotingRoundClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    get_preconditions: async (params: CallParams<VotingRoundArgs['obj']['get_preconditions(byte[])(uint64,uint64,uint64,uint64)'] | VotingRoundArgs['tuple']['get_preconditions(byte[])(uint64,uint64,uint64,uint64)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    get_preconditions: async (params: CallParams<VotingRoundArgs['obj']["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"] | VotingRoundArgs['tuple']["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(VotingRoundParamsFactory.get_preconditions(params))
-      return {...result, return: result.return as unknown as (undefined | VotingRoundReturns['get_preconditions(byte[])(uint64,uint64,uint64,uint64)'])}
+      return {...result, return: result.return as unknown as (undefined | VotingRoundReturns["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"])}
     },
 
     /**
@@ -811,9 +811,9 @@ export class VotingRoundClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    bootstrap: async (params: CallParams<VotingRoundArgs['obj']['bootstrap(pay)void'] | VotingRoundArgs['tuple']['bootstrap(pay)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    bootstrap: async (params: CallParams<VotingRoundArgs['obj']["bootstrap(pay)void"] | VotingRoundArgs['tuple']["bootstrap(pay)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(VotingRoundParamsFactory.bootstrap(params))
-      return {...result, return: result.return as unknown as (undefined | VotingRoundReturns['bootstrap(pay)void'])}
+      return {...result, return: result.return as unknown as (undefined | VotingRoundReturns["bootstrap(pay)void"])}
     },
 
     /**
@@ -822,9 +822,9 @@ export class VotingRoundClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    close: async (params: CallParams<VotingRoundArgs['obj']['close()void'] | VotingRoundArgs['tuple']['close()void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    close: async (params: CallParams<VotingRoundArgs['obj']["close()void"] | VotingRoundArgs['tuple']["close()void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       const result = await this.appClient.send.call(VotingRoundParamsFactory.close(params))
-      return {...result, return: result.return as unknown as (undefined | VotingRoundReturns['close()void'])}
+      return {...result, return: result.return as unknown as (undefined | VotingRoundReturns["close()void"])}
     },
 
     /**
@@ -833,9 +833,9 @@ export class VotingRoundClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    vote: async (params: CallParams<VotingRoundArgs['obj']['vote(pay,byte[],uint8[])void'] | VotingRoundArgs['tuple']['vote(pay,byte[],uint8[])void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    vote: async (params: CallParams<VotingRoundArgs['obj']["vote(pay,byte[],uint8[])void"] | VotingRoundArgs['tuple']["vote(pay,byte[],uint8[])void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(VotingRoundParamsFactory.vote(params))
-      return {...result, return: result.return as unknown as (undefined | VotingRoundReturns['vote(pay,byte[],uint8[])void'])}
+      return {...result, return: result.return as unknown as (undefined | VotingRoundReturns["vote(pay,byte[],uint8[])void"])}
     },
 
   }
@@ -858,9 +858,9 @@ export class VotingRoundClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async get_preconditions(params: CallParams<VotingRoundArgs['obj']['get_preconditions(byte[])(uint64,uint64,uint64,uint64)'] | VotingRoundArgs['tuple']['get_preconditions(byte[])(uint64,uint64,uint64,uint64)']>) {
+  async get_preconditions(params: CallParams<VotingRoundArgs['obj']["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"] | VotingRoundArgs['tuple']["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"]>) {
     const result = await this.appClient.send.call(VotingRoundParamsFactory.get_preconditions(params))
-    return result.return as unknown as VotingRoundReturns['get_preconditions(byte[])(uint64,uint64,uint64,uint64)']
+    return result.return as unknown as VotingRoundReturns["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"]
   }
 
   /**
@@ -956,15 +956,15 @@ export class VotingRoundClient {
       /**
        * Add a get_preconditions(byte[])(uint64,uint64,uint64,uint64) method call against the VotingRound contract
        */
-      get_preconditions(params: CallParams<VotingRoundArgs['obj']['get_preconditions(byte[])(uint64,uint64,uint64,uint64)'] | VotingRoundArgs['tuple']['get_preconditions(byte[])(uint64,uint64,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      get_preconditions(params: CallParams<VotingRoundArgs['obj']["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"] | VotingRoundArgs['tuple']["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.get_preconditions(params)))
-        resultMappers.push((v) => client.decodeReturnValue('get_preconditions(byte[])(uint64,uint64,uint64,uint64)', v))
+        resultMappers.push((v) => client.decodeReturnValue("get_preconditions(byte[])(uint64,uint64,uint64,uint64)", v))
         return this
       },
       /**
        * Add a bootstrap(pay)void method call against the VotingRound contract
        */
-      bootstrap(params: CallParams<VotingRoundArgs['obj']['bootstrap(pay)void'] | VotingRoundArgs['tuple']['bootstrap(pay)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      bootstrap(params: CallParams<VotingRoundArgs['obj']["bootstrap(pay)void"] | VotingRoundArgs['tuple']["bootstrap(pay)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.bootstrap(params)))
         resultMappers.push(undefined)
         return this
@@ -972,7 +972,7 @@ export class VotingRoundClient {
       /**
        * Add a close()void method call against the VotingRound contract
        */
-      close(params: CallParams<VotingRoundArgs['obj']['close()void'] | VotingRoundArgs['tuple']['close()void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      close(params: CallParams<VotingRoundArgs['obj']["close()void"] | VotingRoundArgs['tuple']["close()void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.close(params)))
         resultMappers.push(undefined)
         return this
@@ -980,7 +980,7 @@ export class VotingRoundClient {
       /**
        * Add a vote(pay,byte[],uint8[])void method call against the VotingRound contract
        */
-      vote(params: CallParams<VotingRoundArgs['obj']['vote(pay,byte[],uint8[])void'] | VotingRoundArgs['tuple']['vote(pay,byte[],uint8[])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      vote(params: CallParams<VotingRoundArgs['obj']["vote(pay,byte[],uint8[])void"] | VotingRoundArgs['tuple']["vote(pay,byte[],uint8[])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.vote(params)))
         resultMappers.push(undefined)
         return this
@@ -1035,7 +1035,7 @@ export type VotingRoundComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  get_preconditions(params?: CallParams<VotingRoundArgs['obj']['get_preconditions(byte[])(uint64,uint64,uint64,uint64)'] | VotingRoundArgs['tuple']['get_preconditions(byte[])(uint64,uint64,uint64,uint64)']>): VotingRoundComposer<[...TReturns, VotingRoundReturns['get_preconditions(byte[])(uint64,uint64,uint64,uint64)'] | undefined]>
+  get_preconditions(params?: CallParams<VotingRoundArgs['obj']["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"] | VotingRoundArgs['tuple']["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"]>): VotingRoundComposer<[...TReturns, VotingRoundReturns["get_preconditions(byte[])(uint64,uint64,uint64,uint64)"] | undefined]>
 
   /**
    * Calls the bootstrap(pay)void ABI method.
@@ -1044,7 +1044,7 @@ export type VotingRoundComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  bootstrap(params?: CallParams<VotingRoundArgs['obj']['bootstrap(pay)void'] | VotingRoundArgs['tuple']['bootstrap(pay)void']>): VotingRoundComposer<[...TReturns, VotingRoundReturns['bootstrap(pay)void'] | undefined]>
+  bootstrap(params?: CallParams<VotingRoundArgs['obj']["bootstrap(pay)void"] | VotingRoundArgs['tuple']["bootstrap(pay)void"]>): VotingRoundComposer<[...TReturns, VotingRoundReturns["bootstrap(pay)void"] | undefined]>
 
   /**
    * Calls the close()void ABI method.
@@ -1053,7 +1053,7 @@ export type VotingRoundComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  close(params?: CallParams<VotingRoundArgs['obj']['close()void'] | VotingRoundArgs['tuple']['close()void']>): VotingRoundComposer<[...TReturns, VotingRoundReturns['close()void'] | undefined]>
+  close(params?: CallParams<VotingRoundArgs['obj']["close()void"] | VotingRoundArgs['tuple']["close()void"]>): VotingRoundComposer<[...TReturns, VotingRoundReturns["close()void"] | undefined]>
 
   /**
    * Calls the vote(pay,byte[],uint8[])void ABI method.
@@ -1062,7 +1062,7 @@ export type VotingRoundComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  vote(params?: CallParams<VotingRoundArgs['obj']['vote(pay,byte[],uint8[])void'] | VotingRoundArgs['tuple']['vote(pay,byte[],uint8[])void']>): VotingRoundComposer<[...TReturns, VotingRoundReturns['vote(pay,byte[],uint8[])void'] | undefined]>
+  vote(params?: CallParams<VotingRoundArgs['obj']["vote(pay,byte[],uint8[])void"] | VotingRoundArgs['tuple']["vote(pay,byte[],uint8[])void"]>): VotingRoundComposer<[...TReturns, VotingRoundReturns["vote(pay,byte[],uint8[])void"] | undefined]>
 
   /**
    * Gets available delete methods

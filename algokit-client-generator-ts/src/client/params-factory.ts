@@ -2,7 +2,7 @@ import { DecIndent, DecIndentAndCloseBlock, DocumentParts, IncIndent, indent, js
 import { GeneratorContext } from './generator-context'
 import { BARE_CALL, MethodList } from './helpers/get-call-config-summary'
 import { getCreateOnCompleteOptions } from './deploy-types'
-import { Sanitizer } from '../util/sanitization'
+import { getPropertyName, Sanitizer } from '../util/sanitization'
 import { Method } from '@algorandfoundation/algokit-utils/types/app-arc56'
 import { ABIMethod } from 'algosdk'
 
@@ -77,11 +77,11 @@ function* operationMethod(
 
         const uniqueName = methodSignatureToUniqueName[methodSig]
         if (uniqueName !== methodSig) {
-          yield `case '${sanitizer.makeSafeStringTypeLiteral(uniqueName)}':`
+          yield `case ${sanitizer.makeSafeStringTypeLiteral(uniqueName)}:`
         }
-        yield `case '${sanitizer.makeSafeStringTypeLiteral(methodSig)}':`
+        yield `case ${sanitizer.makeSafeStringTypeLiteral(methodSig)}:`
         yield* indent(
-          `return ${ctx.name}ParamsFactory.${verb}${sanitizer.getSafeMemberAccessor(sanitizer.makeSafeMethodIdentifier(uniqueName))}(params)`,
+          `return ${ctx.name}ParamsFactory.${verb}${sanitizer.getSafeMemberAccessor(getPropertyName(sanitizer.makeSafeMethodIdentifier(uniqueName)))}(params)`,
         )
       }
       yield DecIndentAndCloseBlock
@@ -158,14 +158,17 @@ function* factoryMethod(m: {
 }) {
   const { isNested, name, signature, args, additionalParamTypes, sanitizer, contractName } = m
   const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(signature)
-  yield `${isNested ? '' : 'static '}${name}(params: CallParams<${contractName}Args['obj']['${methodSigSafe}'] | ${contractName}Args['tuple']['${methodSigSafe}']>${additionalParamTypes}): AppClientMethodCallParams${additionalParamTypes} {`
+  yield `${isNested ? '' : 'static '}${name}(params: CallParams<${contractName}Args['obj'][${methodSigSafe}] | ${contractName}Args['tuple'][${methodSigSafe}]>${additionalParamTypes}): AppClientMethodCallParams${additionalParamTypes} {`
   yield IncIndent
   yield `return {`
   yield IncIndent
   yield '...params,'
-  yield `method: '${methodSigSafe}' as const,`
+  yield `method: ${methodSigSafe} as const,`
   yield `args: Array.isArray(params.args) ? params.args : [${args
-    .map((a, i) => `params.args${sanitizer.getSafeMemberAccessor(sanitizer.makeSafePropertyIdentifier(a.name ?? `arg${i + 1}`))}`)
+    .map(
+      (a, i) =>
+        `params.args${sanitizer.getSafeMemberAccessor(getPropertyName(sanitizer.makeSafePropertyIdentifier(a.name ?? `arg${i + 1}`)))}`,
+    )
     .join(', ')}],`
   yield DecIndent
   yield '}'

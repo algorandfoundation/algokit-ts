@@ -78,13 +78,13 @@ export type VoidArgs = {
    * The object representation of the arguments for each method
    */
   obj: {
-    'do_nothing()void': Record<string, never>
+    "do_nothing()void": Record<string, never>
   }
   /**
    * The tuple representation of the arguments for each method
    */
   tuple: {
-    'do_nothing()void': []
+    "do_nothing()void": []
   }
 }
 
@@ -92,7 +92,7 @@ export type VoidArgs = {
  * The return type for each method
  */
 export type VoidReturns = {
-  'do_nothing()void': void
+  "do_nothing()void": void
 }
 
 /**
@@ -103,10 +103,10 @@ export type VoidTypes = {
    * Maps method signatures / names to their argument and return types.
    */
   methods:
-    & Record<'do_nothing()void' | 'do_nothing', {
-      argsObj: VoidArgs['obj']['do_nothing()void']
-      argsTuple: VoidArgs['tuple']['do_nothing()void']
-      returns: VoidReturns['do_nothing()void']
+    & Record<"do_nothing()void" | "do_nothing", {
+      argsObj: VoidArgs['obj']["do_nothing()void"]
+      argsTuple: VoidArgs['tuple']["do_nothing()void"]
+      returns: VoidReturns["do_nothing()void"]
     }>
 }
 
@@ -178,10 +178,10 @@ export abstract class VoidParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static do_nothing(params: CallParams<VoidArgs['obj']['do_nothing()void'] | VoidArgs['tuple']['do_nothing()void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static do_nothing(params: CallParams<VoidArgs['obj']["do_nothing()void"] | VoidArgs['tuple']["do_nothing()void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'do_nothing()void' as const,
+      method: "do_nothing()void" as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -483,7 +483,7 @@ export class VoidClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    do_nothing: (params: CallParams<VoidArgs['obj']['do_nothing()void'] | VoidArgs['tuple']['do_nothing()void']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    do_nothing: (params: CallParams<VoidArgs['obj']["do_nothing()void"] | VoidArgs['tuple']["do_nothing()void"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.params.call(VoidParamsFactory.do_nothing(params))
     },
 
@@ -539,7 +539,7 @@ export class VoidClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    do_nothing: (params: CallParams<VoidArgs['obj']['do_nothing()void'] | VoidArgs['tuple']['do_nothing()void']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    do_nothing: (params: CallParams<VoidArgs['obj']["do_nothing()void"] | VoidArgs['tuple']["do_nothing()void"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.createTransaction.call(VoidParamsFactory.do_nothing(params))
     },
 
@@ -595,9 +595,9 @@ export class VoidClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    do_nothing: async (params: CallParams<VoidArgs['obj']['do_nothing()void'] | VoidArgs['tuple']['do_nothing()void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    do_nothing: async (params: CallParams<VoidArgs['obj']["do_nothing()void"] | VoidArgs['tuple']["do_nothing()void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       const result = await this.appClient.send.call(VoidParamsFactory.do_nothing(params))
-      return {...result, return: result.return as unknown as (undefined | VoidReturns['do_nothing()void'])}
+      return {...result, return: result.return as unknown as (undefined | VoidReturns["do_nothing()void"])}
     },
 
   }
@@ -627,7 +627,7 @@ export class VoidClient {
       /**
        * Add a do_nothing()void method call against the Void contract
        */
-      do_nothing(params: CallParams<VoidArgs['obj']['do_nothing()void'] | VoidArgs['tuple']['do_nothing()void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      do_nothing(params: CallParams<VoidArgs['obj']["do_nothing()void"] | VoidArgs['tuple']["do_nothing()void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.do_nothing(params)))
         resultMappers.push(undefined)
         return this
@@ -690,7 +690,7 @@ export type VoidComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  do_nothing(params?: CallParams<VoidArgs['obj']['do_nothing()void'] | VoidArgs['tuple']['do_nothing()void']>): VoidComposer<[...TReturns, VoidReturns['do_nothing()void'] | undefined]>
+  do_nothing(params?: CallParams<VoidArgs['obj']["do_nothing()void"] | VoidArgs['tuple']["do_nothing()void"]>): VoidComposer<[...TReturns, VoidReturns["do_nothing()void"] | undefined]>
 
   /**
    * Gets available update methods

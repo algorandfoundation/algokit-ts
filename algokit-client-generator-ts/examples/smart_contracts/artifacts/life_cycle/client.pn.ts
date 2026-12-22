@@ -70,32 +70,32 @@ export type LifeCycleArgs = {
    * The object representation of the arguments for each method
    */
   obj: {
-    'create(string)string': {
+    "create(string)string": {
       greeting: string
     }
-    'create(string,uint32)void': {
+    "create(string,uint32)void": {
       greeting: string
       times: bigint | number
     }
-    'hello(string)string': {
+    "hello(string)string": {
       name: string
     }
-    'hello()string': Record<string, never>
-    'close_out_test()string': Record<string, never>
-    'delete_test()string': Record<string, never>
-    'update_test()string': Record<string, never>
+    "hello()string": Record<string, never>
+    "close_out_test()string": Record<string, never>
+    "delete_test()string": Record<string, never>
+    "update_test()string": Record<string, never>
   }
   /**
    * The tuple representation of the arguments for each method
    */
   tuple: {
-    'create(string)string': [greeting: string]
-    'create(string,uint32)void': [greeting: string, times: bigint | number]
-    'hello(string)string': [name: string]
-    'hello()string': []
-    'close_out_test()string': []
-    'delete_test()string': []
-    'update_test()string': []
+    "create(string)string": [greeting: string]
+    "create(string,uint32)void": [greeting: string, times: bigint | number]
+    "hello(string)string": [name: string]
+    "hello()string": []
+    "close_out_test()string": []
+    "delete_test()string": []
+    "update_test()string": []
   }
 }
 
@@ -103,13 +103,13 @@ export type LifeCycleArgs = {
  * The return type for each method
  */
 export type LifeCycleReturns = {
-  'create(string)string': string
-  'create(string,uint32)void': void
-  'hello(string)string': string
-  'hello()string': string
-  'close_out_test()string': string
-  'delete_test()string': string
-  'update_test()string': string
+  "create(string)string": string
+  "create(string,uint32)void": void
+  "hello(string)string": string
+  "hello()string": string
+  "close_out_test()string": string
+  "delete_test()string": string
+  "update_test()string": string
 }
 
 /**
@@ -120,40 +120,40 @@ export type LifeCycleTypes = {
    * Maps method signatures / names to their argument and return types.
    */
   methods:
-    & Record<'create(string)string', {
-      argsObj: LifeCycleArgs['obj']['create(string)string']
-      argsTuple: LifeCycleArgs['tuple']['create(string)string']
-      returns: LifeCycleReturns['create(string)string']
+    & Record<"create(string)string", {
+      argsObj: LifeCycleArgs['obj']["create(string)string"]
+      argsTuple: LifeCycleArgs['tuple']["create(string)string"]
+      returns: LifeCycleReturns["create(string)string"]
     }>
-    & Record<'create(string,uint32)void', {
-      argsObj: LifeCycleArgs['obj']['create(string,uint32)void']
-      argsTuple: LifeCycleArgs['tuple']['create(string,uint32)void']
-      returns: LifeCycleReturns['create(string,uint32)void']
+    & Record<"create(string,uint32)void", {
+      argsObj: LifeCycleArgs['obj']["create(string,uint32)void"]
+      argsTuple: LifeCycleArgs['tuple']["create(string,uint32)void"]
+      returns: LifeCycleReturns["create(string,uint32)void"]
     }>
-    & Record<'hello(string)string', {
-      argsObj: LifeCycleArgs['obj']['hello(string)string']
-      argsTuple: LifeCycleArgs['tuple']['hello(string)string']
-      returns: LifeCycleReturns['hello(string)string']
+    & Record<"hello(string)string", {
+      argsObj: LifeCycleArgs['obj']["hello(string)string"]
+      argsTuple: LifeCycleArgs['tuple']["hello(string)string"]
+      returns: LifeCycleReturns["hello(string)string"]
     }>
-    & Record<'hello()string', {
-      argsObj: LifeCycleArgs['obj']['hello()string']
-      argsTuple: LifeCycleArgs['tuple']['hello()string']
-      returns: LifeCycleReturns['hello()string']
+    & Record<"hello()string", {
+      argsObj: LifeCycleArgs['obj']["hello()string"]
+      argsTuple: LifeCycleArgs['tuple']["hello()string"]
+      returns: LifeCycleReturns["hello()string"]
     }>
-    & Record<'close_out_test()string' | 'close_out_test', {
-      argsObj: LifeCycleArgs['obj']['close_out_test()string']
-      argsTuple: LifeCycleArgs['tuple']['close_out_test()string']
-      returns: LifeCycleReturns['close_out_test()string']
+    & Record<"close_out_test()string" | "close_out_test", {
+      argsObj: LifeCycleArgs['obj']["close_out_test()string"]
+      argsTuple: LifeCycleArgs['tuple']["close_out_test()string"]
+      returns: LifeCycleReturns["close_out_test()string"]
     }>
-    & Record<'delete_test()string' | 'delete_test', {
-      argsObj: LifeCycleArgs['obj']['delete_test()string']
-      argsTuple: LifeCycleArgs['tuple']['delete_test()string']
-      returns: LifeCycleReturns['delete_test()string']
+    & Record<"delete_test()string" | "delete_test", {
+      argsObj: LifeCycleArgs['obj']["delete_test()string"]
+      argsTuple: LifeCycleArgs['tuple']["delete_test()string"]
+      returns: LifeCycleReturns["delete_test()string"]
     }>
-    & Record<'update_test()string' | 'update_test', {
-      argsObj: LifeCycleArgs['obj']['update_test()string']
-      argsTuple: LifeCycleArgs['tuple']['update_test()string']
-      returns: LifeCycleReturns['update_test()string']
+    & Record<"update_test()string" | "update_test", {
+      argsObj: LifeCycleArgs['obj']["update_test()string"]
+      argsTuple: LifeCycleArgs['tuple']["update_test()string"]
+      returns: LifeCycleReturns["update_test()string"]
     }>
   /**
    * Defines the shape of the state of the application.
@@ -207,21 +207,21 @@ export type GlobalKeysState = LifeCycleTypes['state']['global']['keys']
  */
 export type LifeCycleCreateCallParams =
   | Expand<AppClientBareCallParams & {method?: never} & {onComplete?: OnApplicationComplete.NoOpOC | OnApplicationComplete.OptInOC} & CreateSchema>
-  | Expand<CallParams<LifeCycleArgs['obj']['create(string)string'] | LifeCycleArgs['tuple']['create(string)string']> & {method: 'create(string)string'} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
-  | Expand<CallParams<LifeCycleArgs['obj']['create(string,uint32)void'] | LifeCycleArgs['tuple']['create(string,uint32)void']> & {method: 'create(string,uint32)void'} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
+  | Expand<CallParams<LifeCycleArgs['obj']["create(string)string"] | LifeCycleArgs['tuple']["create(string)string"]> & {method: "create(string)string"} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
+  | Expand<CallParams<LifeCycleArgs['obj']["create(string,uint32)void"] | LifeCycleArgs['tuple']["create(string,uint32)void"]> & {method: "create(string,uint32)void"} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
 /**
  * Defines supported update method params for this smart contract
  */
 export type LifeCycleUpdateCallParams =
   | Expand<AppClientBareCallParams> & {method?: never}
-  | Expand<CallParams<LifeCycleArgs['obj']['update_test()string'] | LifeCycleArgs['tuple']['update_test()string']> & {method: 'update_test'}>
-  | Expand<CallParams<LifeCycleArgs['obj']['update_test()string'] | LifeCycleArgs['tuple']['update_test()string']> & {method: 'update_test()string'}>
+  | Expand<CallParams<LifeCycleArgs['obj']["update_test()string"] | LifeCycleArgs['tuple']["update_test()string"]> & {method: "update_test"}>
+  | Expand<CallParams<LifeCycleArgs['obj']["update_test()string"] | LifeCycleArgs['tuple']["update_test()string"]> & {method: "update_test()string"}>
 /**
  * Defines supported delete method params for this smart contract
  */
 export type LifeCycleDeleteCallParams =
-  | Expand<CallParams<LifeCycleArgs['obj']['delete_test()string'] | LifeCycleArgs['tuple']['delete_test()string']> & {method: 'delete_test'}>
-  | Expand<CallParams<LifeCycleArgs['obj']['delete_test()string'] | LifeCycleArgs['tuple']['delete_test()string']> & {method: 'delete_test()string'}>
+  | Expand<CallParams<LifeCycleArgs['obj']["delete_test()string"] | LifeCycleArgs['tuple']["delete_test()string"]> & {method: "delete_test"}>
+  | Expand<CallParams<LifeCycleArgs['obj']["delete_test()string"] | LifeCycleArgs['tuple']["delete_test()string"]> & {method: "delete_test()string"}>
 /**
  * Defines arguments required for the deploy method.
  */
@@ -252,10 +252,10 @@ export abstract class LifeCycleParamsFactory {
     return {
       _resolveByMethod<TParams extends LifeCycleCreateCallParams & {method: string}>(params: TParams) {
         switch(params.method) {
-          case 'create(string)string':
-            return LifeCycleParamsFactory.create['create(string)string'](params)
-          case 'create(string,uint32)void':
-            return LifeCycleParamsFactory.create['create(string,uint32)void'](params)
+          case "create(string)string":
+            return LifeCycleParamsFactory.create["create(string)string"](params)
+          case "create(string,uint32)void":
+            return LifeCycleParamsFactory.create["create(string,uint32)void"](params)
         }
         throw new Error(`Unknown ' + verb + ' method`)
       },
@@ -266,10 +266,10 @@ export abstract class LifeCycleParamsFactory {
        * @param params Parameters for the call
        * @returns An `AppClientMethodCallParams` object for the call
        */
-      "create(string)string"(params: CallParams<LifeCycleArgs['obj']['create(string)string'] | LifeCycleArgs['tuple']['create(string)string']> & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC}): AppClientMethodCallParams & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC} {
+      "create(string)string"(params: CallParams<LifeCycleArgs['obj']["create(string)string"] | LifeCycleArgs['tuple']["create(string)string"]> & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC}): AppClientMethodCallParams & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC} {
         return {
           ...params,
-          method: 'create(string)string' as const,
+          method: "create(string)string" as const,
           args: Array.isArray(params.args) ? params.args : [params.args.greeting],
         }
       },
@@ -279,10 +279,10 @@ export abstract class LifeCycleParamsFactory {
        * @param params Parameters for the call
        * @returns An `AppClientMethodCallParams` object for the call
        */
-      "create(string,uint32)void"(params: CallParams<LifeCycleArgs['obj']['create(string,uint32)void'] | LifeCycleArgs['tuple']['create(string,uint32)void']> & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC}): AppClientMethodCallParams & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC} {
+      "create(string,uint32)void"(params: CallParams<LifeCycleArgs['obj']["create(string,uint32)void"] | LifeCycleArgs['tuple']["create(string,uint32)void"]> & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC}): AppClientMethodCallParams & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC} {
         return {
           ...params,
-          method: 'create(string,uint32)void' as const,
+          method: "create(string,uint32)void" as const,
           args: Array.isArray(params.args) ? params.args : [params.args.greeting, params.args.times],
         }
       },
@@ -296,8 +296,8 @@ export abstract class LifeCycleParamsFactory {
     return {
       _resolveByMethod<TParams extends LifeCycleUpdateCallParams & {method: string}>(params: TParams) {
         switch(params.method) {
-          case 'update_test':
-          case 'update_test()string':
+          case "update_test":
+          case "update_test()string":
             return LifeCycleParamsFactory.update.update_test(params)
         }
         throw new Error(`Unknown ' + verb + ' method`)
@@ -309,10 +309,10 @@ export abstract class LifeCycleParamsFactory {
        * @param params Parameters for the call
        * @returns An `AppClientMethodCallParams` object for the call
        */
-      update_test(params: CallParams<LifeCycleArgs['obj']['update_test()string'] | LifeCycleArgs['tuple']['update_test()string']> & AppClientCompilationParams): AppClientMethodCallParams & AppClientCompilationParams {
+      update_test(params: CallParams<LifeCycleArgs['obj']["update_test()string"] | LifeCycleArgs['tuple']["update_test()string"]> & AppClientCompilationParams): AppClientMethodCallParams & AppClientCompilationParams {
         return {
           ...params,
-          method: 'update_test()string' as const,
+          method: "update_test()string" as const,
           args: Array.isArray(params.args) ? params.args : [],
         }
       },
@@ -326,8 +326,8 @@ export abstract class LifeCycleParamsFactory {
     return {
       _resolveByMethod<TParams extends LifeCycleDeleteCallParams & {method: string}>(params: TParams) {
         switch(params.method) {
-          case 'delete_test':
-          case 'delete_test()string':
+          case "delete_test":
+          case "delete_test()string":
             return LifeCycleParamsFactory.delete.delete_test(params)
         }
         throw new Error(`Unknown ' + verb + ' method`)
@@ -339,10 +339,10 @@ export abstract class LifeCycleParamsFactory {
        * @param params Parameters for the call
        * @returns An `AppClientMethodCallParams` object for the call
        */
-      delete_test(params: CallParams<LifeCycleArgs['obj']['delete_test()string'] | LifeCycleArgs['tuple']['delete_test()string']>): AppClientMethodCallParams {
+      delete_test(params: CallParams<LifeCycleArgs['obj']["delete_test()string"] | LifeCycleArgs['tuple']["delete_test()string"]>): AppClientMethodCallParams {
         return {
           ...params,
-          method: 'delete_test()string' as const,
+          method: "delete_test()string" as const,
           args: Array.isArray(params.args) ? params.args : [],
         }
       },
@@ -360,10 +360,10 @@ export abstract class LifeCycleParamsFactory {
        * @param params Parameters for the call
        * @returns An `AppClientMethodCallParams` object for the call
        */
-      close_out_test(params: CallParams<LifeCycleArgs['obj']['close_out_test()string'] | LifeCycleArgs['tuple']['close_out_test()string']>): AppClientMethodCallParams {
+      close_out_test(params: CallParams<LifeCycleArgs['obj']["close_out_test()string"] | LifeCycleArgs['tuple']["close_out_test()string"]>): AppClientMethodCallParams {
         return {
           ...params,
-          method: 'close_out_test()string' as const,
+          method: "close_out_test()string" as const,
           args: Array.isArray(params.args) ? params.args : [],
         }
       },
@@ -376,10 +376,10 @@ export abstract class LifeCycleParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static "hello(string)string"(params: CallParams<LifeCycleArgs['obj']['hello(string)string'] | LifeCycleArgs['tuple']['hello(string)string']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static "hello(string)string"(params: CallParams<LifeCycleArgs['obj']["hello(string)string"] | LifeCycleArgs['tuple']["hello(string)string"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'hello(string)string' as const,
+      method: "hello(string)string" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.name],
     }
   }
@@ -389,10 +389,10 @@ export abstract class LifeCycleParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static "hello()string"(params: CallParams<LifeCycleArgs['obj']['hello()string'] | LifeCycleArgs['tuple']['hello()string']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static "hello()string"(params: CallParams<LifeCycleArgs['obj']["hello()string"] | LifeCycleArgs['tuple']["hello()string"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'hello()string' as const,
+      method: "hello()string" as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -500,8 +500,8 @@ export class LifeCycleFactory {
        * @param params The params for the smart contract call
        * @returns The create params
        */
-      "create(string)string": (params: CallParams<LifeCycleArgs['obj']['create(string)string'] | LifeCycleArgs['tuple']['create(string)string']> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
-        return this.appFactory.params.create(LifeCycleParamsFactory.create['create(string)string'](params))
+      "create(string)string": (params: CallParams<LifeCycleArgs['obj']["create(string)string"] | LifeCycleArgs['tuple']["create(string)string"]> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+        return this.appFactory.params.create(LifeCycleParamsFactory.create["create(string)string"](params))
       },
       /**
        * Creates a new instance of the LifeCycle smart contract using the create(string,uint32)void ABI method.
@@ -509,8 +509,8 @@ export class LifeCycleFactory {
        * @param params The params for the smart contract call
        * @returns The create params
        */
-      "create(string,uint32)void": (params: CallParams<LifeCycleArgs['obj']['create(string,uint32)void'] | LifeCycleArgs['tuple']['create(string,uint32)void']> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
-        return this.appFactory.params.create(LifeCycleParamsFactory.create['create(string,uint32)void'](params))
+      "create(string,uint32)void": (params: CallParams<LifeCycleArgs['obj']["create(string,uint32)void"] | LifeCycleArgs['tuple']["create(string,uint32)void"]> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+        return this.appFactory.params.create(LifeCycleParamsFactory.create["create(string,uint32)void"](params))
       },
     },
 
@@ -533,7 +533,7 @@ export class LifeCycleFactory {
        * @param params The params for the smart contract call
        * @returns The deployUpdate params
        */
-      update_test: (params: CallParams<LifeCycleArgs['obj']['update_test()string'] | LifeCycleArgs['tuple']['update_test()string']> & AppClientCompilationParams = {args: []}) => {
+      update_test: (params: CallParams<LifeCycleArgs['obj']["update_test()string"] | LifeCycleArgs['tuple']["update_test()string"]> & AppClientCompilationParams = {args: []}) => {
         return this.appFactory.params.deployUpdate(LifeCycleParamsFactory.update.update_test(params))
       },
     },
@@ -548,7 +548,7 @@ export class LifeCycleFactory {
        * @param params The params for the smart contract call
        * @returns The deployDelete params
        */
-      delete_test: (params: CallParams<LifeCycleArgs['obj']['delete_test()string'] | LifeCycleArgs['tuple']['delete_test()string']> = {args: []}) => {
+      delete_test: (params: CallParams<LifeCycleArgs['obj']["delete_test()string"] | LifeCycleArgs['tuple']["delete_test()string"]> = {args: []}) => {
         return this.appFactory.params.deployDelete(LifeCycleParamsFactory.delete.delete_test(params))
       },
     },
@@ -578,8 +578,8 @@ export class LifeCycleFactory {
        * @param params The params for the smart contract call
        * @returns The create transaction
        */
-      "create(string)string": (params: CallParams<LifeCycleArgs['obj']['create(string)string'] | LifeCycleArgs['tuple']['create(string)string']> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
-        return this.appFactory.createTransaction.create(LifeCycleParamsFactory.create['create(string)string'](params))
+      "create(string)string": (params: CallParams<LifeCycleArgs['obj']["create(string)string"] | LifeCycleArgs['tuple']["create(string)string"]> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+        return this.appFactory.createTransaction.create(LifeCycleParamsFactory.create["create(string)string"](params))
       },
       /**
        * Creates a new instance of the LifeCycle smart contract using the create(string,uint32)void ABI method.
@@ -587,8 +587,8 @@ export class LifeCycleFactory {
        * @param params The params for the smart contract call
        * @returns The create transaction
        */
-      "create(string,uint32)void": (params: CallParams<LifeCycleArgs['obj']['create(string,uint32)void'] | LifeCycleArgs['tuple']['create(string,uint32)void']> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
-        return this.appFactory.createTransaction.create(LifeCycleParamsFactory.create['create(string,uint32)void'](params))
+      "create(string,uint32)void": (params: CallParams<LifeCycleArgs['obj']["create(string,uint32)void"] | LifeCycleArgs['tuple']["create(string,uint32)void"]> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+        return this.appFactory.createTransaction.create(LifeCycleParamsFactory.create["create(string,uint32)void"](params))
       },
     },
 
@@ -618,9 +618,9 @@ export class LifeCycleFactory {
        * @param params The params for the smart contract call
        * @returns The create result
        */
-      "create(string)string": async (params: CallParams<LifeCycleArgs['obj']['create(string)string'] | LifeCycleArgs['tuple']['create(string)string']> & AppClientCompilationParams & CreateSchema & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
-        const result = await this.appFactory.send.create(LifeCycleParamsFactory.create['create(string)string'](params))
-        return { result: { ...result.result, return: result.result.return as unknown as (undefined | LifeCycleReturns['create(string)string']) }, appClient: new LifeCycleClient(result.appClient) }
+      "create(string)string": async (params: CallParams<LifeCycleArgs['obj']["create(string)string"] | LifeCycleArgs['tuple']["create(string)string"]> & AppClientCompilationParams & CreateSchema & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+        const result = await this.appFactory.send.create(LifeCycleParamsFactory.create["create(string)string"](params))
+        return { result: { ...result.result, return: result.result.return as unknown as (undefined | LifeCycleReturns["create(string)string"]) }, appClient: new LifeCycleClient(result.appClient) }
       },
       /**
        * Creates a new instance of the LifeCycle smart contract using an ABI method call using the create(string,uint32)void ABI method.
@@ -628,9 +628,9 @@ export class LifeCycleFactory {
        * @param params The params for the smart contract call
        * @returns The create result
        */
-      "create(string,uint32)void": async (params: CallParams<LifeCycleArgs['obj']['create(string,uint32)void'] | LifeCycleArgs['tuple']['create(string,uint32)void']> & AppClientCompilationParams & CreateSchema & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
-        const result = await this.appFactory.send.create(LifeCycleParamsFactory.create['create(string,uint32)void'](params))
-        return { result: { ...result.result, return: result.result.return as unknown as (undefined | LifeCycleReturns['create(string,uint32)void']) }, appClient: new LifeCycleClient(result.appClient) }
+      "create(string,uint32)void": async (params: CallParams<LifeCycleArgs['obj']["create(string,uint32)void"] | LifeCycleArgs['tuple']["create(string,uint32)void"]> & AppClientCompilationParams & CreateSchema & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+        const result = await this.appFactory.send.create(LifeCycleParamsFactory.create["create(string,uint32)void"](params))
+        return { result: { ...result.result, return: result.result.return as unknown as (undefined | LifeCycleReturns["create(string,uint32)void"]) }, appClient: new LifeCycleClient(result.appClient) }
       },
     },
 
@@ -743,7 +743,7 @@ export class LifeCycleClient {
        * @param params The params for the smart contract call
        * @returns The update params
        */
-      update_test: (params: CallParams<LifeCycleArgs['obj']['update_test()string'] | LifeCycleArgs['tuple']['update_test()string']> & AppClientCompilationParams = {args: []}) => {
+      update_test: (params: CallParams<LifeCycleArgs['obj']["update_test()string"] | LifeCycleArgs['tuple']["update_test()string"]> & AppClientCompilationParams = {args: []}) => {
         return this.appClient.params.update(LifeCycleParamsFactory.update.update_test(params))
       },
 
@@ -759,7 +759,7 @@ export class LifeCycleClient {
        * @param params The params for the smart contract call
        * @returns The delete params
        */
-      delete_test: (params: CallParams<LifeCycleArgs['obj']['delete_test()string'] | LifeCycleArgs['tuple']['delete_test()string']> = {args: []}) => {
+      delete_test: (params: CallParams<LifeCycleArgs['obj']["delete_test()string"] | LifeCycleArgs['tuple']["delete_test()string"]> = {args: []}) => {
         return this.appClient.params.delete(LifeCycleParamsFactory.delete.delete_test(params))
       },
 
@@ -775,7 +775,7 @@ export class LifeCycleClient {
        * @param params The params for the smart contract call
        * @returns The closeOut params
        */
-      close_out_test: (params: CallParams<LifeCycleArgs['obj']['close_out_test()string'] | LifeCycleArgs['tuple']['close_out_test()string']> = {args: []}) => {
+      close_out_test: (params: CallParams<LifeCycleArgs['obj']["close_out_test()string"] | LifeCycleArgs['tuple']["close_out_test()string"]> = {args: []}) => {
         return this.appClient.params.closeOut(LifeCycleParamsFactory.closeOut.close_out_test(params))
       },
 
@@ -797,8 +797,8 @@ export class LifeCycleClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    "hello(string)string": (params: CallParams<LifeCycleArgs['obj']['hello(string)string'] | LifeCycleArgs['tuple']['hello(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
-      return this.appClient.params.call(LifeCycleParamsFactory['hello(string)string'](params))
+    "hello(string)string": (params: CallParams<LifeCycleArgs['obj']["hello(string)string"] | LifeCycleArgs['tuple']["hello(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+      return this.appClient.params.call(LifeCycleParamsFactory["hello(string)string"](params))
     },
 
     /**
@@ -807,8 +807,8 @@ export class LifeCycleClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    "hello()string": (params: CallParams<LifeCycleArgs['obj']['hello()string'] | LifeCycleArgs['tuple']['hello()string']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
-      return this.appClient.params.call(LifeCycleParamsFactory['hello()string'](params))
+    "hello()string": (params: CallParams<LifeCycleArgs['obj']["hello()string"] | LifeCycleArgs['tuple']["hello()string"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+      return this.appClient.params.call(LifeCycleParamsFactory["hello()string"](params))
     },
 
   }
@@ -836,7 +836,7 @@ export class LifeCycleClient {
        * @param params The params for the smart contract call
        * @returns The update transaction
        */
-      update_test: (params: CallParams<LifeCycleArgs['obj']['update_test()string'] | LifeCycleArgs['tuple']['update_test()string']> & AppClientCompilationParams = {args: []}) => {
+      update_test: (params: CallParams<LifeCycleArgs['obj']["update_test()string"] | LifeCycleArgs['tuple']["update_test()string"]> & AppClientCompilationParams = {args: []}) => {
         return this.appClient.createTransaction.update(LifeCycleParamsFactory.update.update_test(params))
       },
 
@@ -852,7 +852,7 @@ export class LifeCycleClient {
        * @param params The params for the smart contract call
        * @returns The delete transaction
        */
-      delete_test: (params: CallParams<LifeCycleArgs['obj']['delete_test()string'] | LifeCycleArgs['tuple']['delete_test()string']> = {args: []}) => {
+      delete_test: (params: CallParams<LifeCycleArgs['obj']["delete_test()string"] | LifeCycleArgs['tuple']["delete_test()string"]> = {args: []}) => {
         return this.appClient.createTransaction.delete(LifeCycleParamsFactory.delete.delete_test(params))
       },
 
@@ -868,7 +868,7 @@ export class LifeCycleClient {
        * @param params The params for the smart contract call
        * @returns The closeOut transaction
        */
-      close_out_test: (params: CallParams<LifeCycleArgs['obj']['close_out_test()string'] | LifeCycleArgs['tuple']['close_out_test()string']> = {args: []}) => {
+      close_out_test: (params: CallParams<LifeCycleArgs['obj']["close_out_test()string"] | LifeCycleArgs['tuple']["close_out_test()string"]> = {args: []}) => {
         return this.appClient.createTransaction.closeOut(LifeCycleParamsFactory.closeOut.close_out_test(params))
       },
 
@@ -890,8 +890,8 @@ export class LifeCycleClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    "hello(string)string": (params: CallParams<LifeCycleArgs['obj']['hello(string)string'] | LifeCycleArgs['tuple']['hello(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
-      return this.appClient.createTransaction.call(LifeCycleParamsFactory['hello(string)string'](params))
+    "hello(string)string": (params: CallParams<LifeCycleArgs['obj']["hello(string)string"] | LifeCycleArgs['tuple']["hello(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+      return this.appClient.createTransaction.call(LifeCycleParamsFactory["hello(string)string"](params))
     },
 
     /**
@@ -900,8 +900,8 @@ export class LifeCycleClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    "hello()string": (params: CallParams<LifeCycleArgs['obj']['hello()string'] | LifeCycleArgs['tuple']['hello()string']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
-      return this.appClient.createTransaction.call(LifeCycleParamsFactory['hello()string'](params))
+    "hello()string": (params: CallParams<LifeCycleArgs['obj']["hello()string"] | LifeCycleArgs['tuple']["hello()string"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+      return this.appClient.createTransaction.call(LifeCycleParamsFactory["hello()string"](params))
     },
 
   }
@@ -929,9 +929,9 @@ export class LifeCycleClient {
        * @param params The params for the smart contract call
        * @returns The update result
        */
-      update_test: async (params: CallParams<LifeCycleArgs['obj']['update_test()string'] | LifeCycleArgs['tuple']['update_test()string']> & AppClientCompilationParams & SendParams = {args: []}) => {
+      update_test: async (params: CallParams<LifeCycleArgs['obj']["update_test()string"] | LifeCycleArgs['tuple']["update_test()string"]> & AppClientCompilationParams & SendParams = {args: []}) => {
         const result = await this.appClient.send.update(LifeCycleParamsFactory.update.update_test(params))
-        return {...result, return: result.return as unknown as (undefined | LifeCycleReturns['update_test()string'])}
+        return {...result, return: result.return as unknown as (undefined | LifeCycleReturns["update_test()string"])}
       },
 
     },
@@ -946,9 +946,9 @@ export class LifeCycleClient {
        * @param params The params for the smart contract call
        * @returns The delete result
        */
-      delete_test: async (params: CallParams<LifeCycleArgs['obj']['delete_test()string'] | LifeCycleArgs['tuple']['delete_test()string']> & SendParams = {args: []}) => {
+      delete_test: async (params: CallParams<LifeCycleArgs['obj']["delete_test()string"] | LifeCycleArgs['tuple']["delete_test()string"]> & SendParams = {args: []}) => {
         const result = await this.appClient.send.delete(LifeCycleParamsFactory.delete.delete_test(params))
-        return {...result, return: result.return as unknown as (undefined | LifeCycleReturns['delete_test()string'])}
+        return {...result, return: result.return as unknown as (undefined | LifeCycleReturns["delete_test()string"])}
       },
 
     },
@@ -963,9 +963,9 @@ export class LifeCycleClient {
        * @param params The params for the smart contract call
        * @returns The closeOut result
        */
-      close_out_test: async (params: CallParams<LifeCycleArgs['obj']['close_out_test()string'] | LifeCycleArgs['tuple']['close_out_test()string']> & SendParams = {args: []}) => {
+      close_out_test: async (params: CallParams<LifeCycleArgs['obj']["close_out_test()string"] | LifeCycleArgs['tuple']["close_out_test()string"]> & SendParams = {args: []}) => {
         const result = await this.appClient.send.closeOut(LifeCycleParamsFactory.closeOut.close_out_test(params))
-        return {...result, return: result.return as unknown as (undefined | LifeCycleReturns['close_out_test()string'])}
+        return {...result, return: result.return as unknown as (undefined | LifeCycleReturns["close_out_test()string"])}
       },
 
     },
@@ -986,9 +986,9 @@ export class LifeCycleClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    "hello(string)string": async (params: CallParams<LifeCycleArgs['obj']['hello(string)string'] | LifeCycleArgs['tuple']['hello(string)string']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
-      const result = await this.appClient.send.call(LifeCycleParamsFactory['hello(string)string'](params))
-      return {...result, return: result.return as unknown as (undefined | LifeCycleReturns['hello(string)string'])}
+    "hello(string)string": async (params: CallParams<LifeCycleArgs['obj']["hello(string)string"] | LifeCycleArgs['tuple']["hello(string)string"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+      const result = await this.appClient.send.call(LifeCycleParamsFactory["hello(string)string"](params))
+      return {...result, return: result.return as unknown as (undefined | LifeCycleReturns["hello(string)string"])}
     },
 
     /**
@@ -997,9 +997,9 @@ export class LifeCycleClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    "hello()string": async (params: CallParams<LifeCycleArgs['obj']['hello()string'] | LifeCycleArgs['tuple']['hello()string']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
-      const result = await this.appClient.send.call(LifeCycleParamsFactory['hello()string'](params))
-      return {...result, return: result.return as unknown as (undefined | LifeCycleReturns['hello()string'])}
+    "hello()string": async (params: CallParams<LifeCycleArgs['obj']["hello()string"] | LifeCycleArgs['tuple']["hello()string"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+      const result = await this.appClient.send.call(LifeCycleParamsFactory["hello()string"](params))
+      return {...result, return: result.return as unknown as (undefined | LifeCycleReturns["hello()string"])}
     },
 
   }
@@ -1052,17 +1052,17 @@ export class LifeCycleClient {
       /**
        * Add a hello(string)string method call against the LifeCycle contract
        */
-      "hello(string)string"(params: CallParams<LifeCycleArgs['obj']['hello(string)string'] | LifeCycleArgs['tuple']['hello(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
-        promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params['hello(string)string'](params)))
-        resultMappers.push((v) => client.decodeReturnValue('hello(string)string', v))
+      "hello(string)string"(params: CallParams<LifeCycleArgs['obj']["hello(string)string"] | LifeCycleArgs['tuple']["hello(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+        promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params["hello(string)string"](params)))
+        resultMappers.push((v) => client.decodeReturnValue("hello(string)string", v))
         return this
       },
       /**
        * Add a hello()string method call against the LifeCycle contract
        */
-      "hello()string"(params: CallParams<LifeCycleArgs['obj']['hello()string'] | LifeCycleArgs['tuple']['hello()string']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
-        promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params['hello()string'](params)))
-        resultMappers.push((v) => client.decodeReturnValue('hello()string', v))
+      "hello()string"(params: CallParams<LifeCycleArgs['obj']["hello()string"] | LifeCycleArgs['tuple']["hello()string"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+        promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params["hello()string"](params)))
+        resultMappers.push((v) => client.decodeReturnValue("hello()string", v))
         return this
       },
       get update() {
@@ -1071,27 +1071,27 @@ export class LifeCycleClient {
             promiseChain = promiseChain.then(async () => composer.addAppUpdate(await client.params.update.bare(params)))
             return this
           },
-          update_test: (params: CallParams<LifeCycleArgs['obj']['update_test()string'] | LifeCycleArgs['tuple']['update_test()string']> & AppClientCompilationParams) => {
+          update_test: (params: CallParams<LifeCycleArgs['obj']["update_test()string"] | LifeCycleArgs['tuple']["update_test()string"]> & AppClientCompilationParams) => {
             promiseChain = promiseChain.then(async () => composer.addAppUpdateMethodCall(await client.params.update.update_test(params)))
-            resultMappers.push((v) => client.decodeReturnValue('update_test()string', v))
+            resultMappers.push((v) => client.decodeReturnValue("update_test()string", v))
             return this
           },
         }
       },
       get delete() {
         return {
-          delete_test: (params: CallParams<LifeCycleArgs['obj']['delete_test()string'] | LifeCycleArgs['tuple']['delete_test()string']>) => {
+          delete_test: (params: CallParams<LifeCycleArgs['obj']["delete_test()string"] | LifeCycleArgs['tuple']["delete_test()string"]>) => {
             promiseChain = promiseChain.then(async () => composer.addAppDeleteMethodCall(await client.params.delete.delete_test(params)))
-            resultMappers.push((v) => client.decodeReturnValue('delete_test()string', v))
+            resultMappers.push((v) => client.decodeReturnValue("delete_test()string", v))
             return this
           },
         }
       },
       get closeOut() {
         return {
-          close_out_test: (params: CallParams<LifeCycleArgs['obj']['close_out_test()string'] | LifeCycleArgs['tuple']['close_out_test()string']>) => {
+          close_out_test: (params: CallParams<LifeCycleArgs['obj']["close_out_test()string"] | LifeCycleArgs['tuple']["close_out_test()string"]>) => {
             promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.closeOut.close_out_test(params)))
-            resultMappers.push((v) => client.decodeReturnValue('close_out_test()string', v))
+            resultMappers.push((v) => client.decodeReturnValue("close_out_test()string", v))
             return this
           },
         }
@@ -1138,7 +1138,7 @@ export type LifeCycleComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  "hello(string)string"(params?: CallParams<LifeCycleArgs['obj']['hello(string)string'] | LifeCycleArgs['tuple']['hello(string)string']>): LifeCycleComposer<[...TReturns, LifeCycleReturns['hello(string)string'] | undefined]>
+  "hello(string)string"(params?: CallParams<LifeCycleArgs['obj']["hello(string)string"] | LifeCycleArgs['tuple']["hello(string)string"]>): LifeCycleComposer<[...TReturns, LifeCycleReturns["hello(string)string"] | undefined]>
 
   /**
    * Calls the hello()string ABI method.
@@ -1147,7 +1147,7 @@ export type LifeCycleComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  "hello()string"(params?: CallParams<LifeCycleArgs['obj']['hello()string'] | LifeCycleArgs['tuple']['hello()string']>): LifeCycleComposer<[...TReturns, LifeCycleReturns['hello()string'] | undefined]>
+  "hello()string"(params?: CallParams<LifeCycleArgs['obj']["hello()string"] | LifeCycleArgs['tuple']["hello()string"]>): LifeCycleComposer<[...TReturns, LifeCycleReturns["hello()string"] | undefined]>
 
   /**
    * Gets available update methods
@@ -1167,7 +1167,7 @@ export type LifeCycleComposer<TReturns extends [...any[]] = []> = {
      * @param params Any additional parameters for the call
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
-    update_test(params?: CallParams<LifeCycleArgs['obj']['update_test()string'] | LifeCycleArgs['tuple']['update_test()string']>): LifeCycleComposer<[...TReturns, LifeCycleReturns['update_test()string'] | undefined]>
+    update_test(params?: CallParams<LifeCycleArgs['obj']["update_test()string"] | LifeCycleArgs['tuple']["update_test()string"]>): LifeCycleComposer<[...TReturns, LifeCycleReturns["update_test()string"] | undefined]>
   }
 
   /**
@@ -1181,7 +1181,7 @@ export type LifeCycleComposer<TReturns extends [...any[]] = []> = {
      * @param params Any additional parameters for the call
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
-    delete_test(params?: CallParams<LifeCycleArgs['obj']['delete_test()string'] | LifeCycleArgs['tuple']['delete_test()string']>): LifeCycleComposer<[...TReturns, LifeCycleReturns['delete_test()string'] | undefined]>
+    delete_test(params?: CallParams<LifeCycleArgs['obj']["delete_test()string"] | LifeCycleArgs['tuple']["delete_test()string"]>): LifeCycleComposer<[...TReturns, LifeCycleReturns["delete_test()string"] | undefined]>
   }
 
   /**
@@ -1195,7 +1195,7 @@ export type LifeCycleComposer<TReturns extends [...any[]] = []> = {
      * @param params Any additional parameters for the call
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
-    close_out_test(params?: CallParams<LifeCycleArgs['obj']['close_out_test()string'] | LifeCycleArgs['tuple']['close_out_test()string']>): LifeCycleComposer<[...TReturns, LifeCycleReturns['close_out_test()string'] | undefined]>
+    close_out_test(params?: CallParams<LifeCycleArgs['obj']["close_out_test()string"] | LifeCycleArgs['tuple']["close_out_test()string"]>): LifeCycleComposer<[...TReturns, LifeCycleReturns["close_out_test()string"] | undefined]>
   }
 
   /**

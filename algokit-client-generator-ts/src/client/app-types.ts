@@ -53,7 +53,7 @@ export function* appTypes(ctx: GeneratorContext): DocumentParts {
   for (const method of app.methods) {
     const { methodSig, argsMeta } = getMethodMetadata(method, ctx)
     if (argsMeta.length) {
-      yield `'${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}': {`
+      yield `${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}: {`
       yield IncIndent
       for (const arg of argsMeta) {
         if (arg.desc) yield* jsDoc(arg.desc)
@@ -61,7 +61,7 @@ export function* appTypes(ctx: GeneratorContext): DocumentParts {
       }
       yield DecIndentAndCloseBlock
     } else {
-      yield `'${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}': Record<string, never>`
+      yield `${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}: Record<string, never>`
     }
   }
   yield DecIndentAndCloseBlock
@@ -72,7 +72,7 @@ export function* appTypes(ctx: GeneratorContext): DocumentParts {
   for (const method of app.methods) {
     const { methodSig, argsMeta } = getMethodMetadata(method, ctx)
     yield* inline(
-      `'${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}': [`,
+      `${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}: [`,
       argsMeta
         .map((arg) => `${ctx.sanitizer.makeSafeVariableIdentifier(arg.name)}: ${arg.tsType}${arg.isOptional ? ' | undefined' : ''}`)
         .join(', '),
@@ -90,7 +90,7 @@ export function* appTypes(ctx: GeneratorContext): DocumentParts {
   for (const method of app.methods) {
     const { methodSig } = getMethodMetadata(method, ctx)
     yield* inline(
-      `'${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}': ${getEquivalentType(method.returns.struct ?? method.returns.type ?? 'void', 'output', ctx)}`,
+      `${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}: ${getEquivalentType(method.returns.struct ?? method.returns.type ?? 'void', 'output', ctx)}`,
     )
   }
   yield DecIndentAndCloseBlock
@@ -108,13 +108,13 @@ export function* appTypes(ctx: GeneratorContext): DocumentParts {
   yield IncIndent
   for (const method of app.methods) {
     const { methodSig, uniqueName } = getMethodMetadata(method, ctx)
-    yield `& Record<'${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}'${methodSig !== uniqueName ? ` | '${ctx.sanitizer.makeSafeStringTypeLiteral(uniqueName)}'` : ''}, {`
+    yield `& Record<${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}${methodSig !== uniqueName ? ` | ${ctx.sanitizer.makeSafeStringTypeLiteral(uniqueName)}` : ''}, {`
     yield IncIndent
-    yield `argsObj: ${name}Args['obj']['${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}']`
-    yield `argsTuple: ${name}Args['tuple']['${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}']`
+    yield `argsObj: ${name}Args['obj'][${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}]`
+    yield `argsTuple: ${name}Args['tuple'][${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}]`
 
     if (method.returns.desc) yield* jsDoc(method.returns.desc)
-    yield `returns: ${name}Returns['${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}']`
+    yield `returns: ${name}Returns[${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}]`
 
     yield DecIndent
     yield '}>'
@@ -206,6 +206,15 @@ function getStructAsObject(struct: StructField[], ctx: GeneratorContext): Record
   )
 }
 
+function renderStructType(struct: Record<string, any>, sanitizer: Sanitizer, indent = ''): string {
+  const fields = Object.entries(struct).map(([name, type]) => {
+    // Field names have already been sanitized, so only quote them if needed
+    const key = sanitizer.isSafeVariableIdentifier(name) ? name : sanitizer.makeSafeStringTypeLiteral(name)
+    return `${indent}  ${key}: ${typeof type === 'string' ? type : renderStructType(type, sanitizer, `${indent}  `)}`
+  })
+  return fields.length ? `{\n${fields.join(',\n')}\n${indent}}` : '{}'
+}
+
 function getStructAsTupleTypes(struct: StructField[], ctx: GeneratorContext): string {
   return `[${struct
     .map((s) => {
@@ -233,7 +242,7 @@ function* structTypes(ctx: GeneratorContext): DocumentParts {
   for (const structName of Object.keys(app.structs)) {
     // Emit the struct type
 
-    yield `export type ${sanitizer.makeSafeTypeIdentifier(structName)} = ${JSON.stringify(getStructAsObject(app.structs[structName], ctx), null, 2).replace(/"/g, '')}`
+    yield `export type ${sanitizer.makeSafeTypeIdentifier(structName)} = ${renderStructType(getStructAsObject(app.structs[structName], ctx), sanitizer)}`
     yield NewLine
 
     // Emit method that converts ABI tuple to the struct object
@@ -261,7 +270,7 @@ function* templateVariableTypes(ctx: GeneratorContext): DocumentParts {
   yield IncIndent
 
   for (const name of Object.keys(ctx.app.templateVariables ?? {})) {
-    yield `${name}: ${getEquivalentType(ctx.app.templateVariables![name].type, 'output', ctx)},`
+    yield `${ctx.sanitizer.makeSafePropertyIdentifier(name)}: ${getEquivalentType(ctx.app.templateVariables![name].type, 'output', ctx)},`
   }
 
   yield DecIndentAndCloseBlock

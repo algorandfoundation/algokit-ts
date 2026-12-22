@@ -70,10 +70,10 @@ export type HelloWorldArgs = {
    * The object representation of the arguments for each method
    */
   obj: {
-    'hello(string)string': {
+    "hello(string)string": {
       name: string
     }
-    'hello_world_check(string)void': {
+    "hello_world_check(string)void": {
       name: string
     }
   }
@@ -81,8 +81,8 @@ export type HelloWorldArgs = {
    * The tuple representation of the arguments for each method
    */
   tuple: {
-    'hello(string)string': [name: string]
-    'hello_world_check(string)void': [name: string]
+    "hello(string)string": [name: string]
+    "hello_world_check(string)void": [name: string]
   }
 }
 
@@ -90,8 +90,8 @@ export type HelloWorldArgs = {
  * The return type for each method
  */
 export type HelloWorldReturns = {
-  'hello(string)string': string
-  'hello_world_check(string)void': void
+  "hello(string)string": string
+  "hello_world_check(string)void": void
 }
 
 /**
@@ -102,15 +102,15 @@ export type HelloWorldTypes = {
    * Maps method signatures / names to their argument and return types.
    */
   methods:
-    & Record<'hello(string)string' | 'hello', {
-      argsObj: HelloWorldArgs['obj']['hello(string)string']
-      argsTuple: HelloWorldArgs['tuple']['hello(string)string']
-      returns: HelloWorldReturns['hello(string)string']
+    & Record<"hello(string)string" | "hello", {
+      argsObj: HelloWorldArgs['obj']["hello(string)string"]
+      argsTuple: HelloWorldArgs['tuple']["hello(string)string"]
+      returns: HelloWorldReturns["hello(string)string"]
     }>
-    & Record<'hello_world_check(string)void' | 'hello_world_check', {
-      argsObj: HelloWorldArgs['obj']['hello_world_check(string)void']
-      argsTuple: HelloWorldArgs['tuple']['hello_world_check(string)void']
-      returns: HelloWorldReturns['hello_world_check(string)void']
+    & Record<"hello_world_check(string)void" | "hello_world_check", {
+      argsObj: HelloWorldArgs['obj']["hello_world_check(string)void"]
+      argsTuple: HelloWorldArgs['tuple']["hello_world_check(string)void"]
+      returns: HelloWorldReturns["hello_world_check(string)void"]
     }>
 }
 
@@ -186,10 +186,10 @@ export abstract class HelloWorldParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static hello(params: CallParams<HelloWorldArgs['obj']['hello(string)string'] | HelloWorldArgs['tuple']['hello(string)string']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static hello(params: CallParams<HelloWorldArgs['obj']["hello(string)string"] | HelloWorldArgs['tuple']["hello(string)string"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'hello(string)string' as const,
+      method: "hello(string)string" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.name],
     }
   }
@@ -199,10 +199,10 @@ export abstract class HelloWorldParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static hello_world_check(params: CallParams<HelloWorldArgs['obj']['hello_world_check(string)void'] | HelloWorldArgs['tuple']['hello_world_check(string)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static hello_world_check(params: CallParams<HelloWorldArgs['obj']["hello_world_check(string)void"] | HelloWorldArgs['tuple']["hello_world_check(string)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'hello_world_check(string)void' as const,
+      method: "hello_world_check(string)void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.name],
     }
   }
@@ -512,7 +512,7 @@ export class HelloWorldClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    hello: (params: CallParams<HelloWorldArgs['obj']['hello(string)string'] | HelloWorldArgs['tuple']['hello(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    hello: (params: CallParams<HelloWorldArgs['obj']["hello(string)string"] | HelloWorldArgs['tuple']["hello(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(HelloWorldParamsFactory.hello(params))
     },
 
@@ -522,7 +522,7 @@ export class HelloWorldClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    hello_world_check: (params: CallParams<HelloWorldArgs['obj']['hello_world_check(string)void'] | HelloWorldArgs['tuple']['hello_world_check(string)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    hello_world_check: (params: CallParams<HelloWorldArgs['obj']["hello_world_check(string)void"] | HelloWorldArgs['tuple']["hello_world_check(string)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(HelloWorldParamsFactory.hello_world_check(params))
     },
 
@@ -578,7 +578,7 @@ export class HelloWorldClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    hello: (params: CallParams<HelloWorldArgs['obj']['hello(string)string'] | HelloWorldArgs['tuple']['hello(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    hello: (params: CallParams<HelloWorldArgs['obj']["hello(string)string"] | HelloWorldArgs['tuple']["hello(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(HelloWorldParamsFactory.hello(params))
     },
 
@@ -588,7 +588,7 @@ export class HelloWorldClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    hello_world_check: (params: CallParams<HelloWorldArgs['obj']['hello_world_check(string)void'] | HelloWorldArgs['tuple']['hello_world_check(string)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    hello_world_check: (params: CallParams<HelloWorldArgs['obj']["hello_world_check(string)void"] | HelloWorldArgs['tuple']["hello_world_check(string)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(HelloWorldParamsFactory.hello_world_check(params))
     },
 
@@ -644,9 +644,9 @@ export class HelloWorldClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    hello: async (params: CallParams<HelloWorldArgs['obj']['hello(string)string'] | HelloWorldArgs['tuple']['hello(string)string']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    hello: async (params: CallParams<HelloWorldArgs['obj']["hello(string)string"] | HelloWorldArgs['tuple']["hello(string)string"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(HelloWorldParamsFactory.hello(params))
-      return {...result, return: result.return as unknown as (undefined | HelloWorldReturns['hello(string)string'])}
+      return {...result, return: result.return as unknown as (undefined | HelloWorldReturns["hello(string)string"])}
     },
 
     /**
@@ -655,9 +655,9 @@ export class HelloWorldClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    hello_world_check: async (params: CallParams<HelloWorldArgs['obj']['hello_world_check(string)void'] | HelloWorldArgs['tuple']['hello_world_check(string)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    hello_world_check: async (params: CallParams<HelloWorldArgs['obj']["hello_world_check(string)void"] | HelloWorldArgs['tuple']["hello_world_check(string)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(HelloWorldParamsFactory.hello_world_check(params))
-      return {...result, return: result.return as unknown as (undefined | HelloWorldReturns['hello_world_check(string)void'])}
+      return {...result, return: result.return as unknown as (undefined | HelloWorldReturns["hello_world_check(string)void"])}
     },
 
   }
@@ -687,15 +687,15 @@ export class HelloWorldClient {
       /**
        * Add a hello(string)string method call against the HelloWorld contract
        */
-      hello(params: CallParams<HelloWorldArgs['obj']['hello(string)string'] | HelloWorldArgs['tuple']['hello(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      hello(params: CallParams<HelloWorldArgs['obj']["hello(string)string"] | HelloWorldArgs['tuple']["hello(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.hello(params)))
-        resultMappers.push((v) => client.decodeReturnValue('hello(string)string', v))
+        resultMappers.push((v) => client.decodeReturnValue("hello(string)string", v))
         return this
       },
       /**
        * Add a hello_world_check(string)void method call against the HelloWorld contract
        */
-      hello_world_check(params: CallParams<HelloWorldArgs['obj']['hello_world_check(string)void'] | HelloWorldArgs['tuple']['hello_world_check(string)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      hello_world_check(params: CallParams<HelloWorldArgs['obj']["hello_world_check(string)void"] | HelloWorldArgs['tuple']["hello_world_check(string)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.hello_world_check(params)))
         resultMappers.push(undefined)
         return this
@@ -758,7 +758,7 @@ export type HelloWorldComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  hello(params?: CallParams<HelloWorldArgs['obj']['hello(string)string'] | HelloWorldArgs['tuple']['hello(string)string']>): HelloWorldComposer<[...TReturns, HelloWorldReturns['hello(string)string'] | undefined]>
+  hello(params?: CallParams<HelloWorldArgs['obj']["hello(string)string"] | HelloWorldArgs['tuple']["hello(string)string"]>): HelloWorldComposer<[...TReturns, HelloWorldReturns["hello(string)string"] | undefined]>
 
   /**
    * Calls the hello_world_check(string)void ABI method.
@@ -767,7 +767,7 @@ export type HelloWorldComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  hello_world_check(params?: CallParams<HelloWorldArgs['obj']['hello_world_check(string)void'] | HelloWorldArgs['tuple']['hello_world_check(string)void']>): HelloWorldComposer<[...TReturns, HelloWorldReturns['hello_world_check(string)void'] | undefined]>
+  hello_world_check(params?: CallParams<HelloWorldArgs['obj']["hello_world_check(string)void"] | HelloWorldArgs['tuple']["hello_world_check(string)void"]>): HelloWorldComposer<[...TReturns, HelloWorldReturns["hello_world_check(string)void"] | undefined]>
 
   /**
    * Gets available update methods

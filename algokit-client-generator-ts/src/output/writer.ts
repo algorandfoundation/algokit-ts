@@ -81,31 +81,31 @@ export function* indent(...parts: Array<Part | DocumentParts>) {
   yield DecIndent
 }
 
+function* jsDocLines(text: string | string[]) {
+  for (const line of [text].flat().flatMap((t) => t.replaceAll('*/', '*\\/').split(/\r\n|[\n\r\u2028\u2029]/))) {
+    yield ` * ${line}`
+  }
+}
+
 export function* jsDoc(
   docs: string | string[] | { description: string | string[]; abiDescription?: string; params?: Record<string, string>; returns?: string },
 ) {
   yield `/**`
   if (typeof docs === 'string' || Array.isArray(docs)) {
-    const description = typeof docs === 'string' ? [docs] : docs
-    for (const line of description) {
-      yield ` * ${line}`
-    }
+    yield* jsDocLines(docs)
   } else {
-    const description = typeof docs.description === 'string' ? [docs.description] : docs.description
-    for (const line of description) {
-      yield ` * ${line}`
-    }
+    yield* jsDocLines(docs.description)
     if (docs.abiDescription) {
       yield ' *'
-      yield ` * ${docs.abiDescription}`
+      yield* jsDocLines(docs.abiDescription)
     }
     if (docs.params || docs.returns) {
       yield ' *'
     }
     for (const [paramName, paramDesc] of Object.entries(docs.params ?? {})) {
-      yield ` * @param ${paramName} ${paramDesc}`
+      yield* jsDocLines(`@param ${paramName} ${paramDesc}`)
     }
-    if (docs.returns) yield ` * @returns ${docs.returns}`
+    if (docs.returns) yield* jsDocLines(`@returns ${docs.returns}`)
   }
   yield ' */'
 }

@@ -96,7 +96,7 @@ export type NFDInstanceArgs = {
    * The object representation of the arguments for each method
    */
   obj: {
-    'createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void': {
+    "createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void": {
       nfdName: string
       seller: string
       buyer: string
@@ -109,89 +109,88 @@ export type NFDInstanceArgs = {
       segmentRootAppId: bigint | number
       segmentRootCommissionAddr: string
     }
-    'updateApplication(string)void': {
+    "updateApplication(string)void": {
       versionNum: string
     }
-    'gas()void': Record<string, never>
-    'mintAsa(string,string)void': {
+    "gas()void": Record<string, never>
+    "mintAsa(string,string)void": {
       nfdName: string
       url: string
     }
-    'deleteFields(byte[][])void': {
+    "deleteFields(byte[][])void": {
       fieldNames: Uint8Array[]
     }
-    'updateSegmentCount(string,uint64)void': {
+    "updateSegmentCount(string,uint64)void": {
       childNfdName: string
       childNfdAppID: bigint | number
     }
-    'getFieldUpdateCost(byte[][])uint64': {
+    "getFieldUpdateCost(byte[][])uint64": {
       fieldAndVals: Uint8Array[]
     }
-    'updateFields(byte[][])void': {
+    "updateFields(byte[][])void": {
       fieldAndVals: Uint8Array[]
     }
-    'readField(byte[])byte[]': {
+    "readField(byte[])byte[]": {
       fieldName: Uint8Array
     }
-    'offerForSale(uint64,address)void': {
+    "offerForSale(uint64,address)void": {
       sellAmount: bigint | number
       reservedFor: string
     }
-    'cancelSale()void': Record<string, never>
-    'postOffer(uint64,string)void': {
+    "cancelSale()void": Record<string, never>
+    "postOffer(uint64,string)void": {
       offer: bigint | number
       note: string
     }
-    'mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)': {
+    "mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)": {
       oneYearPrice: bigint | number
       segmentPlatformCostInAlgo: bigint | number
     }
-    'purchase(pay)void': {
+    "purchase(pay)void": {
       payment: AppMethodCallTransactionArgument
     }
-    'isAddressInField(string,address)bool': {
+    "isAddressInField(string,address)bool": {
       fieldName: string
       address: string
     }
-    'getRenewPrice()uint64': Record<string, never>
-    'updateHash(byte[])void': {
+    "getRenewPrice()uint64": Record<string, never>
+    "updateHash(byte[])void": {
       hash: Uint8Array
     }
-    'contractLock(bool)void': {
+    "contractLock(bool)void": {
       lock: boolean
     }
-    'segmentLock(bool,uint64)void': {
+    "segmentLock(bool,uint64)void": {
       lock: boolean
       usdPrice: bigint | number
     }
-    'vaultOptInLock(bool)void': {
+    "vaultOptInLock(bool)void": {
       lock: boolean
     }
-    'vaultOptIn(uint64[])void': {
+    "vaultOptIn(uint64[])void": {
       assets: bigint[] | number[]
     }
-    'vaultSend(uint64,address,string,uint64,uint64[])void': {
+    "vaultSend(uint64,address,string,uint64,uint64[])void": {
       amount: bigint | number
       receiver: string
       note: string
       asset: bigint | number
       otherAssets: bigint[] | number[]
     }
-    'renew(pay)void': {
+    "renew(pay)void": {
       /**
        * The payment transaction from which the renewal period is determined..
        */
       payment: AppMethodCallTransactionArgument
     }
-    'setPrimaryAddress(string,address)void': {
+    "setPrimaryAddress(string,address)void": {
       fieldName: string
       address: string
     }
-    'registryAddingVerifiedAddress(string,string)bool': {
+    "registryAddingVerifiedAddress(string,string)bool": {
       /**
-      * - MUST START with u.cav. (!)
-      gets 'added' to 'set' in next arg - must be fixed-sized bytes
-
+       * - MUST START with u.cav. (!)
+       * gets 'added' to 'set' in next arg - must be fixed-sized bytes
        */
       fieldBeingVerified: string
       /**
@@ -199,7 +198,7 @@ export type NFDInstanceArgs = {
        */
       fieldSetName: string
     }
-    'registryRemovingVerifiedAddress(string,address,address)bool': {
+    "registryRemovingVerifiedAddress(string,address,address)bool": {
       /**
        * The field being changed in the address registry.
        */
@@ -209,9 +208,8 @@ export type NFDInstanceArgs = {
        */
       address: string
       /**
-      * the address to send reclaimed MBR (if any)
-      boolean - true if valid removed
-
+       * the address to send reclaimed MBR (if any)
+       *  boolean - true if valid removed
        */
       mbrRefundDest: string
     }
@@ -220,32 +218,32 @@ export type NFDInstanceArgs = {
    * The tuple representation of the arguments for each method
    */
   tuple: {
-    'createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void': [nfdName: string, seller: string, buyer: string, purchaseAmount: bigint | number, expTime: bigint | number, commission1Addr: string, commission1Pct: bigint | number, commission2Addr: string, commission2Pct: bigint | number, segmentRootAppId: bigint | number, segmentRootCommissionAddr: string]
-    'updateApplication(string)void': [versionNum: string]
-    'gas()void': []
-    'mintAsa(string,string)void': [nfdName: string, url: string]
-    'deleteFields(byte[][])void': [fieldNames: Uint8Array[]]
-    'updateSegmentCount(string,uint64)void': [childNfdName: string, childNfdAppID: bigint | number]
-    'getFieldUpdateCost(byte[][])uint64': [fieldAndVals: Uint8Array[]]
-    'updateFields(byte[][])void': [fieldAndVals: Uint8Array[]]
-    'readField(byte[])byte[]': [fieldName: Uint8Array]
-    'offerForSale(uint64,address)void': [sellAmount: bigint | number, reservedFor: string]
-    'cancelSale()void': []
-    'postOffer(uint64,string)void': [offer: bigint | number, note: string]
-    'mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)': [oneYearPrice: bigint | number, segmentPlatformCostInAlgo: bigint | number]
-    'purchase(pay)void': [payment: AppMethodCallTransactionArgument]
-    'isAddressInField(string,address)bool': [fieldName: string, address: string]
-    'getRenewPrice()uint64': []
-    'updateHash(byte[])void': [hash: Uint8Array]
-    'contractLock(bool)void': [lock: boolean]
-    'segmentLock(bool,uint64)void': [lock: boolean, usdPrice: bigint | number]
-    'vaultOptInLock(bool)void': [lock: boolean]
-    'vaultOptIn(uint64[])void': [assets: bigint[] | number[]]
-    'vaultSend(uint64,address,string,uint64,uint64[])void': [amount: bigint | number, receiver: string, note: string, asset: bigint | number, otherAssets: bigint[] | number[]]
-    'renew(pay)void': [payment: AppMethodCallTransactionArgument]
-    'setPrimaryAddress(string,address)void': [fieldName: string, address: string]
-    'registryAddingVerifiedAddress(string,string)bool': [fieldBeingVerified: string, fieldSetName: string]
-    'registryRemovingVerifiedAddress(string,address,address)bool': [fieldBeingChanged: string, address: string, mbrRefundDest: string]
+    "createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void": [nfdName: string, seller: string, buyer: string, purchaseAmount: bigint | number, expTime: bigint | number, commission1Addr: string, commission1Pct: bigint | number, commission2Addr: string, commission2Pct: bigint | number, segmentRootAppId: bigint | number, segmentRootCommissionAddr: string]
+    "updateApplication(string)void": [versionNum: string]
+    "gas()void": []
+    "mintAsa(string,string)void": [nfdName: string, url: string]
+    "deleteFields(byte[][])void": [fieldNames: Uint8Array[]]
+    "updateSegmentCount(string,uint64)void": [childNfdName: string, childNfdAppID: bigint | number]
+    "getFieldUpdateCost(byte[][])uint64": [fieldAndVals: Uint8Array[]]
+    "updateFields(byte[][])void": [fieldAndVals: Uint8Array[]]
+    "readField(byte[])byte[]": [fieldName: Uint8Array]
+    "offerForSale(uint64,address)void": [sellAmount: bigint | number, reservedFor: string]
+    "cancelSale()void": []
+    "postOffer(uint64,string)void": [offer: bigint | number, note: string]
+    "mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)": [oneYearPrice: bigint | number, segmentPlatformCostInAlgo: bigint | number]
+    "purchase(pay)void": [payment: AppMethodCallTransactionArgument]
+    "isAddressInField(string,address)bool": [fieldName: string, address: string]
+    "getRenewPrice()uint64": []
+    "updateHash(byte[])void": [hash: Uint8Array]
+    "contractLock(bool)void": [lock: boolean]
+    "segmentLock(bool,uint64)void": [lock: boolean, usdPrice: bigint | number]
+    "vaultOptInLock(bool)void": [lock: boolean]
+    "vaultOptIn(uint64[])void": [assets: bigint[] | number[]]
+    "vaultSend(uint64,address,string,uint64,uint64[])void": [amount: bigint | number, receiver: string, note: string, asset: bigint | number, otherAssets: bigint[] | number[]]
+    "renew(pay)void": [payment: AppMethodCallTransactionArgument]
+    "setPrimaryAddress(string,address)void": [fieldName: string, address: string]
+    "registryAddingVerifiedAddress(string,string)bool": [fieldBeingVerified: string, fieldSetName: string]
+    "registryRemovingVerifiedAddress(string,address,address)bool": [fieldBeingChanged: string, address: string, mbrRefundDest: string]
   }
 }
 
@@ -253,32 +251,32 @@ export type NFDInstanceArgs = {
  * The return type for each method
  */
 export type NFDInstanceReturns = {
-  'createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void': void
-  'updateApplication(string)void': void
-  'gas()void': void
-  'mintAsa(string,string)void': void
-  'deleteFields(byte[][])void': void
-  'updateSegmentCount(string,uint64)void': void
-  'getFieldUpdateCost(byte[][])uint64': bigint
-  'updateFields(byte[][])void': void
-  'readField(byte[])byte[]': Uint8Array
-  'offerForSale(uint64,address)void': void
-  'cancelSale()void': void
-  'postOffer(uint64,string)void': void
-  'mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)': PayoutInfo
-  'purchase(pay)void': void
-  'isAddressInField(string,address)bool': boolean
-  'getRenewPrice()uint64': bigint
-  'updateHash(byte[])void': void
-  'contractLock(bool)void': void
-  'segmentLock(bool,uint64)void': void
-  'vaultOptInLock(bool)void': void
-  'vaultOptIn(uint64[])void': void
-  'vaultSend(uint64,address,string,uint64,uint64[])void': void
-  'renew(pay)void': void
-  'setPrimaryAddress(string,address)void': void
-  'registryAddingVerifiedAddress(string,string)bool': boolean
-  'registryRemovingVerifiedAddress(string,address,address)bool': boolean
+  "createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void": void
+  "updateApplication(string)void": void
+  "gas()void": void
+  "mintAsa(string,string)void": void
+  "deleteFields(byte[][])void": void
+  "updateSegmentCount(string,uint64)void": void
+  "getFieldUpdateCost(byte[][])uint64": bigint
+  "updateFields(byte[][])void": void
+  "readField(byte[])byte[]": Uint8Array
+  "offerForSale(uint64,address)void": void
+  "cancelSale()void": void
+  "postOffer(uint64,string)void": void
+  "mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)": PayoutInfo
+  "purchase(pay)void": void
+  "isAddressInField(string,address)bool": boolean
+  "getRenewPrice()uint64": bigint
+  "updateHash(byte[])void": void
+  "contractLock(bool)void": void
+  "segmentLock(bool,uint64)void": void
+  "vaultOptInLock(bool)void": void
+  "vaultOptIn(uint64[])void": void
+  "vaultSend(uint64,address,string,uint64,uint64[])void": void
+  "renew(pay)void": void
+  "setPrimaryAddress(string,address)void": void
+  "registryAddingVerifiedAddress(string,string)bool": boolean
+  "registryRemovingVerifiedAddress(string,address,address)bool": boolean
 }
 
 /**
@@ -289,138 +287,138 @@ export type NFDInstanceTypes = {
    * Maps method signatures / names to their argument and return types.
    */
   methods:
-    & Record<'createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void' | 'createApplication', {
-      argsObj: NFDInstanceArgs['obj']['createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void']
-      argsTuple: NFDInstanceArgs['tuple']['createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void']
-      returns: NFDInstanceReturns['createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void']
+    & Record<"createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void" | "createApplication", {
+      argsObj: NFDInstanceArgs['obj']["createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void"]
+      argsTuple: NFDInstanceArgs['tuple']["createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void"]
+      returns: NFDInstanceReturns["createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void"]
     }>
-    & Record<'updateApplication(string)void' | 'updateApplication', {
-      argsObj: NFDInstanceArgs['obj']['updateApplication(string)void']
-      argsTuple: NFDInstanceArgs['tuple']['updateApplication(string)void']
-      returns: NFDInstanceReturns['updateApplication(string)void']
+    & Record<"updateApplication(string)void" | "updateApplication", {
+      argsObj: NFDInstanceArgs['obj']["updateApplication(string)void"]
+      argsTuple: NFDInstanceArgs['tuple']["updateApplication(string)void"]
+      returns: NFDInstanceReturns["updateApplication(string)void"]
     }>
-    & Record<'gas()void' | 'gas', {
-      argsObj: NFDInstanceArgs['obj']['gas()void']
-      argsTuple: NFDInstanceArgs['tuple']['gas()void']
-      returns: NFDInstanceReturns['gas()void']
+    & Record<"gas()void" | "gas", {
+      argsObj: NFDInstanceArgs['obj']["gas()void"]
+      argsTuple: NFDInstanceArgs['tuple']["gas()void"]
+      returns: NFDInstanceReturns["gas()void"]
     }>
-    & Record<'mintAsa(string,string)void' | 'mintAsa', {
-      argsObj: NFDInstanceArgs['obj']['mintAsa(string,string)void']
-      argsTuple: NFDInstanceArgs['tuple']['mintAsa(string,string)void']
-      returns: NFDInstanceReturns['mintAsa(string,string)void']
+    & Record<"mintAsa(string,string)void" | "mintAsa", {
+      argsObj: NFDInstanceArgs['obj']["mintAsa(string,string)void"]
+      argsTuple: NFDInstanceArgs['tuple']["mintAsa(string,string)void"]
+      returns: NFDInstanceReturns["mintAsa(string,string)void"]
     }>
-    & Record<'deleteFields(byte[][])void' | 'deleteFields', {
-      argsObj: NFDInstanceArgs['obj']['deleteFields(byte[][])void']
-      argsTuple: NFDInstanceArgs['tuple']['deleteFields(byte[][])void']
-      returns: NFDInstanceReturns['deleteFields(byte[][])void']
+    & Record<"deleteFields(byte[][])void" | "deleteFields", {
+      argsObj: NFDInstanceArgs['obj']["deleteFields(byte[][])void"]
+      argsTuple: NFDInstanceArgs['tuple']["deleteFields(byte[][])void"]
+      returns: NFDInstanceReturns["deleteFields(byte[][])void"]
     }>
-    & Record<'updateSegmentCount(string,uint64)void' | 'updateSegmentCount', {
-      argsObj: NFDInstanceArgs['obj']['updateSegmentCount(string,uint64)void']
-      argsTuple: NFDInstanceArgs['tuple']['updateSegmentCount(string,uint64)void']
-      returns: NFDInstanceReturns['updateSegmentCount(string,uint64)void']
+    & Record<"updateSegmentCount(string,uint64)void" | "updateSegmentCount", {
+      argsObj: NFDInstanceArgs['obj']["updateSegmentCount(string,uint64)void"]
+      argsTuple: NFDInstanceArgs['tuple']["updateSegmentCount(string,uint64)void"]
+      returns: NFDInstanceReturns["updateSegmentCount(string,uint64)void"]
     }>
-    & Record<'getFieldUpdateCost(byte[][])uint64' | 'getFieldUpdateCost', {
-      argsObj: NFDInstanceArgs['obj']['getFieldUpdateCost(byte[][])uint64']
-      argsTuple: NFDInstanceArgs['tuple']['getFieldUpdateCost(byte[][])uint64']
-      returns: NFDInstanceReturns['getFieldUpdateCost(byte[][])uint64']
+    & Record<"getFieldUpdateCost(byte[][])uint64" | "getFieldUpdateCost", {
+      argsObj: NFDInstanceArgs['obj']["getFieldUpdateCost(byte[][])uint64"]
+      argsTuple: NFDInstanceArgs['tuple']["getFieldUpdateCost(byte[][])uint64"]
+      returns: NFDInstanceReturns["getFieldUpdateCost(byte[][])uint64"]
     }>
-    & Record<'updateFields(byte[][])void' | 'updateFields', {
-      argsObj: NFDInstanceArgs['obj']['updateFields(byte[][])void']
-      argsTuple: NFDInstanceArgs['tuple']['updateFields(byte[][])void']
-      returns: NFDInstanceReturns['updateFields(byte[][])void']
+    & Record<"updateFields(byte[][])void" | "updateFields", {
+      argsObj: NFDInstanceArgs['obj']["updateFields(byte[][])void"]
+      argsTuple: NFDInstanceArgs['tuple']["updateFields(byte[][])void"]
+      returns: NFDInstanceReturns["updateFields(byte[][])void"]
     }>
-    & Record<'readField(byte[])byte[]' | 'readField', {
-      argsObj: NFDInstanceArgs['obj']['readField(byte[])byte[]']
-      argsTuple: NFDInstanceArgs['tuple']['readField(byte[])byte[]']
-      returns: NFDInstanceReturns['readField(byte[])byte[]']
+    & Record<"readField(byte[])byte[]" | "readField", {
+      argsObj: NFDInstanceArgs['obj']["readField(byte[])byte[]"]
+      argsTuple: NFDInstanceArgs['tuple']["readField(byte[])byte[]"]
+      returns: NFDInstanceReturns["readField(byte[])byte[]"]
     }>
-    & Record<'offerForSale(uint64,address)void' | 'offerForSale', {
-      argsObj: NFDInstanceArgs['obj']['offerForSale(uint64,address)void']
-      argsTuple: NFDInstanceArgs['tuple']['offerForSale(uint64,address)void']
-      returns: NFDInstanceReturns['offerForSale(uint64,address)void']
+    & Record<"offerForSale(uint64,address)void" | "offerForSale", {
+      argsObj: NFDInstanceArgs['obj']["offerForSale(uint64,address)void"]
+      argsTuple: NFDInstanceArgs['tuple']["offerForSale(uint64,address)void"]
+      returns: NFDInstanceReturns["offerForSale(uint64,address)void"]
     }>
-    & Record<'cancelSale()void' | 'cancelSale', {
-      argsObj: NFDInstanceArgs['obj']['cancelSale()void']
-      argsTuple: NFDInstanceArgs['tuple']['cancelSale()void']
-      returns: NFDInstanceReturns['cancelSale()void']
+    & Record<"cancelSale()void" | "cancelSale", {
+      argsObj: NFDInstanceArgs['obj']["cancelSale()void"]
+      argsTuple: NFDInstanceArgs['tuple']["cancelSale()void"]
+      returns: NFDInstanceReturns["cancelSale()void"]
     }>
-    & Record<'postOffer(uint64,string)void' | 'postOffer', {
-      argsObj: NFDInstanceArgs['obj']['postOffer(uint64,string)void']
-      argsTuple: NFDInstanceArgs['tuple']['postOffer(uint64,string)void']
-      returns: NFDInstanceReturns['postOffer(uint64,string)void']
+    & Record<"postOffer(uint64,string)void" | "postOffer", {
+      argsObj: NFDInstanceArgs['obj']["postOffer(uint64,string)void"]
+      argsTuple: NFDInstanceArgs['tuple']["postOffer(uint64,string)void"]
+      returns: NFDInstanceReturns["postOffer(uint64,string)void"]
     }>
-    & Record<'mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)' | 'mintPayout', {
-      argsObj: NFDInstanceArgs['obj']['mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)']
-      argsTuple: NFDInstanceArgs['tuple']['mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)']
-      returns: NFDInstanceReturns['mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)']
+    & Record<"mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)" | "mintPayout", {
+      argsObj: NFDInstanceArgs['obj']["mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)"]
+      argsTuple: NFDInstanceArgs['tuple']["mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)"]
+      returns: NFDInstanceReturns["mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)"]
     }>
-    & Record<'purchase(pay)void' | 'purchase', {
-      argsObj: NFDInstanceArgs['obj']['purchase(pay)void']
-      argsTuple: NFDInstanceArgs['tuple']['purchase(pay)void']
-      returns: NFDInstanceReturns['purchase(pay)void']
+    & Record<"purchase(pay)void" | "purchase", {
+      argsObj: NFDInstanceArgs['obj']["purchase(pay)void"]
+      argsTuple: NFDInstanceArgs['tuple']["purchase(pay)void"]
+      returns: NFDInstanceReturns["purchase(pay)void"]
     }>
-    & Record<'isAddressInField(string,address)bool' | 'isAddressInField', {
-      argsObj: NFDInstanceArgs['obj']['isAddressInField(string,address)bool']
-      argsTuple: NFDInstanceArgs['tuple']['isAddressInField(string,address)bool']
-      returns: NFDInstanceReturns['isAddressInField(string,address)bool']
+    & Record<"isAddressInField(string,address)bool" | "isAddressInField", {
+      argsObj: NFDInstanceArgs['obj']["isAddressInField(string,address)bool"]
+      argsTuple: NFDInstanceArgs['tuple']["isAddressInField(string,address)bool"]
+      returns: NFDInstanceReturns["isAddressInField(string,address)bool"]
     }>
-    & Record<'getRenewPrice()uint64' | 'getRenewPrice', {
-      argsObj: NFDInstanceArgs['obj']['getRenewPrice()uint64']
-      argsTuple: NFDInstanceArgs['tuple']['getRenewPrice()uint64']
-      returns: NFDInstanceReturns['getRenewPrice()uint64']
+    & Record<"getRenewPrice()uint64" | "getRenewPrice", {
+      argsObj: NFDInstanceArgs['obj']["getRenewPrice()uint64"]
+      argsTuple: NFDInstanceArgs['tuple']["getRenewPrice()uint64"]
+      returns: NFDInstanceReturns["getRenewPrice()uint64"]
     }>
-    & Record<'updateHash(byte[])void' | 'updateHash', {
-      argsObj: NFDInstanceArgs['obj']['updateHash(byte[])void']
-      argsTuple: NFDInstanceArgs['tuple']['updateHash(byte[])void']
-      returns: NFDInstanceReturns['updateHash(byte[])void']
+    & Record<"updateHash(byte[])void" | "updateHash", {
+      argsObj: NFDInstanceArgs['obj']["updateHash(byte[])void"]
+      argsTuple: NFDInstanceArgs['tuple']["updateHash(byte[])void"]
+      returns: NFDInstanceReturns["updateHash(byte[])void"]
     }>
-    & Record<'contractLock(bool)void' | 'contractLock', {
-      argsObj: NFDInstanceArgs['obj']['contractLock(bool)void']
-      argsTuple: NFDInstanceArgs['tuple']['contractLock(bool)void']
-      returns: NFDInstanceReturns['contractLock(bool)void']
+    & Record<"contractLock(bool)void" | "contractLock", {
+      argsObj: NFDInstanceArgs['obj']["contractLock(bool)void"]
+      argsTuple: NFDInstanceArgs['tuple']["contractLock(bool)void"]
+      returns: NFDInstanceReturns["contractLock(bool)void"]
     }>
-    & Record<'segmentLock(bool,uint64)void' | 'segmentLock', {
-      argsObj: NFDInstanceArgs['obj']['segmentLock(bool,uint64)void']
-      argsTuple: NFDInstanceArgs['tuple']['segmentLock(bool,uint64)void']
-      returns: NFDInstanceReturns['segmentLock(bool,uint64)void']
+    & Record<"segmentLock(bool,uint64)void" | "segmentLock", {
+      argsObj: NFDInstanceArgs['obj']["segmentLock(bool,uint64)void"]
+      argsTuple: NFDInstanceArgs['tuple']["segmentLock(bool,uint64)void"]
+      returns: NFDInstanceReturns["segmentLock(bool,uint64)void"]
     }>
-    & Record<'vaultOptInLock(bool)void' | 'vaultOptInLock', {
-      argsObj: NFDInstanceArgs['obj']['vaultOptInLock(bool)void']
-      argsTuple: NFDInstanceArgs['tuple']['vaultOptInLock(bool)void']
-      returns: NFDInstanceReturns['vaultOptInLock(bool)void']
+    & Record<"vaultOptInLock(bool)void" | "vaultOptInLock", {
+      argsObj: NFDInstanceArgs['obj']["vaultOptInLock(bool)void"]
+      argsTuple: NFDInstanceArgs['tuple']["vaultOptInLock(bool)void"]
+      returns: NFDInstanceReturns["vaultOptInLock(bool)void"]
     }>
-    & Record<'vaultOptIn(uint64[])void' | 'vaultOptIn', {
-      argsObj: NFDInstanceArgs['obj']['vaultOptIn(uint64[])void']
-      argsTuple: NFDInstanceArgs['tuple']['vaultOptIn(uint64[])void']
-      returns: NFDInstanceReturns['vaultOptIn(uint64[])void']
+    & Record<"vaultOptIn(uint64[])void" | "vaultOptIn", {
+      argsObj: NFDInstanceArgs['obj']["vaultOptIn(uint64[])void"]
+      argsTuple: NFDInstanceArgs['tuple']["vaultOptIn(uint64[])void"]
+      returns: NFDInstanceReturns["vaultOptIn(uint64[])void"]
     }>
-    & Record<'vaultSend(uint64,address,string,uint64,uint64[])void' | 'vaultSend', {
-      argsObj: NFDInstanceArgs['obj']['vaultSend(uint64,address,string,uint64,uint64[])void']
-      argsTuple: NFDInstanceArgs['tuple']['vaultSend(uint64,address,string,uint64,uint64[])void']
-      returns: NFDInstanceReturns['vaultSend(uint64,address,string,uint64,uint64[])void']
+    & Record<"vaultSend(uint64,address,string,uint64,uint64[])void" | "vaultSend", {
+      argsObj: NFDInstanceArgs['obj']["vaultSend(uint64,address,string,uint64,uint64[])void"]
+      argsTuple: NFDInstanceArgs['tuple']["vaultSend(uint64,address,string,uint64,uint64[])void"]
+      returns: NFDInstanceReturns["vaultSend(uint64,address,string,uint64,uint64[])void"]
     }>
-    & Record<'renew(pay)void' | 'renew', {
-      argsObj: NFDInstanceArgs['obj']['renew(pay)void']
-      argsTuple: NFDInstanceArgs['tuple']['renew(pay)void']
-      returns: NFDInstanceReturns['renew(pay)void']
+    & Record<"renew(pay)void" | "renew", {
+      argsObj: NFDInstanceArgs['obj']["renew(pay)void"]
+      argsTuple: NFDInstanceArgs['tuple']["renew(pay)void"]
+      returns: NFDInstanceReturns["renew(pay)void"]
     }>
-    & Record<'setPrimaryAddress(string,address)void' | 'setPrimaryAddress', {
-      argsObj: NFDInstanceArgs['obj']['setPrimaryAddress(string,address)void']
-      argsTuple: NFDInstanceArgs['tuple']['setPrimaryAddress(string,address)void']
-      returns: NFDInstanceReturns['setPrimaryAddress(string,address)void']
+    & Record<"setPrimaryAddress(string,address)void" | "setPrimaryAddress", {
+      argsObj: NFDInstanceArgs['obj']["setPrimaryAddress(string,address)void"]
+      argsTuple: NFDInstanceArgs['tuple']["setPrimaryAddress(string,address)void"]
+      returns: NFDInstanceReturns["setPrimaryAddress(string,address)void"]
     }>
-    & Record<'registryAddingVerifiedAddress(string,string)bool' | 'registryAddingVerifiedAddress', {
-      argsObj: NFDInstanceArgs['obj']['registryAddingVerifiedAddress(string,string)bool']
-      argsTuple: NFDInstanceArgs['tuple']['registryAddingVerifiedAddress(string,string)bool']
+    & Record<"registryAddingVerifiedAddress(string,string)bool" | "registryAddingVerifiedAddress", {
+      argsObj: NFDInstanceArgs['obj']["registryAddingVerifiedAddress(string,string)bool"]
+      argsTuple: NFDInstanceArgs['tuple']["registryAddingVerifiedAddress(string,string)bool"]
       /**
        * true if added or already present, false otherwise
        */
-      returns: NFDInstanceReturns['registryAddingVerifiedAddress(string,string)bool']
+      returns: NFDInstanceReturns["registryAddingVerifiedAddress(string,string)bool"]
     }>
-    & Record<'registryRemovingVerifiedAddress(string,address,address)bool' | 'registryRemovingVerifiedAddress', {
-      argsObj: NFDInstanceArgs['obj']['registryRemovingVerifiedAddress(string,address,address)bool']
-      argsTuple: NFDInstanceArgs['tuple']['registryRemovingVerifiedAddress(string,address,address)bool']
-      returns: NFDInstanceReturns['registryRemovingVerifiedAddress(string,address,address)bool']
+    & Record<"registryRemovingVerifiedAddress(string,address,address)bool" | "registryRemovingVerifiedAddress", {
+      argsObj: NFDInstanceArgs['obj']["registryRemovingVerifiedAddress(string,address,address)bool"]
+      argsTuple: NFDInstanceArgs['tuple']["registryRemovingVerifiedAddress(string,address,address)bool"]
+      returns: NFDInstanceReturns["registryRemovingVerifiedAddress(string,address,address)bool"]
     }>
   /**
    * Defines the shape of the state of the application.
@@ -483,14 +481,14 @@ export type BoxKeysState = NFDInstanceTypes['state']['box']['keys']
  * Defines supported create method params for this smart contract
  */
 export type NFDInstanceCreateCallParams =
-  | Expand<CallParams<NFDInstanceArgs['obj']['createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void'] | NFDInstanceArgs['tuple']['createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void']> & {method: 'createApplication'} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
-  | Expand<CallParams<NFDInstanceArgs['obj']['createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void'] | NFDInstanceArgs['tuple']['createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void']> & {method: 'createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void'} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
+  | Expand<CallParams<NFDInstanceArgs['obj']["createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void"] | NFDInstanceArgs['tuple']["createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void"]> & {method: "createApplication"} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
+  | Expand<CallParams<NFDInstanceArgs['obj']["createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void"] | NFDInstanceArgs['tuple']["createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void"]> & {method: "createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void"} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
 /**
  * Defines supported update method params for this smart contract
  */
 export type NFDInstanceUpdateCallParams =
-  | Expand<CallParams<NFDInstanceArgs['obj']['updateApplication(string)void'] | NFDInstanceArgs['tuple']['updateApplication(string)void']> & {method: 'updateApplication'}>
-  | Expand<CallParams<NFDInstanceArgs['obj']['updateApplication(string)void'] | NFDInstanceArgs['tuple']['updateApplication(string)void']> & {method: 'updateApplication(string)void'}>
+  | Expand<CallParams<NFDInstanceArgs['obj']["updateApplication(string)void"] | NFDInstanceArgs['tuple']["updateApplication(string)void"]> & {method: "updateApplication"}>
+  | Expand<CallParams<NFDInstanceArgs['obj']["updateApplication(string)void"] | NFDInstanceArgs['tuple']["updateApplication(string)void"]> & {method: "updateApplication(string)void"}>
 /**
  * Defines arguments required for the deploy method.
  */
@@ -517,8 +515,8 @@ export abstract class NFDInstanceParamsFactory {
     return {
       _resolveByMethod<TParams extends NFDInstanceCreateCallParams & {method: string}>(params: TParams) {
         switch(params.method) {
-          case 'createApplication':
-          case 'createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void':
+          case "createApplication":
+          case "createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void":
             return NFDInstanceParamsFactory.create.createApplication(params)
         }
         throw new Error(`Unknown ' + verb + ' method`)
@@ -530,10 +528,10 @@ export abstract class NFDInstanceParamsFactory {
        * @param params Parameters for the call
        * @returns An `AppClientMethodCallParams` object for the call
        */
-      createApplication(params: CallParams<NFDInstanceArgs['obj']['createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void'] | NFDInstanceArgs['tuple']['createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void']> & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC}): AppClientMethodCallParams & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC} {
+      createApplication(params: CallParams<NFDInstanceArgs['obj']["createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void"] | NFDInstanceArgs['tuple']["createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void"]> & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC}): AppClientMethodCallParams & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC} {
         return {
           ...params,
-          method: 'createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void' as const,
+          method: "createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void" as const,
           args: Array.isArray(params.args) ? params.args : [params.args.nfdName, params.args.seller, params.args.buyer, params.args.purchaseAmount, params.args.expTime, params.args.commission1Addr, params.args.commission1Pct, params.args.commission2Addr, params.args.commission2Pct, params.args.segmentRootAppId, params.args.segmentRootCommissionAddr],
         }
       },
@@ -547,8 +545,8 @@ export abstract class NFDInstanceParamsFactory {
     return {
       _resolveByMethod<TParams extends NFDInstanceUpdateCallParams & {method: string}>(params: TParams) {
         switch(params.method) {
-          case 'updateApplication':
-          case 'updateApplication(string)void':
+          case "updateApplication":
+          case "updateApplication(string)void":
             return NFDInstanceParamsFactory.update.updateApplication(params)
         }
         throw new Error(`Unknown ' + verb + ' method`)
@@ -560,10 +558,10 @@ export abstract class NFDInstanceParamsFactory {
        * @param params Parameters for the call
        * @returns An `AppClientMethodCallParams` object for the call
        */
-      updateApplication(params: CallParams<NFDInstanceArgs['obj']['updateApplication(string)void'] | NFDInstanceArgs['tuple']['updateApplication(string)void']> & AppClientCompilationParams): AppClientMethodCallParams & AppClientCompilationParams {
+      updateApplication(params: CallParams<NFDInstanceArgs['obj']["updateApplication(string)void"] | NFDInstanceArgs['tuple']["updateApplication(string)void"]> & AppClientCompilationParams): AppClientMethodCallParams & AppClientCompilationParams {
         return {
           ...params,
-          method: 'updateApplication(string)void' as const,
+          method: "updateApplication(string)void" as const,
           args: Array.isArray(params.args) ? params.args : [params.args.versionNum],
         }
       },
@@ -576,10 +574,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static gas(params: CallParams<NFDInstanceArgs['obj']['gas()void'] | NFDInstanceArgs['tuple']['gas()void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static gas(params: CallParams<NFDInstanceArgs['obj']["gas()void"] | NFDInstanceArgs['tuple']["gas()void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'gas()void' as const,
+      method: "gas()void" as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -589,10 +587,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static mintAsa(params: CallParams<NFDInstanceArgs['obj']['mintAsa(string,string)void'] | NFDInstanceArgs['tuple']['mintAsa(string,string)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static mintAsa(params: CallParams<NFDInstanceArgs['obj']["mintAsa(string,string)void"] | NFDInstanceArgs['tuple']["mintAsa(string,string)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'mintAsa(string,string)void' as const,
+      method: "mintAsa(string,string)void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.nfdName, params.args.url],
     }
   }
@@ -602,10 +600,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static deleteFields(params: CallParams<NFDInstanceArgs['obj']['deleteFields(byte[][])void'] | NFDInstanceArgs['tuple']['deleteFields(byte[][])void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static deleteFields(params: CallParams<NFDInstanceArgs['obj']["deleteFields(byte[][])void"] | NFDInstanceArgs['tuple']["deleteFields(byte[][])void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'deleteFields(byte[][])void' as const,
+      method: "deleteFields(byte[][])void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.fieldNames],
     }
   }
@@ -615,10 +613,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static updateSegmentCount(params: CallParams<NFDInstanceArgs['obj']['updateSegmentCount(string,uint64)void'] | NFDInstanceArgs['tuple']['updateSegmentCount(string,uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static updateSegmentCount(params: CallParams<NFDInstanceArgs['obj']["updateSegmentCount(string,uint64)void"] | NFDInstanceArgs['tuple']["updateSegmentCount(string,uint64)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'updateSegmentCount(string,uint64)void' as const,
+      method: "updateSegmentCount(string,uint64)void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.childNfdName, params.args.childNfdAppID],
     }
   }
@@ -628,10 +626,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static getFieldUpdateCost(params: CallParams<NFDInstanceArgs['obj']['getFieldUpdateCost(byte[][])uint64'] | NFDInstanceArgs['tuple']['getFieldUpdateCost(byte[][])uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static getFieldUpdateCost(params: CallParams<NFDInstanceArgs['obj']["getFieldUpdateCost(byte[][])uint64"] | NFDInstanceArgs['tuple']["getFieldUpdateCost(byte[][])uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'getFieldUpdateCost(byte[][])uint64' as const,
+      method: "getFieldUpdateCost(byte[][])uint64" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.fieldAndVals],
     }
   }
@@ -641,10 +639,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static updateFields(params: CallParams<NFDInstanceArgs['obj']['updateFields(byte[][])void'] | NFDInstanceArgs['tuple']['updateFields(byte[][])void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static updateFields(params: CallParams<NFDInstanceArgs['obj']["updateFields(byte[][])void"] | NFDInstanceArgs['tuple']["updateFields(byte[][])void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'updateFields(byte[][])void' as const,
+      method: "updateFields(byte[][])void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.fieldAndVals],
     }
   }
@@ -654,10 +652,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static readField(params: CallParams<NFDInstanceArgs['obj']['readField(byte[])byte[]'] | NFDInstanceArgs['tuple']['readField(byte[])byte[]']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static readField(params: CallParams<NFDInstanceArgs['obj']["readField(byte[])byte[]"] | NFDInstanceArgs['tuple']["readField(byte[])byte[]"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'readField(byte[])byte[]' as const,
+      method: "readField(byte[])byte[]" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.fieldName],
     }
   }
@@ -667,10 +665,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static offerForSale(params: CallParams<NFDInstanceArgs['obj']['offerForSale(uint64,address)void'] | NFDInstanceArgs['tuple']['offerForSale(uint64,address)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static offerForSale(params: CallParams<NFDInstanceArgs['obj']["offerForSale(uint64,address)void"] | NFDInstanceArgs['tuple']["offerForSale(uint64,address)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'offerForSale(uint64,address)void' as const,
+      method: "offerForSale(uint64,address)void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.sellAmount, params.args.reservedFor],
     }
   }
@@ -680,10 +678,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static cancelSale(params: CallParams<NFDInstanceArgs['obj']['cancelSale()void'] | NFDInstanceArgs['tuple']['cancelSale()void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static cancelSale(params: CallParams<NFDInstanceArgs['obj']["cancelSale()void"] | NFDInstanceArgs['tuple']["cancelSale()void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'cancelSale()void' as const,
+      method: "cancelSale()void" as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -693,10 +691,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static postOffer(params: CallParams<NFDInstanceArgs['obj']['postOffer(uint64,string)void'] | NFDInstanceArgs['tuple']['postOffer(uint64,string)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static postOffer(params: CallParams<NFDInstanceArgs['obj']["postOffer(uint64,string)void"] | NFDInstanceArgs['tuple']["postOffer(uint64,string)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'postOffer(uint64,string)void' as const,
+      method: "postOffer(uint64,string)void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.offer, params.args.note],
     }
   }
@@ -706,10 +704,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static mintPayout(params: CallParams<NFDInstanceArgs['obj']['mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)'] | NFDInstanceArgs['tuple']['mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static mintPayout(params: CallParams<NFDInstanceArgs['obj']["mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)"] | NFDInstanceArgs['tuple']["mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)' as const,
+      method: "mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.oneYearPrice, params.args.segmentPlatformCostInAlgo],
     }
   }
@@ -719,10 +717,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static purchase(params: CallParams<NFDInstanceArgs['obj']['purchase(pay)void'] | NFDInstanceArgs['tuple']['purchase(pay)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static purchase(params: CallParams<NFDInstanceArgs['obj']["purchase(pay)void"] | NFDInstanceArgs['tuple']["purchase(pay)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'purchase(pay)void' as const,
+      method: "purchase(pay)void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.payment],
     }
   }
@@ -732,10 +730,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static isAddressInField(params: CallParams<NFDInstanceArgs['obj']['isAddressInField(string,address)bool'] | NFDInstanceArgs['tuple']['isAddressInField(string,address)bool']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static isAddressInField(params: CallParams<NFDInstanceArgs['obj']["isAddressInField(string,address)bool"] | NFDInstanceArgs['tuple']["isAddressInField(string,address)bool"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'isAddressInField(string,address)bool' as const,
+      method: "isAddressInField(string,address)bool" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.fieldName, params.args.address],
     }
   }
@@ -745,10 +743,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static getRenewPrice(params: CallParams<NFDInstanceArgs['obj']['getRenewPrice()uint64'] | NFDInstanceArgs['tuple']['getRenewPrice()uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static getRenewPrice(params: CallParams<NFDInstanceArgs['obj']["getRenewPrice()uint64"] | NFDInstanceArgs['tuple']["getRenewPrice()uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'getRenewPrice()uint64' as const,
+      method: "getRenewPrice()uint64" as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -758,10 +756,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static updateHash(params: CallParams<NFDInstanceArgs['obj']['updateHash(byte[])void'] | NFDInstanceArgs['tuple']['updateHash(byte[])void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static updateHash(params: CallParams<NFDInstanceArgs['obj']["updateHash(byte[])void"] | NFDInstanceArgs['tuple']["updateHash(byte[])void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'updateHash(byte[])void' as const,
+      method: "updateHash(byte[])void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.hash],
     }
   }
@@ -771,10 +769,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static contractLock(params: CallParams<NFDInstanceArgs['obj']['contractLock(bool)void'] | NFDInstanceArgs['tuple']['contractLock(bool)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static contractLock(params: CallParams<NFDInstanceArgs['obj']["contractLock(bool)void"] | NFDInstanceArgs['tuple']["contractLock(bool)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'contractLock(bool)void' as const,
+      method: "contractLock(bool)void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.lock],
     }
   }
@@ -784,10 +782,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static segmentLock(params: CallParams<NFDInstanceArgs['obj']['segmentLock(bool,uint64)void'] | NFDInstanceArgs['tuple']['segmentLock(bool,uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static segmentLock(params: CallParams<NFDInstanceArgs['obj']["segmentLock(bool,uint64)void"] | NFDInstanceArgs['tuple']["segmentLock(bool,uint64)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'segmentLock(bool,uint64)void' as const,
+      method: "segmentLock(bool,uint64)void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.lock, params.args.usdPrice],
     }
   }
@@ -797,10 +795,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static vaultOptInLock(params: CallParams<NFDInstanceArgs['obj']['vaultOptInLock(bool)void'] | NFDInstanceArgs['tuple']['vaultOptInLock(bool)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static vaultOptInLock(params: CallParams<NFDInstanceArgs['obj']["vaultOptInLock(bool)void"] | NFDInstanceArgs['tuple']["vaultOptInLock(bool)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'vaultOptInLock(bool)void' as const,
+      method: "vaultOptInLock(bool)void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.lock],
     }
   }
@@ -810,10 +808,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static vaultOptIn(params: CallParams<NFDInstanceArgs['obj']['vaultOptIn(uint64[])void'] | NFDInstanceArgs['tuple']['vaultOptIn(uint64[])void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static vaultOptIn(params: CallParams<NFDInstanceArgs['obj']["vaultOptIn(uint64[])void"] | NFDInstanceArgs['tuple']["vaultOptIn(uint64[])void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'vaultOptIn(uint64[])void' as const,
+      method: "vaultOptIn(uint64[])void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.assets],
     }
   }
@@ -823,41 +821,40 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static vaultSend(params: CallParams<NFDInstanceArgs['obj']['vaultSend(uint64,address,string,uint64,uint64[])void'] | NFDInstanceArgs['tuple']['vaultSend(uint64,address,string,uint64,uint64[])void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static vaultSend(params: CallParams<NFDInstanceArgs['obj']["vaultSend(uint64,address,string,uint64,uint64[])void"] | NFDInstanceArgs['tuple']["vaultSend(uint64,address,string,uint64,uint64[])void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'vaultSend(uint64,address,string,uint64,uint64[])void' as const,
+      method: "vaultSend(uint64,address,string,uint64,uint64[])void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.amount, params.args.receiver, params.args.note, params.args.asset, params.args.otherAssets],
     }
   }
   /**
    * Constructs a no op call for the renew(pay)void ABI method
    *
-  * Renew adds more time to an existing NFDs expiration, or renews it if expired.
-  
-  
-  As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
-  to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
-  
-  
-  If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
-  Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
-  
-  
-  IF the NFD is expired:
-     x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
-     get it back as-is.
-     x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
-     'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
-
+   * Renew adds more time to an existing NFDs expiration, or renews it if expired.
+   * 
+   * 
+   * As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
+   * to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
+   * 
+   * 
+   * If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
+   * Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
+   * 
+   * 
+   * IF the NFD is expired:
+   *     x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
+   *     get it back as-is.
+   *     x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
+   *     'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static renew(params: CallParams<NFDInstanceArgs['obj']['renew(pay)void'] | NFDInstanceArgs['tuple']['renew(pay)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static renew(params: CallParams<NFDInstanceArgs['obj']["renew(pay)void"] | NFDInstanceArgs['tuple']["renew(pay)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'renew(pay)void' as const,
+      method: "renew(pay)void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.payment],
     }
   }
@@ -867,27 +864,26 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static setPrimaryAddress(params: CallParams<NFDInstanceArgs['obj']['setPrimaryAddress(string,address)void'] | NFDInstanceArgs['tuple']['setPrimaryAddress(string,address)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static setPrimaryAddress(params: CallParams<NFDInstanceArgs['obj']["setPrimaryAddress(string,address)void"] | NFDInstanceArgs['tuple']["setPrimaryAddress(string,address)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'setPrimaryAddress(string,address)void' as const,
+      method: "setPrimaryAddress(string,address)void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.fieldName, params.args.address],
     }
   }
   /**
    * Constructs a no op call for the registryAddingVerifiedAddress(string,string)bool ABI method
    *
-  * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
-  verified field.
-
+   * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
+   * verified field.
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static registryAddingVerifiedAddress(params: CallParams<NFDInstanceArgs['obj']['registryAddingVerifiedAddress(string,string)bool'] | NFDInstanceArgs['tuple']['registryAddingVerifiedAddress(string,string)bool']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static registryAddingVerifiedAddress(params: CallParams<NFDInstanceArgs['obj']["registryAddingVerifiedAddress(string,string)bool"] | NFDInstanceArgs['tuple']["registryAddingVerifiedAddress(string,string)bool"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'registryAddingVerifiedAddress(string,string)bool' as const,
+      method: "registryAddingVerifiedAddress(string,string)bool" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.fieldBeingVerified, params.args.fieldSetName],
     }
   }
@@ -899,10 +895,10 @@ export abstract class NFDInstanceParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static registryRemovingVerifiedAddress(params: CallParams<NFDInstanceArgs['obj']['registryRemovingVerifiedAddress(string,address,address)bool'] | NFDInstanceArgs['tuple']['registryRemovingVerifiedAddress(string,address,address)bool']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static registryRemovingVerifiedAddress(params: CallParams<NFDInstanceArgs['obj']["registryRemovingVerifiedAddress(string,address,address)bool"] | NFDInstanceArgs['tuple']["registryRemovingVerifiedAddress(string,address,address)bool"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'registryRemovingVerifiedAddress(string,address,address)bool' as const,
+      method: "registryRemovingVerifiedAddress(string,address,address)bool" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.fieldBeingChanged, params.args.address, params.args.mbrRefundDest],
     }
   }
@@ -1000,7 +996,7 @@ export class NFDInstanceFactory {
        * @param params The params for the smart contract call
        * @returns The create params
        */
-      createApplication: (params: CallParams<NFDInstanceArgs['obj']['createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void'] | NFDInstanceArgs['tuple']['createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void']> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+      createApplication: (params: CallParams<NFDInstanceArgs['obj']["createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void"] | NFDInstanceArgs['tuple']["createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void"]> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
         return this.appFactory.params.create(NFDInstanceParamsFactory.create.createApplication(params))
       },
     },
@@ -1015,7 +1011,7 @@ export class NFDInstanceFactory {
        * @param params The params for the smart contract call
        * @returns The deployUpdate params
        */
-      updateApplication: (params: CallParams<NFDInstanceArgs['obj']['updateApplication(string)void'] | NFDInstanceArgs['tuple']['updateApplication(string)void']> & AppClientCompilationParams) => {
+      updateApplication: (params: CallParams<NFDInstanceArgs['obj']["updateApplication(string)void"] | NFDInstanceArgs['tuple']["updateApplication(string)void"]> & AppClientCompilationParams) => {
         return this.appFactory.params.deployUpdate(NFDInstanceParamsFactory.update.updateApplication(params))
       },
     },
@@ -1036,7 +1032,7 @@ export class NFDInstanceFactory {
        * @param params The params for the smart contract call
        * @returns The create transaction
        */
-      createApplication: (params: CallParams<NFDInstanceArgs['obj']['createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void'] | NFDInstanceArgs['tuple']['createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void']> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+      createApplication: (params: CallParams<NFDInstanceArgs['obj']["createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void"] | NFDInstanceArgs['tuple']["createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void"]> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
         return this.appFactory.createTransaction.create(NFDInstanceParamsFactory.create.createApplication(params))
       },
     },
@@ -1057,9 +1053,9 @@ export class NFDInstanceFactory {
        * @param params The params for the smart contract call
        * @returns The create result
        */
-      createApplication: async (params: CallParams<NFDInstanceArgs['obj']['createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void'] | NFDInstanceArgs['tuple']['createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void']> & AppClientCompilationParams & CreateSchema & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+      createApplication: async (params: CallParams<NFDInstanceArgs['obj']["createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void"] | NFDInstanceArgs['tuple']["createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void"]> & AppClientCompilationParams & CreateSchema & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
         const result = await this.appFactory.send.create(NFDInstanceParamsFactory.create.createApplication(params))
-        return { result: { ...result.result, return: result.result.return as unknown as (undefined | NFDInstanceReturns['createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void']) }, appClient: new NFDInstanceClient(result.appClient) }
+        return { result: { ...result.result, return: result.result.return as unknown as (undefined | NFDInstanceReturns["createApplication(string,address,address,uint64,uint64,address,uint64,address,uint64,uint64,address)void"]) }, appClient: new NFDInstanceClient(result.appClient) }
       },
     },
 
@@ -1163,7 +1159,7 @@ export class NFDInstanceClient {
        * @param params The params for the smart contract call
        * @returns The update params
        */
-      updateApplication: (params: CallParams<NFDInstanceArgs['obj']['updateApplication(string)void'] | NFDInstanceArgs['tuple']['updateApplication(string)void']> & AppClientCompilationParams) => {
+      updateApplication: (params: CallParams<NFDInstanceArgs['obj']["updateApplication(string)void"] | NFDInstanceArgs['tuple']["updateApplication(string)void"]> & AppClientCompilationParams) => {
         return this.appClient.params.update(NFDInstanceParamsFactory.update.updateApplication(params))
       },
 
@@ -1185,7 +1181,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    gas: (params: CallParams<NFDInstanceArgs['obj']['gas()void'] | NFDInstanceArgs['tuple']['gas()void']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    gas: (params: CallParams<NFDInstanceArgs['obj']["gas()void"] | NFDInstanceArgs['tuple']["gas()void"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.gas(params))
     },
 
@@ -1195,7 +1191,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    mintAsa: (params: CallParams<NFDInstanceArgs['obj']['mintAsa(string,string)void'] | NFDInstanceArgs['tuple']['mintAsa(string,string)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    mintAsa: (params: CallParams<NFDInstanceArgs['obj']["mintAsa(string,string)void"] | NFDInstanceArgs['tuple']["mintAsa(string,string)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.mintAsa(params))
     },
 
@@ -1205,7 +1201,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    deleteFields: (params: CallParams<NFDInstanceArgs['obj']['deleteFields(byte[][])void'] | NFDInstanceArgs['tuple']['deleteFields(byte[][])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    deleteFields: (params: CallParams<NFDInstanceArgs['obj']["deleteFields(byte[][])void"] | NFDInstanceArgs['tuple']["deleteFields(byte[][])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.deleteFields(params))
     },
 
@@ -1215,7 +1211,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    updateSegmentCount: (params: CallParams<NFDInstanceArgs['obj']['updateSegmentCount(string,uint64)void'] | NFDInstanceArgs['tuple']['updateSegmentCount(string,uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    updateSegmentCount: (params: CallParams<NFDInstanceArgs['obj']["updateSegmentCount(string,uint64)void"] | NFDInstanceArgs['tuple']["updateSegmentCount(string,uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.updateSegmentCount(params))
     },
 
@@ -1227,7 +1223,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    getFieldUpdateCost: (params: CallParams<NFDInstanceArgs['obj']['getFieldUpdateCost(byte[][])uint64'] | NFDInstanceArgs['tuple']['getFieldUpdateCost(byte[][])uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getFieldUpdateCost: (params: CallParams<NFDInstanceArgs['obj']["getFieldUpdateCost(byte[][])uint64"] | NFDInstanceArgs['tuple']["getFieldUpdateCost(byte[][])uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.getFieldUpdateCost(params))
     },
 
@@ -1237,7 +1233,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    updateFields: (params: CallParams<NFDInstanceArgs['obj']['updateFields(byte[][])void'] | NFDInstanceArgs['tuple']['updateFields(byte[][])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    updateFields: (params: CallParams<NFDInstanceArgs['obj']["updateFields(byte[][])void"] | NFDInstanceArgs['tuple']["updateFields(byte[][])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.updateFields(params))
     },
 
@@ -1249,7 +1245,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    readField: (params: CallParams<NFDInstanceArgs['obj']['readField(byte[])byte[]'] | NFDInstanceArgs['tuple']['readField(byte[])byte[]']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    readField: (params: CallParams<NFDInstanceArgs['obj']["readField(byte[])byte[]"] | NFDInstanceArgs['tuple']["readField(byte[])byte[]"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.readField(params))
     },
 
@@ -1259,7 +1255,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    offerForSale: (params: CallParams<NFDInstanceArgs['obj']['offerForSale(uint64,address)void'] | NFDInstanceArgs['tuple']['offerForSale(uint64,address)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    offerForSale: (params: CallParams<NFDInstanceArgs['obj']["offerForSale(uint64,address)void"] | NFDInstanceArgs['tuple']["offerForSale(uint64,address)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.offerForSale(params))
     },
 
@@ -1269,7 +1265,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    cancelSale: (params: CallParams<NFDInstanceArgs['obj']['cancelSale()void'] | NFDInstanceArgs['tuple']['cancelSale()void']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    cancelSale: (params: CallParams<NFDInstanceArgs['obj']["cancelSale()void"] | NFDInstanceArgs['tuple']["cancelSale()void"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.cancelSale(params))
     },
 
@@ -1279,7 +1275,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    postOffer: (params: CallParams<NFDInstanceArgs['obj']['postOffer(uint64,string)void'] | NFDInstanceArgs['tuple']['postOffer(uint64,string)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    postOffer: (params: CallParams<NFDInstanceArgs['obj']["postOffer(uint64,string)void"] | NFDInstanceArgs['tuple']["postOffer(uint64,string)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.postOffer(params))
     },
 
@@ -1289,7 +1285,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    mintPayout: (params: CallParams<NFDInstanceArgs['obj']['mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)'] | NFDInstanceArgs['tuple']['mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    mintPayout: (params: CallParams<NFDInstanceArgs['obj']["mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)"] | NFDInstanceArgs['tuple']["mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.mintPayout(params))
     },
 
@@ -1299,7 +1295,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    purchase: (params: CallParams<NFDInstanceArgs['obj']['purchase(pay)void'] | NFDInstanceArgs['tuple']['purchase(pay)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    purchase: (params: CallParams<NFDInstanceArgs['obj']["purchase(pay)void"] | NFDInstanceArgs['tuple']["purchase(pay)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.purchase(params))
     },
 
@@ -1311,7 +1307,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    isAddressInField: (params: CallParams<NFDInstanceArgs['obj']['isAddressInField(string,address)bool'] | NFDInstanceArgs['tuple']['isAddressInField(string,address)bool']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    isAddressInField: (params: CallParams<NFDInstanceArgs['obj']["isAddressInField(string,address)bool"] | NFDInstanceArgs['tuple']["isAddressInField(string,address)bool"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.isAddressInField(params))
     },
 
@@ -1323,7 +1319,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    getRenewPrice: (params: CallParams<NFDInstanceArgs['obj']['getRenewPrice()uint64'] | NFDInstanceArgs['tuple']['getRenewPrice()uint64']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    getRenewPrice: (params: CallParams<NFDInstanceArgs['obj']["getRenewPrice()uint64"] | NFDInstanceArgs['tuple']["getRenewPrice()uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.getRenewPrice(params))
     },
 
@@ -1333,7 +1329,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    updateHash: (params: CallParams<NFDInstanceArgs['obj']['updateHash(byte[])void'] | NFDInstanceArgs['tuple']['updateHash(byte[])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    updateHash: (params: CallParams<NFDInstanceArgs['obj']["updateHash(byte[])void"] | NFDInstanceArgs['tuple']["updateHash(byte[])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.updateHash(params))
     },
 
@@ -1343,7 +1339,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    contractLock: (params: CallParams<NFDInstanceArgs['obj']['contractLock(bool)void'] | NFDInstanceArgs['tuple']['contractLock(bool)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    contractLock: (params: CallParams<NFDInstanceArgs['obj']["contractLock(bool)void"] | NFDInstanceArgs['tuple']["contractLock(bool)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.contractLock(params))
     },
 
@@ -1353,7 +1349,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    segmentLock: (params: CallParams<NFDInstanceArgs['obj']['segmentLock(bool,uint64)void'] | NFDInstanceArgs['tuple']['segmentLock(bool,uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    segmentLock: (params: CallParams<NFDInstanceArgs['obj']["segmentLock(bool,uint64)void"] | NFDInstanceArgs['tuple']["segmentLock(bool,uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.segmentLock(params))
     },
 
@@ -1363,7 +1359,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    vaultOptInLock: (params: CallParams<NFDInstanceArgs['obj']['vaultOptInLock(bool)void'] | NFDInstanceArgs['tuple']['vaultOptInLock(bool)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    vaultOptInLock: (params: CallParams<NFDInstanceArgs['obj']["vaultOptInLock(bool)void"] | NFDInstanceArgs['tuple']["vaultOptInLock(bool)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.vaultOptInLock(params))
     },
 
@@ -1373,7 +1369,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    vaultOptIn: (params: CallParams<NFDInstanceArgs['obj']['vaultOptIn(uint64[])void'] | NFDInstanceArgs['tuple']['vaultOptIn(uint64[])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    vaultOptIn: (params: CallParams<NFDInstanceArgs['obj']["vaultOptIn(uint64[])void"] | NFDInstanceArgs['tuple']["vaultOptIn(uint64[])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.vaultOptIn(params))
     },
 
@@ -1383,35 +1379,34 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    vaultSend: (params: CallParams<NFDInstanceArgs['obj']['vaultSend(uint64,address,string,uint64,uint64[])void'] | NFDInstanceArgs['tuple']['vaultSend(uint64,address,string,uint64,uint64[])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    vaultSend: (params: CallParams<NFDInstanceArgs['obj']["vaultSend(uint64,address,string,uint64,uint64[])void"] | NFDInstanceArgs['tuple']["vaultSend(uint64,address,string,uint64,uint64[])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.vaultSend(params))
     },
 
     /**
      * Makes a call to the NFDInstance smart contract using the `renew(pay)void` ABI method.
      *
-    * Renew adds more time to an existing NFDs expiration, or renews it if expired.
-    
-    
-    As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
-    to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
-    
-    
-    If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
-    Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
-    
-    
-    IF the NFD is expired:
-       x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
-       get it back as-is.
-       x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
-       'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
-
+     * Renew adds more time to an existing NFDs expiration, or renews it if expired.
+     * 
+     * 
+     * As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
+     * to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
+     * 
+     * 
+     * If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
+     * Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
+     * 
+     * 
+     * IF the NFD is expired:
+     *     x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
+     *     get it back as-is.
+     *     x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
+     *     'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
      *
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    renew: (params: CallParams<NFDInstanceArgs['obj']['renew(pay)void'] | NFDInstanceArgs['tuple']['renew(pay)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    renew: (params: CallParams<NFDInstanceArgs['obj']["renew(pay)void"] | NFDInstanceArgs['tuple']["renew(pay)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.renew(params))
     },
 
@@ -1421,21 +1416,20 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    setPrimaryAddress: (params: CallParams<NFDInstanceArgs['obj']['setPrimaryAddress(string,address)void'] | NFDInstanceArgs['tuple']['setPrimaryAddress(string,address)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    setPrimaryAddress: (params: CallParams<NFDInstanceArgs['obj']["setPrimaryAddress(string,address)void"] | NFDInstanceArgs['tuple']["setPrimaryAddress(string,address)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.setPrimaryAddress(params))
     },
 
     /**
      * Makes a call to the NFDInstance smart contract using the `registryAddingVerifiedAddress(string,string)bool` ABI method.
      *
-    * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
-    verified field.
-
+     * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
+     * verified field.
      *
      * @param params The params for the smart contract call
      * @returns The call params: true if added or already present, false otherwise
      */
-    registryAddingVerifiedAddress: (params: CallParams<NFDInstanceArgs['obj']['registryAddingVerifiedAddress(string,string)bool'] | NFDInstanceArgs['tuple']['registryAddingVerifiedAddress(string,string)bool']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    registryAddingVerifiedAddress: (params: CallParams<NFDInstanceArgs['obj']["registryAddingVerifiedAddress(string,string)bool"] | NFDInstanceArgs['tuple']["registryAddingVerifiedAddress(string,string)bool"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.registryAddingVerifiedAddress(params))
     },
 
@@ -1447,7 +1441,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    registryRemovingVerifiedAddress: (params: CallParams<NFDInstanceArgs['obj']['registryRemovingVerifiedAddress(string,address,address)bool'] | NFDInstanceArgs['tuple']['registryRemovingVerifiedAddress(string,address,address)bool']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    registryRemovingVerifiedAddress: (params: CallParams<NFDInstanceArgs['obj']["registryRemovingVerifiedAddress(string,address,address)bool"] | NFDInstanceArgs['tuple']["registryRemovingVerifiedAddress(string,address,address)bool"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NFDInstanceParamsFactory.registryRemovingVerifiedAddress(params))
     },
 
@@ -1467,7 +1461,7 @@ export class NFDInstanceClient {
        * @param params The params for the smart contract call
        * @returns The update transaction
        */
-      updateApplication: (params: CallParams<NFDInstanceArgs['obj']['updateApplication(string)void'] | NFDInstanceArgs['tuple']['updateApplication(string)void']> & AppClientCompilationParams) => {
+      updateApplication: (params: CallParams<NFDInstanceArgs['obj']["updateApplication(string)void"] | NFDInstanceArgs['tuple']["updateApplication(string)void"]> & AppClientCompilationParams) => {
         return this.appClient.createTransaction.update(NFDInstanceParamsFactory.update.updateApplication(params))
       },
 
@@ -1489,7 +1483,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    gas: (params: CallParams<NFDInstanceArgs['obj']['gas()void'] | NFDInstanceArgs['tuple']['gas()void']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    gas: (params: CallParams<NFDInstanceArgs['obj']["gas()void"] | NFDInstanceArgs['tuple']["gas()void"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.gas(params))
     },
 
@@ -1499,7 +1493,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    mintAsa: (params: CallParams<NFDInstanceArgs['obj']['mintAsa(string,string)void'] | NFDInstanceArgs['tuple']['mintAsa(string,string)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    mintAsa: (params: CallParams<NFDInstanceArgs['obj']["mintAsa(string,string)void"] | NFDInstanceArgs['tuple']["mintAsa(string,string)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.mintAsa(params))
     },
 
@@ -1509,7 +1503,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    deleteFields: (params: CallParams<NFDInstanceArgs['obj']['deleteFields(byte[][])void'] | NFDInstanceArgs['tuple']['deleteFields(byte[][])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    deleteFields: (params: CallParams<NFDInstanceArgs['obj']["deleteFields(byte[][])void"] | NFDInstanceArgs['tuple']["deleteFields(byte[][])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.deleteFields(params))
     },
 
@@ -1519,7 +1513,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    updateSegmentCount: (params: CallParams<NFDInstanceArgs['obj']['updateSegmentCount(string,uint64)void'] | NFDInstanceArgs['tuple']['updateSegmentCount(string,uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    updateSegmentCount: (params: CallParams<NFDInstanceArgs['obj']["updateSegmentCount(string,uint64)void"] | NFDInstanceArgs['tuple']["updateSegmentCount(string,uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.updateSegmentCount(params))
     },
 
@@ -1531,7 +1525,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    getFieldUpdateCost: (params: CallParams<NFDInstanceArgs['obj']['getFieldUpdateCost(byte[][])uint64'] | NFDInstanceArgs['tuple']['getFieldUpdateCost(byte[][])uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getFieldUpdateCost: (params: CallParams<NFDInstanceArgs['obj']["getFieldUpdateCost(byte[][])uint64"] | NFDInstanceArgs['tuple']["getFieldUpdateCost(byte[][])uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.getFieldUpdateCost(params))
     },
 
@@ -1541,7 +1535,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    updateFields: (params: CallParams<NFDInstanceArgs['obj']['updateFields(byte[][])void'] | NFDInstanceArgs['tuple']['updateFields(byte[][])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    updateFields: (params: CallParams<NFDInstanceArgs['obj']["updateFields(byte[][])void"] | NFDInstanceArgs['tuple']["updateFields(byte[][])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.updateFields(params))
     },
 
@@ -1553,7 +1547,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    readField: (params: CallParams<NFDInstanceArgs['obj']['readField(byte[])byte[]'] | NFDInstanceArgs['tuple']['readField(byte[])byte[]']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    readField: (params: CallParams<NFDInstanceArgs['obj']["readField(byte[])byte[]"] | NFDInstanceArgs['tuple']["readField(byte[])byte[]"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.readField(params))
     },
 
@@ -1563,7 +1557,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    offerForSale: (params: CallParams<NFDInstanceArgs['obj']['offerForSale(uint64,address)void'] | NFDInstanceArgs['tuple']['offerForSale(uint64,address)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    offerForSale: (params: CallParams<NFDInstanceArgs['obj']["offerForSale(uint64,address)void"] | NFDInstanceArgs['tuple']["offerForSale(uint64,address)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.offerForSale(params))
     },
 
@@ -1573,7 +1567,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    cancelSale: (params: CallParams<NFDInstanceArgs['obj']['cancelSale()void'] | NFDInstanceArgs['tuple']['cancelSale()void']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    cancelSale: (params: CallParams<NFDInstanceArgs['obj']["cancelSale()void"] | NFDInstanceArgs['tuple']["cancelSale()void"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.cancelSale(params))
     },
 
@@ -1583,7 +1577,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    postOffer: (params: CallParams<NFDInstanceArgs['obj']['postOffer(uint64,string)void'] | NFDInstanceArgs['tuple']['postOffer(uint64,string)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    postOffer: (params: CallParams<NFDInstanceArgs['obj']["postOffer(uint64,string)void"] | NFDInstanceArgs['tuple']["postOffer(uint64,string)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.postOffer(params))
     },
 
@@ -1593,7 +1587,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    mintPayout: (params: CallParams<NFDInstanceArgs['obj']['mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)'] | NFDInstanceArgs['tuple']['mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    mintPayout: (params: CallParams<NFDInstanceArgs['obj']["mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)"] | NFDInstanceArgs['tuple']["mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.mintPayout(params))
     },
 
@@ -1603,7 +1597,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    purchase: (params: CallParams<NFDInstanceArgs['obj']['purchase(pay)void'] | NFDInstanceArgs['tuple']['purchase(pay)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    purchase: (params: CallParams<NFDInstanceArgs['obj']["purchase(pay)void"] | NFDInstanceArgs['tuple']["purchase(pay)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.purchase(params))
     },
 
@@ -1615,7 +1609,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    isAddressInField: (params: CallParams<NFDInstanceArgs['obj']['isAddressInField(string,address)bool'] | NFDInstanceArgs['tuple']['isAddressInField(string,address)bool']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    isAddressInField: (params: CallParams<NFDInstanceArgs['obj']["isAddressInField(string,address)bool"] | NFDInstanceArgs['tuple']["isAddressInField(string,address)bool"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.isAddressInField(params))
     },
 
@@ -1627,7 +1621,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    getRenewPrice: (params: CallParams<NFDInstanceArgs['obj']['getRenewPrice()uint64'] | NFDInstanceArgs['tuple']['getRenewPrice()uint64']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    getRenewPrice: (params: CallParams<NFDInstanceArgs['obj']["getRenewPrice()uint64"] | NFDInstanceArgs['tuple']["getRenewPrice()uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.getRenewPrice(params))
     },
 
@@ -1637,7 +1631,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    updateHash: (params: CallParams<NFDInstanceArgs['obj']['updateHash(byte[])void'] | NFDInstanceArgs['tuple']['updateHash(byte[])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    updateHash: (params: CallParams<NFDInstanceArgs['obj']["updateHash(byte[])void"] | NFDInstanceArgs['tuple']["updateHash(byte[])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.updateHash(params))
     },
 
@@ -1647,7 +1641,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    contractLock: (params: CallParams<NFDInstanceArgs['obj']['contractLock(bool)void'] | NFDInstanceArgs['tuple']['contractLock(bool)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    contractLock: (params: CallParams<NFDInstanceArgs['obj']["contractLock(bool)void"] | NFDInstanceArgs['tuple']["contractLock(bool)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.contractLock(params))
     },
 
@@ -1657,7 +1651,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    segmentLock: (params: CallParams<NFDInstanceArgs['obj']['segmentLock(bool,uint64)void'] | NFDInstanceArgs['tuple']['segmentLock(bool,uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    segmentLock: (params: CallParams<NFDInstanceArgs['obj']["segmentLock(bool,uint64)void"] | NFDInstanceArgs['tuple']["segmentLock(bool,uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.segmentLock(params))
     },
 
@@ -1667,7 +1661,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    vaultOptInLock: (params: CallParams<NFDInstanceArgs['obj']['vaultOptInLock(bool)void'] | NFDInstanceArgs['tuple']['vaultOptInLock(bool)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    vaultOptInLock: (params: CallParams<NFDInstanceArgs['obj']["vaultOptInLock(bool)void"] | NFDInstanceArgs['tuple']["vaultOptInLock(bool)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.vaultOptInLock(params))
     },
 
@@ -1677,7 +1671,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    vaultOptIn: (params: CallParams<NFDInstanceArgs['obj']['vaultOptIn(uint64[])void'] | NFDInstanceArgs['tuple']['vaultOptIn(uint64[])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    vaultOptIn: (params: CallParams<NFDInstanceArgs['obj']["vaultOptIn(uint64[])void"] | NFDInstanceArgs['tuple']["vaultOptIn(uint64[])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.vaultOptIn(params))
     },
 
@@ -1687,35 +1681,34 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    vaultSend: (params: CallParams<NFDInstanceArgs['obj']['vaultSend(uint64,address,string,uint64,uint64[])void'] | NFDInstanceArgs['tuple']['vaultSend(uint64,address,string,uint64,uint64[])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    vaultSend: (params: CallParams<NFDInstanceArgs['obj']["vaultSend(uint64,address,string,uint64,uint64[])void"] | NFDInstanceArgs['tuple']["vaultSend(uint64,address,string,uint64,uint64[])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.vaultSend(params))
     },
 
     /**
      * Makes a call to the NFDInstance smart contract using the `renew(pay)void` ABI method.
      *
-    * Renew adds more time to an existing NFDs expiration, or renews it if expired.
-    
-    
-    As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
-    to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
-    
-    
-    If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
-    Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
-    
-    
-    IF the NFD is expired:
-       x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
-       get it back as-is.
-       x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
-       'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
-
+     * Renew adds more time to an existing NFDs expiration, or renews it if expired.
+     * 
+     * 
+     * As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
+     * to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
+     * 
+     * 
+     * If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
+     * Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
+     * 
+     * 
+     * IF the NFD is expired:
+     *     x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
+     *     get it back as-is.
+     *     x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
+     *     'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
      *
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    renew: (params: CallParams<NFDInstanceArgs['obj']['renew(pay)void'] | NFDInstanceArgs['tuple']['renew(pay)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    renew: (params: CallParams<NFDInstanceArgs['obj']["renew(pay)void"] | NFDInstanceArgs['tuple']["renew(pay)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.renew(params))
     },
 
@@ -1725,21 +1718,20 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    setPrimaryAddress: (params: CallParams<NFDInstanceArgs['obj']['setPrimaryAddress(string,address)void'] | NFDInstanceArgs['tuple']['setPrimaryAddress(string,address)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    setPrimaryAddress: (params: CallParams<NFDInstanceArgs['obj']["setPrimaryAddress(string,address)void"] | NFDInstanceArgs['tuple']["setPrimaryAddress(string,address)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.setPrimaryAddress(params))
     },
 
     /**
      * Makes a call to the NFDInstance smart contract using the `registryAddingVerifiedAddress(string,string)bool` ABI method.
      *
-    * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
-    verified field.
-
+     * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
+     * verified field.
      *
      * @param params The params for the smart contract call
      * @returns The call transaction: true if added or already present, false otherwise
      */
-    registryAddingVerifiedAddress: (params: CallParams<NFDInstanceArgs['obj']['registryAddingVerifiedAddress(string,string)bool'] | NFDInstanceArgs['tuple']['registryAddingVerifiedAddress(string,string)bool']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    registryAddingVerifiedAddress: (params: CallParams<NFDInstanceArgs['obj']["registryAddingVerifiedAddress(string,string)bool"] | NFDInstanceArgs['tuple']["registryAddingVerifiedAddress(string,string)bool"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.registryAddingVerifiedAddress(params))
     },
 
@@ -1751,7 +1743,7 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    registryRemovingVerifiedAddress: (params: CallParams<NFDInstanceArgs['obj']['registryRemovingVerifiedAddress(string,address,address)bool'] | NFDInstanceArgs['tuple']['registryRemovingVerifiedAddress(string,address,address)bool']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    registryRemovingVerifiedAddress: (params: CallParams<NFDInstanceArgs['obj']["registryRemovingVerifiedAddress(string,address,address)bool"] | NFDInstanceArgs['tuple']["registryRemovingVerifiedAddress(string,address,address)bool"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NFDInstanceParamsFactory.registryRemovingVerifiedAddress(params))
     },
 
@@ -1771,9 +1763,9 @@ export class NFDInstanceClient {
        * @param params The params for the smart contract call
        * @returns The update result
        */
-      updateApplication: async (params: CallParams<NFDInstanceArgs['obj']['updateApplication(string)void'] | NFDInstanceArgs['tuple']['updateApplication(string)void']> & AppClientCompilationParams & SendParams) => {
+      updateApplication: async (params: CallParams<NFDInstanceArgs['obj']["updateApplication(string)void"] | NFDInstanceArgs['tuple']["updateApplication(string)void"]> & AppClientCompilationParams & SendParams) => {
         const result = await this.appClient.send.update(NFDInstanceParamsFactory.update.updateApplication(params))
-        return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['updateApplication(string)void'])}
+        return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["updateApplication(string)void"])}
       },
 
     },
@@ -1794,9 +1786,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    gas: async (params: CallParams<NFDInstanceArgs['obj']['gas()void'] | NFDInstanceArgs['tuple']['gas()void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    gas: async (params: CallParams<NFDInstanceArgs['obj']["gas()void"] | NFDInstanceArgs['tuple']["gas()void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.gas(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['gas()void'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["gas()void"])}
     },
 
     /**
@@ -1805,9 +1797,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    mintAsa: async (params: CallParams<NFDInstanceArgs['obj']['mintAsa(string,string)void'] | NFDInstanceArgs['tuple']['mintAsa(string,string)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    mintAsa: async (params: CallParams<NFDInstanceArgs['obj']["mintAsa(string,string)void"] | NFDInstanceArgs['tuple']["mintAsa(string,string)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.mintAsa(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['mintAsa(string,string)void'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["mintAsa(string,string)void"])}
     },
 
     /**
@@ -1816,9 +1808,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    deleteFields: async (params: CallParams<NFDInstanceArgs['obj']['deleteFields(byte[][])void'] | NFDInstanceArgs['tuple']['deleteFields(byte[][])void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    deleteFields: async (params: CallParams<NFDInstanceArgs['obj']["deleteFields(byte[][])void"] | NFDInstanceArgs['tuple']["deleteFields(byte[][])void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.deleteFields(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['deleteFields(byte[][])void'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["deleteFields(byte[][])void"])}
     },
 
     /**
@@ -1827,9 +1819,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    updateSegmentCount: async (params: CallParams<NFDInstanceArgs['obj']['updateSegmentCount(string,uint64)void'] | NFDInstanceArgs['tuple']['updateSegmentCount(string,uint64)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    updateSegmentCount: async (params: CallParams<NFDInstanceArgs['obj']["updateSegmentCount(string,uint64)void"] | NFDInstanceArgs['tuple']["updateSegmentCount(string,uint64)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.updateSegmentCount(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['updateSegmentCount(string,uint64)void'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["updateSegmentCount(string,uint64)void"])}
     },
 
     /**
@@ -1840,9 +1832,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    getFieldUpdateCost: async (params: CallParams<NFDInstanceArgs['obj']['getFieldUpdateCost(byte[][])uint64'] | NFDInstanceArgs['tuple']['getFieldUpdateCost(byte[][])uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getFieldUpdateCost: async (params: CallParams<NFDInstanceArgs['obj']["getFieldUpdateCost(byte[][])uint64"] | NFDInstanceArgs['tuple']["getFieldUpdateCost(byte[][])uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.getFieldUpdateCost(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['getFieldUpdateCost(byte[][])uint64'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["getFieldUpdateCost(byte[][])uint64"])}
     },
 
     /**
@@ -1851,9 +1843,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    updateFields: async (params: CallParams<NFDInstanceArgs['obj']['updateFields(byte[][])void'] | NFDInstanceArgs['tuple']['updateFields(byte[][])void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    updateFields: async (params: CallParams<NFDInstanceArgs['obj']["updateFields(byte[][])void"] | NFDInstanceArgs['tuple']["updateFields(byte[][])void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.updateFields(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['updateFields(byte[][])void'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["updateFields(byte[][])void"])}
     },
 
     /**
@@ -1864,9 +1856,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    readField: async (params: CallParams<NFDInstanceArgs['obj']['readField(byte[])byte[]'] | NFDInstanceArgs['tuple']['readField(byte[])byte[]']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    readField: async (params: CallParams<NFDInstanceArgs['obj']["readField(byte[])byte[]"] | NFDInstanceArgs['tuple']["readField(byte[])byte[]"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.readField(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['readField(byte[])byte[]'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["readField(byte[])byte[]"])}
     },
 
     /**
@@ -1875,9 +1867,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    offerForSale: async (params: CallParams<NFDInstanceArgs['obj']['offerForSale(uint64,address)void'] | NFDInstanceArgs['tuple']['offerForSale(uint64,address)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    offerForSale: async (params: CallParams<NFDInstanceArgs['obj']["offerForSale(uint64,address)void"] | NFDInstanceArgs['tuple']["offerForSale(uint64,address)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.offerForSale(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['offerForSale(uint64,address)void'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["offerForSale(uint64,address)void"])}
     },
 
     /**
@@ -1886,9 +1878,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    cancelSale: async (params: CallParams<NFDInstanceArgs['obj']['cancelSale()void'] | NFDInstanceArgs['tuple']['cancelSale()void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    cancelSale: async (params: CallParams<NFDInstanceArgs['obj']["cancelSale()void"] | NFDInstanceArgs['tuple']["cancelSale()void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.cancelSale(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['cancelSale()void'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["cancelSale()void"])}
     },
 
     /**
@@ -1897,9 +1889,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    postOffer: async (params: CallParams<NFDInstanceArgs['obj']['postOffer(uint64,string)void'] | NFDInstanceArgs['tuple']['postOffer(uint64,string)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    postOffer: async (params: CallParams<NFDInstanceArgs['obj']["postOffer(uint64,string)void"] | NFDInstanceArgs['tuple']["postOffer(uint64,string)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.postOffer(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['postOffer(uint64,string)void'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["postOffer(uint64,string)void"])}
     },
 
     /**
@@ -1908,9 +1900,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    mintPayout: async (params: CallParams<NFDInstanceArgs['obj']['mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)'] | NFDInstanceArgs['tuple']['mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    mintPayout: async (params: CallParams<NFDInstanceArgs['obj']["mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)"] | NFDInstanceArgs['tuple']["mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.mintPayout(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)"])}
     },
 
     /**
@@ -1919,9 +1911,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    purchase: async (params: CallParams<NFDInstanceArgs['obj']['purchase(pay)void'] | NFDInstanceArgs['tuple']['purchase(pay)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    purchase: async (params: CallParams<NFDInstanceArgs['obj']["purchase(pay)void"] | NFDInstanceArgs['tuple']["purchase(pay)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.purchase(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['purchase(pay)void'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["purchase(pay)void"])}
     },
 
     /**
@@ -1932,9 +1924,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    isAddressInField: async (params: CallParams<NFDInstanceArgs['obj']['isAddressInField(string,address)bool'] | NFDInstanceArgs['tuple']['isAddressInField(string,address)bool']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    isAddressInField: async (params: CallParams<NFDInstanceArgs['obj']["isAddressInField(string,address)bool"] | NFDInstanceArgs['tuple']["isAddressInField(string,address)bool"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.isAddressInField(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['isAddressInField(string,address)bool'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["isAddressInField(string,address)bool"])}
     },
 
     /**
@@ -1945,9 +1937,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    getRenewPrice: async (params: CallParams<NFDInstanceArgs['obj']['getRenewPrice()uint64'] | NFDInstanceArgs['tuple']['getRenewPrice()uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    getRenewPrice: async (params: CallParams<NFDInstanceArgs['obj']["getRenewPrice()uint64"] | NFDInstanceArgs['tuple']["getRenewPrice()uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.getRenewPrice(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['getRenewPrice()uint64'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["getRenewPrice()uint64"])}
     },
 
     /**
@@ -1956,9 +1948,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    updateHash: async (params: CallParams<NFDInstanceArgs['obj']['updateHash(byte[])void'] | NFDInstanceArgs['tuple']['updateHash(byte[])void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    updateHash: async (params: CallParams<NFDInstanceArgs['obj']["updateHash(byte[])void"] | NFDInstanceArgs['tuple']["updateHash(byte[])void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.updateHash(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['updateHash(byte[])void'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["updateHash(byte[])void"])}
     },
 
     /**
@@ -1967,9 +1959,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    contractLock: async (params: CallParams<NFDInstanceArgs['obj']['contractLock(bool)void'] | NFDInstanceArgs['tuple']['contractLock(bool)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    contractLock: async (params: CallParams<NFDInstanceArgs['obj']["contractLock(bool)void"] | NFDInstanceArgs['tuple']["contractLock(bool)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.contractLock(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['contractLock(bool)void'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["contractLock(bool)void"])}
     },
 
     /**
@@ -1978,9 +1970,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    segmentLock: async (params: CallParams<NFDInstanceArgs['obj']['segmentLock(bool,uint64)void'] | NFDInstanceArgs['tuple']['segmentLock(bool,uint64)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    segmentLock: async (params: CallParams<NFDInstanceArgs['obj']["segmentLock(bool,uint64)void"] | NFDInstanceArgs['tuple']["segmentLock(bool,uint64)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.segmentLock(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['segmentLock(bool,uint64)void'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["segmentLock(bool,uint64)void"])}
     },
 
     /**
@@ -1989,9 +1981,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    vaultOptInLock: async (params: CallParams<NFDInstanceArgs['obj']['vaultOptInLock(bool)void'] | NFDInstanceArgs['tuple']['vaultOptInLock(bool)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    vaultOptInLock: async (params: CallParams<NFDInstanceArgs['obj']["vaultOptInLock(bool)void"] | NFDInstanceArgs['tuple']["vaultOptInLock(bool)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.vaultOptInLock(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['vaultOptInLock(bool)void'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["vaultOptInLock(bool)void"])}
     },
 
     /**
@@ -2000,9 +1992,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    vaultOptIn: async (params: CallParams<NFDInstanceArgs['obj']['vaultOptIn(uint64[])void'] | NFDInstanceArgs['tuple']['vaultOptIn(uint64[])void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    vaultOptIn: async (params: CallParams<NFDInstanceArgs['obj']["vaultOptIn(uint64[])void"] | NFDInstanceArgs['tuple']["vaultOptIn(uint64[])void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.vaultOptIn(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['vaultOptIn(uint64[])void'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["vaultOptIn(uint64[])void"])}
     },
 
     /**
@@ -2011,38 +2003,37 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    vaultSend: async (params: CallParams<NFDInstanceArgs['obj']['vaultSend(uint64,address,string,uint64,uint64[])void'] | NFDInstanceArgs['tuple']['vaultSend(uint64,address,string,uint64,uint64[])void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    vaultSend: async (params: CallParams<NFDInstanceArgs['obj']["vaultSend(uint64,address,string,uint64,uint64[])void"] | NFDInstanceArgs['tuple']["vaultSend(uint64,address,string,uint64,uint64[])void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.vaultSend(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['vaultSend(uint64,address,string,uint64,uint64[])void'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["vaultSend(uint64,address,string,uint64,uint64[])void"])}
     },
 
     /**
      * Makes a call to the NFDInstance smart contract using the `renew(pay)void` ABI method.
      *
-    * Renew adds more time to an existing NFDs expiration, or renews it if expired.
-    
-    
-    As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
-    to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
-    
-    
-    If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
-    Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
-    
-    
-    IF the NFD is expired:
-       x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
-       get it back as-is.
-       x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
-       'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
-
+     * Renew adds more time to an existing NFDs expiration, or renews it if expired.
+     * 
+     * 
+     * As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
+     * to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
+     * 
+     * 
+     * If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
+     * Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
+     * 
+     * 
+     * IF the NFD is expired:
+     *     x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
+     *     get it back as-is.
+     *     x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
+     *     'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
      *
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    renew: async (params: CallParams<NFDInstanceArgs['obj']['renew(pay)void'] | NFDInstanceArgs['tuple']['renew(pay)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    renew: async (params: CallParams<NFDInstanceArgs['obj']["renew(pay)void"] | NFDInstanceArgs['tuple']["renew(pay)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.renew(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['renew(pay)void'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["renew(pay)void"])}
     },
 
     /**
@@ -2051,24 +2042,23 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    setPrimaryAddress: async (params: CallParams<NFDInstanceArgs['obj']['setPrimaryAddress(string,address)void'] | NFDInstanceArgs['tuple']['setPrimaryAddress(string,address)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    setPrimaryAddress: async (params: CallParams<NFDInstanceArgs['obj']["setPrimaryAddress(string,address)void"] | NFDInstanceArgs['tuple']["setPrimaryAddress(string,address)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.setPrimaryAddress(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['setPrimaryAddress(string,address)void'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["setPrimaryAddress(string,address)void"])}
     },
 
     /**
      * Makes a call to the NFDInstance smart contract using the `registryAddingVerifiedAddress(string,string)bool` ABI method.
      *
-    * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
-    verified field.
-
+     * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
+     * verified field.
      *
      * @param params The params for the smart contract call
      * @returns The call result: true if added or already present, false otherwise
      */
-    registryAddingVerifiedAddress: async (params: CallParams<NFDInstanceArgs['obj']['registryAddingVerifiedAddress(string,string)bool'] | NFDInstanceArgs['tuple']['registryAddingVerifiedAddress(string,string)bool']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    registryAddingVerifiedAddress: async (params: CallParams<NFDInstanceArgs['obj']["registryAddingVerifiedAddress(string,string)bool"] | NFDInstanceArgs['tuple']["registryAddingVerifiedAddress(string,string)bool"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.registryAddingVerifiedAddress(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['registryAddingVerifiedAddress(string,string)bool'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["registryAddingVerifiedAddress(string,string)bool"])}
     },
 
     /**
@@ -2079,9 +2069,9 @@ export class NFDInstanceClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    registryRemovingVerifiedAddress: async (params: CallParams<NFDInstanceArgs['obj']['registryRemovingVerifiedAddress(string,address,address)bool'] | NFDInstanceArgs['tuple']['registryRemovingVerifiedAddress(string,address,address)bool']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    registryRemovingVerifiedAddress: async (params: CallParams<NFDInstanceArgs['obj']["registryRemovingVerifiedAddress(string,address,address)bool"] | NFDInstanceArgs['tuple']["registryRemovingVerifiedAddress(string,address,address)bool"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NFDInstanceParamsFactory.registryRemovingVerifiedAddress(params))
-      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns['registryRemovingVerifiedAddress(string,address,address)bool'])}
+      return {...result, return: result.return as unknown as (undefined | NFDInstanceReturns["registryRemovingVerifiedAddress(string,address,address)bool"])}
     },
 
   }
@@ -2104,9 +2094,9 @@ export class NFDInstanceClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async getFieldUpdateCost(params: CallParams<NFDInstanceArgs['obj']['getFieldUpdateCost(byte[][])uint64'] | NFDInstanceArgs['tuple']['getFieldUpdateCost(byte[][])uint64']>) {
+  async getFieldUpdateCost(params: CallParams<NFDInstanceArgs['obj']["getFieldUpdateCost(byte[][])uint64"] | NFDInstanceArgs['tuple']["getFieldUpdateCost(byte[][])uint64"]>) {
     const result = await this.appClient.send.call(NFDInstanceParamsFactory.getFieldUpdateCost(params))
-    return result.return as unknown as NFDInstanceReturns['getFieldUpdateCost(byte[][])uint64']
+    return result.return as unknown as NFDInstanceReturns["getFieldUpdateCost(byte[][])uint64"]
   }
 
   /**
@@ -2117,9 +2107,9 @@ export class NFDInstanceClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async readField(params: CallParams<NFDInstanceArgs['obj']['readField(byte[])byte[]'] | NFDInstanceArgs['tuple']['readField(byte[])byte[]']>) {
+  async readField(params: CallParams<NFDInstanceArgs['obj']["readField(byte[])byte[]"] | NFDInstanceArgs['tuple']["readField(byte[])byte[]"]>) {
     const result = await this.appClient.send.call(NFDInstanceParamsFactory.readField(params))
-    return result.return as unknown as NFDInstanceReturns['readField(byte[])byte[]']
+    return result.return as unknown as NFDInstanceReturns["readField(byte[])byte[]"]
   }
 
   /**
@@ -2130,9 +2120,9 @@ export class NFDInstanceClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async isAddressInField(params: CallParams<NFDInstanceArgs['obj']['isAddressInField(string,address)bool'] | NFDInstanceArgs['tuple']['isAddressInField(string,address)bool']>) {
+  async isAddressInField(params: CallParams<NFDInstanceArgs['obj']["isAddressInField(string,address)bool"] | NFDInstanceArgs['tuple']["isAddressInField(string,address)bool"]>) {
     const result = await this.appClient.send.call(NFDInstanceParamsFactory.isAddressInField(params))
-    return result.return as unknown as NFDInstanceReturns['isAddressInField(string,address)bool']
+    return result.return as unknown as NFDInstanceReturns["isAddressInField(string,address)bool"]
   }
 
   /**
@@ -2143,9 +2133,9 @@ export class NFDInstanceClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async getRenewPrice(params: CallParams<NFDInstanceArgs['obj']['getRenewPrice()uint64'] | NFDInstanceArgs['tuple']['getRenewPrice()uint64']> = {args: []}) {
+  async getRenewPrice(params: CallParams<NFDInstanceArgs['obj']["getRenewPrice()uint64"] | NFDInstanceArgs['tuple']["getRenewPrice()uint64"]> = {args: []}) {
     const result = await this.appClient.send.call(NFDInstanceParamsFactory.getRenewPrice(params))
-    return result.return as unknown as NFDInstanceReturns['getRenewPrice()uint64']
+    return result.return as unknown as NFDInstanceReturns["getRenewPrice()uint64"]
   }
 
   /**
@@ -2215,7 +2205,7 @@ export class NFDInstanceClient {
       /**
        * Add a gas()void method call against the NFDInstance contract
        */
-      gas(params: CallParams<NFDInstanceArgs['obj']['gas()void'] | NFDInstanceArgs['tuple']['gas()void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      gas(params: CallParams<NFDInstanceArgs['obj']["gas()void"] | NFDInstanceArgs['tuple']["gas()void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.gas(params)))
         resultMappers.push(undefined)
         return this
@@ -2223,7 +2213,7 @@ export class NFDInstanceClient {
       /**
        * Add a mintAsa(string,string)void method call against the NFDInstance contract
        */
-      mintAsa(params: CallParams<NFDInstanceArgs['obj']['mintAsa(string,string)void'] | NFDInstanceArgs['tuple']['mintAsa(string,string)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      mintAsa(params: CallParams<NFDInstanceArgs['obj']["mintAsa(string,string)void"] | NFDInstanceArgs['tuple']["mintAsa(string,string)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.mintAsa(params)))
         resultMappers.push(undefined)
         return this
@@ -2231,7 +2221,7 @@ export class NFDInstanceClient {
       /**
        * Add a deleteFields(byte[][])void method call against the NFDInstance contract
        */
-      deleteFields(params: CallParams<NFDInstanceArgs['obj']['deleteFields(byte[][])void'] | NFDInstanceArgs['tuple']['deleteFields(byte[][])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      deleteFields(params: CallParams<NFDInstanceArgs['obj']["deleteFields(byte[][])void"] | NFDInstanceArgs['tuple']["deleteFields(byte[][])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.deleteFields(params)))
         resultMappers.push(undefined)
         return this
@@ -2239,7 +2229,7 @@ export class NFDInstanceClient {
       /**
        * Add a updateSegmentCount(string,uint64)void method call against the NFDInstance contract
        */
-      updateSegmentCount(params: CallParams<NFDInstanceArgs['obj']['updateSegmentCount(string,uint64)void'] | NFDInstanceArgs['tuple']['updateSegmentCount(string,uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      updateSegmentCount(params: CallParams<NFDInstanceArgs['obj']["updateSegmentCount(string,uint64)void"] | NFDInstanceArgs['tuple']["updateSegmentCount(string,uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.updateSegmentCount(params)))
         resultMappers.push(undefined)
         return this
@@ -2247,15 +2237,15 @@ export class NFDInstanceClient {
       /**
        * Add a getFieldUpdateCost(byte[][])uint64 method call against the NFDInstance contract
        */
-      getFieldUpdateCost(params: CallParams<NFDInstanceArgs['obj']['getFieldUpdateCost(byte[][])uint64'] | NFDInstanceArgs['tuple']['getFieldUpdateCost(byte[][])uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      getFieldUpdateCost(params: CallParams<NFDInstanceArgs['obj']["getFieldUpdateCost(byte[][])uint64"] | NFDInstanceArgs['tuple']["getFieldUpdateCost(byte[][])uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.getFieldUpdateCost(params)))
-        resultMappers.push((v) => client.decodeReturnValue('getFieldUpdateCost(byte[][])uint64', v))
+        resultMappers.push((v) => client.decodeReturnValue("getFieldUpdateCost(byte[][])uint64", v))
         return this
       },
       /**
        * Add a updateFields(byte[][])void method call against the NFDInstance contract
        */
-      updateFields(params: CallParams<NFDInstanceArgs['obj']['updateFields(byte[][])void'] | NFDInstanceArgs['tuple']['updateFields(byte[][])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      updateFields(params: CallParams<NFDInstanceArgs['obj']["updateFields(byte[][])void"] | NFDInstanceArgs['tuple']["updateFields(byte[][])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.updateFields(params)))
         resultMappers.push(undefined)
         return this
@@ -2263,15 +2253,15 @@ export class NFDInstanceClient {
       /**
        * Add a readField(byte[])byte[] method call against the NFDInstance contract
        */
-      readField(params: CallParams<NFDInstanceArgs['obj']['readField(byte[])byte[]'] | NFDInstanceArgs['tuple']['readField(byte[])byte[]']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      readField(params: CallParams<NFDInstanceArgs['obj']["readField(byte[])byte[]"] | NFDInstanceArgs['tuple']["readField(byte[])byte[]"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.readField(params)))
-        resultMappers.push((v) => client.decodeReturnValue('readField(byte[])byte[]', v))
+        resultMappers.push((v) => client.decodeReturnValue("readField(byte[])byte[]", v))
         return this
       },
       /**
        * Add a offerForSale(uint64,address)void method call against the NFDInstance contract
        */
-      offerForSale(params: CallParams<NFDInstanceArgs['obj']['offerForSale(uint64,address)void'] | NFDInstanceArgs['tuple']['offerForSale(uint64,address)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      offerForSale(params: CallParams<NFDInstanceArgs['obj']["offerForSale(uint64,address)void"] | NFDInstanceArgs['tuple']["offerForSale(uint64,address)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.offerForSale(params)))
         resultMappers.push(undefined)
         return this
@@ -2279,7 +2269,7 @@ export class NFDInstanceClient {
       /**
        * Add a cancelSale()void method call against the NFDInstance contract
        */
-      cancelSale(params: CallParams<NFDInstanceArgs['obj']['cancelSale()void'] | NFDInstanceArgs['tuple']['cancelSale()void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      cancelSale(params: CallParams<NFDInstanceArgs['obj']["cancelSale()void"] | NFDInstanceArgs['tuple']["cancelSale()void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.cancelSale(params)))
         resultMappers.push(undefined)
         return this
@@ -2287,7 +2277,7 @@ export class NFDInstanceClient {
       /**
        * Add a postOffer(uint64,string)void method call against the NFDInstance contract
        */
-      postOffer(params: CallParams<NFDInstanceArgs['obj']['postOffer(uint64,string)void'] | NFDInstanceArgs['tuple']['postOffer(uint64,string)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      postOffer(params: CallParams<NFDInstanceArgs['obj']["postOffer(uint64,string)void"] | NFDInstanceArgs['tuple']["postOffer(uint64,string)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.postOffer(params)))
         resultMappers.push(undefined)
         return this
@@ -2295,15 +2285,15 @@ export class NFDInstanceClient {
       /**
        * Add a mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64) method call against the NFDInstance contract
        */
-      mintPayout(params: CallParams<NFDInstanceArgs['obj']['mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)'] | NFDInstanceArgs['tuple']['mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      mintPayout(params: CallParams<NFDInstanceArgs['obj']["mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)"] | NFDInstanceArgs['tuple']["mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.mintPayout(params)))
-        resultMappers.push((v) => client.decodeReturnValue('mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)', v))
+        resultMappers.push((v) => client.decodeReturnValue("mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)", v))
         return this
       },
       /**
        * Add a purchase(pay)void method call against the NFDInstance contract
        */
-      purchase(params: CallParams<NFDInstanceArgs['obj']['purchase(pay)void'] | NFDInstanceArgs['tuple']['purchase(pay)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      purchase(params: CallParams<NFDInstanceArgs['obj']["purchase(pay)void"] | NFDInstanceArgs['tuple']["purchase(pay)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.purchase(params)))
         resultMappers.push(undefined)
         return this
@@ -2311,23 +2301,23 @@ export class NFDInstanceClient {
       /**
        * Add a isAddressInField(string,address)bool method call against the NFDInstance contract
        */
-      isAddressInField(params: CallParams<NFDInstanceArgs['obj']['isAddressInField(string,address)bool'] | NFDInstanceArgs['tuple']['isAddressInField(string,address)bool']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      isAddressInField(params: CallParams<NFDInstanceArgs['obj']["isAddressInField(string,address)bool"] | NFDInstanceArgs['tuple']["isAddressInField(string,address)bool"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.isAddressInField(params)))
-        resultMappers.push((v) => client.decodeReturnValue('isAddressInField(string,address)bool', v))
+        resultMappers.push((v) => client.decodeReturnValue("isAddressInField(string,address)bool", v))
         return this
       },
       /**
        * Add a getRenewPrice()uint64 method call against the NFDInstance contract
        */
-      getRenewPrice(params: CallParams<NFDInstanceArgs['obj']['getRenewPrice()uint64'] | NFDInstanceArgs['tuple']['getRenewPrice()uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      getRenewPrice(params: CallParams<NFDInstanceArgs['obj']["getRenewPrice()uint64"] | NFDInstanceArgs['tuple']["getRenewPrice()uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.getRenewPrice(params)))
-        resultMappers.push((v) => client.decodeReturnValue('getRenewPrice()uint64', v))
+        resultMappers.push((v) => client.decodeReturnValue("getRenewPrice()uint64", v))
         return this
       },
       /**
        * Add a updateHash(byte[])void method call against the NFDInstance contract
        */
-      updateHash(params: CallParams<NFDInstanceArgs['obj']['updateHash(byte[])void'] | NFDInstanceArgs['tuple']['updateHash(byte[])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      updateHash(params: CallParams<NFDInstanceArgs['obj']["updateHash(byte[])void"] | NFDInstanceArgs['tuple']["updateHash(byte[])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.updateHash(params)))
         resultMappers.push(undefined)
         return this
@@ -2335,7 +2325,7 @@ export class NFDInstanceClient {
       /**
        * Add a contractLock(bool)void method call against the NFDInstance contract
        */
-      contractLock(params: CallParams<NFDInstanceArgs['obj']['contractLock(bool)void'] | NFDInstanceArgs['tuple']['contractLock(bool)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      contractLock(params: CallParams<NFDInstanceArgs['obj']["contractLock(bool)void"] | NFDInstanceArgs['tuple']["contractLock(bool)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.contractLock(params)))
         resultMappers.push(undefined)
         return this
@@ -2343,7 +2333,7 @@ export class NFDInstanceClient {
       /**
        * Add a segmentLock(bool,uint64)void method call against the NFDInstance contract
        */
-      segmentLock(params: CallParams<NFDInstanceArgs['obj']['segmentLock(bool,uint64)void'] | NFDInstanceArgs['tuple']['segmentLock(bool,uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      segmentLock(params: CallParams<NFDInstanceArgs['obj']["segmentLock(bool,uint64)void"] | NFDInstanceArgs['tuple']["segmentLock(bool,uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.segmentLock(params)))
         resultMappers.push(undefined)
         return this
@@ -2351,7 +2341,7 @@ export class NFDInstanceClient {
       /**
        * Add a vaultOptInLock(bool)void method call against the NFDInstance contract
        */
-      vaultOptInLock(params: CallParams<NFDInstanceArgs['obj']['vaultOptInLock(bool)void'] | NFDInstanceArgs['tuple']['vaultOptInLock(bool)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      vaultOptInLock(params: CallParams<NFDInstanceArgs['obj']["vaultOptInLock(bool)void"] | NFDInstanceArgs['tuple']["vaultOptInLock(bool)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.vaultOptInLock(params)))
         resultMappers.push(undefined)
         return this
@@ -2359,7 +2349,7 @@ export class NFDInstanceClient {
       /**
        * Add a vaultOptIn(uint64[])void method call against the NFDInstance contract
        */
-      vaultOptIn(params: CallParams<NFDInstanceArgs['obj']['vaultOptIn(uint64[])void'] | NFDInstanceArgs['tuple']['vaultOptIn(uint64[])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      vaultOptIn(params: CallParams<NFDInstanceArgs['obj']["vaultOptIn(uint64[])void"] | NFDInstanceArgs['tuple']["vaultOptIn(uint64[])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.vaultOptIn(params)))
         resultMappers.push(undefined)
         return this
@@ -2367,7 +2357,7 @@ export class NFDInstanceClient {
       /**
        * Add a vaultSend(uint64,address,string,uint64,uint64[])void method call against the NFDInstance contract
        */
-      vaultSend(params: CallParams<NFDInstanceArgs['obj']['vaultSend(uint64,address,string,uint64,uint64[])void'] | NFDInstanceArgs['tuple']['vaultSend(uint64,address,string,uint64,uint64[])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      vaultSend(params: CallParams<NFDInstanceArgs['obj']["vaultSend(uint64,address,string,uint64,uint64[])void"] | NFDInstanceArgs['tuple']["vaultSend(uint64,address,string,uint64,uint64[])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.vaultSend(params)))
         resultMappers.push(undefined)
         return this
@@ -2375,7 +2365,7 @@ export class NFDInstanceClient {
       /**
        * Add a renew(pay)void method call against the NFDInstance contract
        */
-      renew(params: CallParams<NFDInstanceArgs['obj']['renew(pay)void'] | NFDInstanceArgs['tuple']['renew(pay)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      renew(params: CallParams<NFDInstanceArgs['obj']["renew(pay)void"] | NFDInstanceArgs['tuple']["renew(pay)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.renew(params)))
         resultMappers.push(undefined)
         return this
@@ -2383,7 +2373,7 @@ export class NFDInstanceClient {
       /**
        * Add a setPrimaryAddress(string,address)void method call against the NFDInstance contract
        */
-      setPrimaryAddress(params: CallParams<NFDInstanceArgs['obj']['setPrimaryAddress(string,address)void'] | NFDInstanceArgs['tuple']['setPrimaryAddress(string,address)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      setPrimaryAddress(params: CallParams<NFDInstanceArgs['obj']["setPrimaryAddress(string,address)void"] | NFDInstanceArgs['tuple']["setPrimaryAddress(string,address)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.setPrimaryAddress(params)))
         resultMappers.push(undefined)
         return this
@@ -2391,22 +2381,22 @@ export class NFDInstanceClient {
       /**
        * Add a registryAddingVerifiedAddress(string,string)bool method call against the NFDInstance contract
        */
-      registryAddingVerifiedAddress(params: CallParams<NFDInstanceArgs['obj']['registryAddingVerifiedAddress(string,string)bool'] | NFDInstanceArgs['tuple']['registryAddingVerifiedAddress(string,string)bool']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      registryAddingVerifiedAddress(params: CallParams<NFDInstanceArgs['obj']["registryAddingVerifiedAddress(string,string)bool"] | NFDInstanceArgs['tuple']["registryAddingVerifiedAddress(string,string)bool"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.registryAddingVerifiedAddress(params)))
-        resultMappers.push((v) => client.decodeReturnValue('registryAddingVerifiedAddress(string,string)bool', v))
+        resultMappers.push((v) => client.decodeReturnValue("registryAddingVerifiedAddress(string,string)bool", v))
         return this
       },
       /**
        * Add a registryRemovingVerifiedAddress(string,address,address)bool method call against the NFDInstance contract
        */
-      registryRemovingVerifiedAddress(params: CallParams<NFDInstanceArgs['obj']['registryRemovingVerifiedAddress(string,address,address)bool'] | NFDInstanceArgs['tuple']['registryRemovingVerifiedAddress(string,address,address)bool']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      registryRemovingVerifiedAddress(params: CallParams<NFDInstanceArgs['obj']["registryRemovingVerifiedAddress(string,address,address)bool"] | NFDInstanceArgs['tuple']["registryRemovingVerifiedAddress(string,address,address)bool"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.registryRemovingVerifiedAddress(params)))
-        resultMappers.push((v) => client.decodeReturnValue('registryRemovingVerifiedAddress(string,address,address)bool', v))
+        resultMappers.push((v) => client.decodeReturnValue("registryRemovingVerifiedAddress(string,address,address)bool", v))
         return this
       },
       get update() {
         return {
-          updateApplication: (params: CallParams<NFDInstanceArgs['obj']['updateApplication(string)void'] | NFDInstanceArgs['tuple']['updateApplication(string)void']> & AppClientCompilationParams) => {
+          updateApplication: (params: CallParams<NFDInstanceArgs['obj']["updateApplication(string)void"] | NFDInstanceArgs['tuple']["updateApplication(string)void"]> & AppClientCompilationParams) => {
             promiseChain = promiseChain.then(async () => composer.addAppUpdateMethodCall(await client.params.update.updateApplication(params)))
             resultMappers.push(undefined)
             return this
@@ -2455,7 +2445,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  gas(params?: CallParams<NFDInstanceArgs['obj']['gas()void'] | NFDInstanceArgs['tuple']['gas()void']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['gas()void'] | undefined]>
+  gas(params?: CallParams<NFDInstanceArgs['obj']["gas()void"] | NFDInstanceArgs['tuple']["gas()void"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["gas()void"] | undefined]>
 
   /**
    * Calls the mintAsa(string,string)void ABI method.
@@ -2464,7 +2454,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  mintAsa(params?: CallParams<NFDInstanceArgs['obj']['mintAsa(string,string)void'] | NFDInstanceArgs['tuple']['mintAsa(string,string)void']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['mintAsa(string,string)void'] | undefined]>
+  mintAsa(params?: CallParams<NFDInstanceArgs['obj']["mintAsa(string,string)void"] | NFDInstanceArgs['tuple']["mintAsa(string,string)void"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["mintAsa(string,string)void"] | undefined]>
 
   /**
    * Calls the deleteFields(byte[][])void ABI method.
@@ -2473,7 +2463,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  deleteFields(params?: CallParams<NFDInstanceArgs['obj']['deleteFields(byte[][])void'] | NFDInstanceArgs['tuple']['deleteFields(byte[][])void']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['deleteFields(byte[][])void'] | undefined]>
+  deleteFields(params?: CallParams<NFDInstanceArgs['obj']["deleteFields(byte[][])void"] | NFDInstanceArgs['tuple']["deleteFields(byte[][])void"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["deleteFields(byte[][])void"] | undefined]>
 
   /**
    * Calls the updateSegmentCount(string,uint64)void ABI method.
@@ -2482,7 +2472,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  updateSegmentCount(params?: CallParams<NFDInstanceArgs['obj']['updateSegmentCount(string,uint64)void'] | NFDInstanceArgs['tuple']['updateSegmentCount(string,uint64)void']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['updateSegmentCount(string,uint64)void'] | undefined]>
+  updateSegmentCount(params?: CallParams<NFDInstanceArgs['obj']["updateSegmentCount(string,uint64)void"] | NFDInstanceArgs['tuple']["updateSegmentCount(string,uint64)void"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["updateSegmentCount(string,uint64)void"] | undefined]>
 
   /**
    * Calls the getFieldUpdateCost(byte[][])uint64 ABI method.
@@ -2491,7 +2481,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  getFieldUpdateCost(params?: CallParams<NFDInstanceArgs['obj']['getFieldUpdateCost(byte[][])uint64'] | NFDInstanceArgs['tuple']['getFieldUpdateCost(byte[][])uint64']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['getFieldUpdateCost(byte[][])uint64'] | undefined]>
+  getFieldUpdateCost(params?: CallParams<NFDInstanceArgs['obj']["getFieldUpdateCost(byte[][])uint64"] | NFDInstanceArgs['tuple']["getFieldUpdateCost(byte[][])uint64"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["getFieldUpdateCost(byte[][])uint64"] | undefined]>
 
   /**
    * Calls the updateFields(byte[][])void ABI method.
@@ -2500,7 +2490,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  updateFields(params?: CallParams<NFDInstanceArgs['obj']['updateFields(byte[][])void'] | NFDInstanceArgs['tuple']['updateFields(byte[][])void']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['updateFields(byte[][])void'] | undefined]>
+  updateFields(params?: CallParams<NFDInstanceArgs['obj']["updateFields(byte[][])void"] | NFDInstanceArgs['tuple']["updateFields(byte[][])void"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["updateFields(byte[][])void"] | undefined]>
 
   /**
    * Calls the readField(byte[])byte[] ABI method.
@@ -2509,7 +2499,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  readField(params?: CallParams<NFDInstanceArgs['obj']['readField(byte[])byte[]'] | NFDInstanceArgs['tuple']['readField(byte[])byte[]']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['readField(byte[])byte[]'] | undefined]>
+  readField(params?: CallParams<NFDInstanceArgs['obj']["readField(byte[])byte[]"] | NFDInstanceArgs['tuple']["readField(byte[])byte[]"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["readField(byte[])byte[]"] | undefined]>
 
   /**
    * Calls the offerForSale(uint64,address)void ABI method.
@@ -2518,7 +2508,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  offerForSale(params?: CallParams<NFDInstanceArgs['obj']['offerForSale(uint64,address)void'] | NFDInstanceArgs['tuple']['offerForSale(uint64,address)void']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['offerForSale(uint64,address)void'] | undefined]>
+  offerForSale(params?: CallParams<NFDInstanceArgs['obj']["offerForSale(uint64,address)void"] | NFDInstanceArgs['tuple']["offerForSale(uint64,address)void"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["offerForSale(uint64,address)void"] | undefined]>
 
   /**
    * Calls the cancelSale()void ABI method.
@@ -2527,7 +2517,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  cancelSale(params?: CallParams<NFDInstanceArgs['obj']['cancelSale()void'] | NFDInstanceArgs['tuple']['cancelSale()void']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['cancelSale()void'] | undefined]>
+  cancelSale(params?: CallParams<NFDInstanceArgs['obj']["cancelSale()void"] | NFDInstanceArgs['tuple']["cancelSale()void"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["cancelSale()void"] | undefined]>
 
   /**
    * Calls the postOffer(uint64,string)void ABI method.
@@ -2536,7 +2526,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  postOffer(params?: CallParams<NFDInstanceArgs['obj']['postOffer(uint64,string)void'] | NFDInstanceArgs['tuple']['postOffer(uint64,string)void']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['postOffer(uint64,string)void'] | undefined]>
+  postOffer(params?: CallParams<NFDInstanceArgs['obj']["postOffer(uint64,string)void"] | NFDInstanceArgs['tuple']["postOffer(uint64,string)void"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["postOffer(uint64,string)void"] | undefined]>
 
   /**
    * Calls the mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64) ABI method.
@@ -2545,7 +2535,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  mintPayout(params?: CallParams<NFDInstanceArgs['obj']['mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)'] | NFDInstanceArgs['tuple']['mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)'] | undefined]>
+  mintPayout(params?: CallParams<NFDInstanceArgs['obj']["mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)"] | NFDInstanceArgs['tuple']["mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["mintPayout(uint64,uint64)(uint64,address,uint64,address,uint64)"] | undefined]>
 
   /**
    * Calls the purchase(pay)void ABI method.
@@ -2554,7 +2544,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  purchase(params?: CallParams<NFDInstanceArgs['obj']['purchase(pay)void'] | NFDInstanceArgs['tuple']['purchase(pay)void']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['purchase(pay)void'] | undefined]>
+  purchase(params?: CallParams<NFDInstanceArgs['obj']["purchase(pay)void"] | NFDInstanceArgs['tuple']["purchase(pay)void"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["purchase(pay)void"] | undefined]>
 
   /**
    * Calls the isAddressInField(string,address)bool ABI method.
@@ -2563,7 +2553,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  isAddressInField(params?: CallParams<NFDInstanceArgs['obj']['isAddressInField(string,address)bool'] | NFDInstanceArgs['tuple']['isAddressInField(string,address)bool']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['isAddressInField(string,address)bool'] | undefined]>
+  isAddressInField(params?: CallParams<NFDInstanceArgs['obj']["isAddressInField(string,address)bool"] | NFDInstanceArgs['tuple']["isAddressInField(string,address)bool"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["isAddressInField(string,address)bool"] | undefined]>
 
   /**
    * Calls the getRenewPrice()uint64 ABI method.
@@ -2572,7 +2562,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  getRenewPrice(params?: CallParams<NFDInstanceArgs['obj']['getRenewPrice()uint64'] | NFDInstanceArgs['tuple']['getRenewPrice()uint64']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['getRenewPrice()uint64'] | undefined]>
+  getRenewPrice(params?: CallParams<NFDInstanceArgs['obj']["getRenewPrice()uint64"] | NFDInstanceArgs['tuple']["getRenewPrice()uint64"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["getRenewPrice()uint64"] | undefined]>
 
   /**
    * Calls the updateHash(byte[])void ABI method.
@@ -2581,7 +2571,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  updateHash(params?: CallParams<NFDInstanceArgs['obj']['updateHash(byte[])void'] | NFDInstanceArgs['tuple']['updateHash(byte[])void']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['updateHash(byte[])void'] | undefined]>
+  updateHash(params?: CallParams<NFDInstanceArgs['obj']["updateHash(byte[])void"] | NFDInstanceArgs['tuple']["updateHash(byte[])void"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["updateHash(byte[])void"] | undefined]>
 
   /**
    * Calls the contractLock(bool)void ABI method.
@@ -2590,7 +2580,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  contractLock(params?: CallParams<NFDInstanceArgs['obj']['contractLock(bool)void'] | NFDInstanceArgs['tuple']['contractLock(bool)void']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['contractLock(bool)void'] | undefined]>
+  contractLock(params?: CallParams<NFDInstanceArgs['obj']["contractLock(bool)void"] | NFDInstanceArgs['tuple']["contractLock(bool)void"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["contractLock(bool)void"] | undefined]>
 
   /**
    * Calls the segmentLock(bool,uint64)void ABI method.
@@ -2599,7 +2589,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  segmentLock(params?: CallParams<NFDInstanceArgs['obj']['segmentLock(bool,uint64)void'] | NFDInstanceArgs['tuple']['segmentLock(bool,uint64)void']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['segmentLock(bool,uint64)void'] | undefined]>
+  segmentLock(params?: CallParams<NFDInstanceArgs['obj']["segmentLock(bool,uint64)void"] | NFDInstanceArgs['tuple']["segmentLock(bool,uint64)void"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["segmentLock(bool,uint64)void"] | undefined]>
 
   /**
    * Calls the vaultOptInLock(bool)void ABI method.
@@ -2608,7 +2598,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  vaultOptInLock(params?: CallParams<NFDInstanceArgs['obj']['vaultOptInLock(bool)void'] | NFDInstanceArgs['tuple']['vaultOptInLock(bool)void']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['vaultOptInLock(bool)void'] | undefined]>
+  vaultOptInLock(params?: CallParams<NFDInstanceArgs['obj']["vaultOptInLock(bool)void"] | NFDInstanceArgs['tuple']["vaultOptInLock(bool)void"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["vaultOptInLock(bool)void"] | undefined]>
 
   /**
    * Calls the vaultOptIn(uint64[])void ABI method.
@@ -2617,7 +2607,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  vaultOptIn(params?: CallParams<NFDInstanceArgs['obj']['vaultOptIn(uint64[])void'] | NFDInstanceArgs['tuple']['vaultOptIn(uint64[])void']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['vaultOptIn(uint64[])void'] | undefined]>
+  vaultOptIn(params?: CallParams<NFDInstanceArgs['obj']["vaultOptIn(uint64[])void"] | NFDInstanceArgs['tuple']["vaultOptIn(uint64[])void"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["vaultOptIn(uint64[])void"] | undefined]>
 
   /**
    * Calls the vaultSend(uint64,address,string,uint64,uint64[])void ABI method.
@@ -2626,34 +2616,33 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  vaultSend(params?: CallParams<NFDInstanceArgs['obj']['vaultSend(uint64,address,string,uint64,uint64[])void'] | NFDInstanceArgs['tuple']['vaultSend(uint64,address,string,uint64,uint64[])void']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['vaultSend(uint64,address,string,uint64,uint64[])void'] | undefined]>
+  vaultSend(params?: CallParams<NFDInstanceArgs['obj']["vaultSend(uint64,address,string,uint64,uint64[])void"] | NFDInstanceArgs['tuple']["vaultSend(uint64,address,string,uint64,uint64[])void"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["vaultSend(uint64,address,string,uint64,uint64[])void"] | undefined]>
 
   /**
    * Calls the renew(pay)void ABI method.
    *
-  * Renew adds more time to an existing NFDs expiration, or renews it if expired.
-  
-  
-  As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
-  to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
-  
-  
-  If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
-  Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
-  
-  
-  IF the NFD is expired:
-     x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
-     get it back as-is.
-     x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
-     'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
-
+   * Renew adds more time to an existing NFDs expiration, or renews it if expired.
+   * 
+   * 
+   * As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
+   * to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
+   * 
+   * 
+   * If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
+   * Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
+   * 
+   * 
+   * IF the NFD is expired:
+   *     x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
+   *     get it back as-is.
+   *     x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
+   *     'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  renew(params?: CallParams<NFDInstanceArgs['obj']['renew(pay)void'] | NFDInstanceArgs['tuple']['renew(pay)void']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['renew(pay)void'] | undefined]>
+  renew(params?: CallParams<NFDInstanceArgs['obj']["renew(pay)void"] | NFDInstanceArgs['tuple']["renew(pay)void"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["renew(pay)void"] | undefined]>
 
   /**
    * Calls the setPrimaryAddress(string,address)void ABI method.
@@ -2662,20 +2651,19 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  setPrimaryAddress(params?: CallParams<NFDInstanceArgs['obj']['setPrimaryAddress(string,address)void'] | NFDInstanceArgs['tuple']['setPrimaryAddress(string,address)void']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['setPrimaryAddress(string,address)void'] | undefined]>
+  setPrimaryAddress(params?: CallParams<NFDInstanceArgs['obj']["setPrimaryAddress(string,address)void"] | NFDInstanceArgs['tuple']["setPrimaryAddress(string,address)void"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["setPrimaryAddress(string,address)void"] | undefined]>
 
   /**
    * Calls the registryAddingVerifiedAddress(string,string)bool ABI method.
    *
-  * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
-  verified field.
-
+   * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
+   * verified field.
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  registryAddingVerifiedAddress(params?: CallParams<NFDInstanceArgs['obj']['registryAddingVerifiedAddress(string,string)bool'] | NFDInstanceArgs['tuple']['registryAddingVerifiedAddress(string,string)bool']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['registryAddingVerifiedAddress(string,string)bool'] | undefined]>
+  registryAddingVerifiedAddress(params?: CallParams<NFDInstanceArgs['obj']["registryAddingVerifiedAddress(string,string)bool"] | NFDInstanceArgs['tuple']["registryAddingVerifiedAddress(string,string)bool"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["registryAddingVerifiedAddress(string,string)bool"] | undefined]>
 
   /**
    * Calls the registryRemovingVerifiedAddress(string,address,address)bool ABI method.
@@ -2686,7 +2674,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  registryRemovingVerifiedAddress(params?: CallParams<NFDInstanceArgs['obj']['registryRemovingVerifiedAddress(string,address,address)bool'] | NFDInstanceArgs['tuple']['registryRemovingVerifiedAddress(string,address,address)bool']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['registryRemovingVerifiedAddress(string,address,address)bool'] | undefined]>
+  registryRemovingVerifiedAddress(params?: CallParams<NFDInstanceArgs['obj']["registryRemovingVerifiedAddress(string,address,address)bool"] | NFDInstanceArgs['tuple']["registryRemovingVerifiedAddress(string,address,address)bool"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["registryRemovingVerifiedAddress(string,address,address)bool"] | undefined]>
 
   /**
    * Gets available update methods
@@ -2699,7 +2687,7 @@ export type NFDInstanceComposer<TReturns extends [...any[]] = []> = {
      * @param params Any additional parameters for the call
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
-    updateApplication(params?: CallParams<NFDInstanceArgs['obj']['updateApplication(string)void'] | NFDInstanceArgs['tuple']['updateApplication(string)void']>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns['updateApplication(string)void'] | undefined]>
+    updateApplication(params?: CallParams<NFDInstanceArgs['obj']["updateApplication(string)void"] | NFDInstanceArgs['tuple']["updateApplication(string)void"]>): NFDInstanceComposer<[...TReturns, NFDInstanceReturns["updateApplication(string)void"] | undefined]>
   }
 
   /**

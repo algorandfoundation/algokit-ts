@@ -46,9 +46,9 @@ export function* deployTypes({ app, callConfig, sanitizer, methodSignatureToUniq
         const uniqueName = methodSignatureToUniqueName[method]
         if (uniqueName !== method) {
           const methodName = sanitizer.makeSafeStringTypeLiteral(uniqueName)
-          yield `| Expand<CallParams<${name}Args['obj']['${methodSigSafe}'] | ${name}Args['tuple']['${methodSigSafe}']> & {method: '${methodName}'} & ${onComplete.type} & CreateSchema>`
+          yield `| Expand<CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]> & {method: ${methodName}} & ${onComplete.type} & CreateSchema>`
         }
-        yield `| Expand<CallParams<${name}Args['obj']['${methodSigSafe}'] | ${name}Args['tuple']['${methodSigSafe}']> & {method: '${methodSigSafe}'} & ${onComplete.type} & CreateSchema>`
+        yield `| Expand<CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]> & {method: ${methodSigSafe}} & ${onComplete.type} & CreateSchema>`
       }
     }
     yield DecIndent
@@ -65,9 +65,9 @@ export function* deployTypes({ app, callConfig, sanitizer, methodSignatureToUniq
         const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(method)
         if (uniqueName !== method) {
           const methodName = sanitizer.makeSafeStringTypeLiteral(uniqueName)
-          yield `| Expand<CallParams<${name}Args['obj']['${methodSigSafe}'] | ${name}Args['tuple']['${methodSigSafe}']> & {method: '${methodName}'}>`
+          yield `| Expand<CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]> & {method: ${methodName}}>`
         }
-        yield `| Expand<CallParams<${name}Args['obj']['${methodSigSafe}'] | ${name}Args['tuple']['${methodSigSafe}']> & {method: '${methodSigSafe}'}>`
+        yield `| Expand<CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]> & {method: ${methodSigSafe}}>`
       }
     }
     yield DecIndent
@@ -85,9 +85,9 @@ export function* deployTypes({ app, callConfig, sanitizer, methodSignatureToUniq
         const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(method)
         if (uniqueName !== method) {
           const methodName = sanitizer.makeSafeStringTypeLiteral(uniqueName)
-          yield `| Expand<CallParams<${name}Args['obj']['${methodSigSafe}'] | ${name}Args['tuple']['${methodSigSafe}']> & {method: '${methodName}'}>`
+          yield `| Expand<CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]> & {method: ${methodName}}>`
         }
-        yield `| Expand<CallParams<${name}Args['obj']['${methodSigSafe}'] | ${name}Args['tuple']['${methodSigSafe}']> & {method: '${methodSigSafe}'}>`
+        yield `| Expand<CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]> & {method: ${methodSigSafe}}>`
       }
     }
     yield DecIndent

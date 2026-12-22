@@ -1,0 +1,241 @@
+import { ABIMethod } from 'algosdk'
+import ts from 'typescript'
+import { describe, expect, test } from 'vitest'
+import { Arc56Contract, Method } from '@algorandfoundation/algokit-utils/types/app-arc56'
+import { generate } from '../client/generate'
+import { GeneratorOptions } from '../client/generator-context'
+import { writeDocumentPartsToString } from '../output/writer'
+import { validateApplicationJson } from '../schema/load'
+
+const payloads = [
+  '*/ pwned() /*',
+  '*/\npwned()\n/*',
+  '\npwned()\n',
+  '\rpwned()\r',
+  '\r\npwned()\r\n',
+  '\u2028pwned()\u2028',
+  '\u2029pwned()\u2029',
+  `'; pwned(); '`,
+  `"; pwned(); "`,
+  `\\'; pwned(); //`,
+  `\\"; pwned(); //`,
+  `']; pwned(); //`,
+  `"]; pwned(); //`,
+  ': string }; pwned(); type X = { x',
+  '`; ${pwned()}; `',
+  '\\',
+  '"',
+]
+
+const optionCombinations: GeneratorOptions[] = [
+  { mode: 'full', preserveNames: false },
+  { mode: 'full', preserveNames: true },
+  { mode: 'minimal', preserveNames: false },
+  { mode: 'minimal', preserveNames: true },
+]
+
+/** Builds a spec with the payload in every free-text field */
+function buildSpec(payload: string): Arc56Contract {
+  const s = (label: string) => `${payload}${label}${payload}`
+  const struct = s('struct')
+
+  const method = (name: string, overrides: Partial<Method> = {}): Method => ({
+    name: s(name),
+    desc: s('methodDesc'),
+    args: [
+      { type: '(uint64,(uint64))', struct, name: s('structArg'), desc: s('argDesc') },
+      { type: 'uint64', name: s('defaultArg'), defaultValue: { source: 'literal', data: s('data'), type: s('type') } },
+    ],
+    returns: { type: '(uint64,(uint64))', struct, desc: s('returnDesc') },
+    actions: { create: [], call: ['NoOp'] },
+    events: [{ name: s('event'), desc: s('eventDesc'), args: [{ type: 'uint64', name: s('eventArg'), desc: s('eventArgDesc') }] }],
+    recommendations: { accounts: [s('account')] },
+    ...overrides,
+  })
+  const storage = (type: string) => ({
+    keys: {
+      [s(`${type}Key`)]: { key: s('key'), keyType: 'AVMString', valueType: 'AVMUint64', desc: s('keyDesc') },
+      [s(`${type}Bytes`)]: { key: s('key'), keyType: 'AVMString', valueType: 'AVMBytes', desc: s('keyDesc') },
+      [s(`${type}Struct`)]: { key: s('key'), keyType: 'AVMString', valueType: struct, desc: s('keyDesc') },
+    },
+    maps: {
+      [s(`${type}Map`)]: { keyType: struct, valueType: struct, prefix: s('prefix'), desc: s('mapDesc') },
+      // Shares its name with a key
+      [s(`${type}Key`)]: { keyType: 'AVMString', valueType: 'uint64', desc: s('mapDesc') },
+    },
+  })
+  const [global, local, box] = ['global', 'local', 'box'].map(storage)
+  const programInfo = { pcOffsetMethod: 'none' as const, sourceInfo: [{ pc: [1], errorMessage: s('error'), source: s('source') }] }
+
+  const spec = {
+    arcs: [56],
+    name: s('app'),
+    desc: s('appDesc'),
+    structs: {
+      [struct]: [
+        { name: s('field'), type: 'uint64' },
+        { name: s('nestedField'), type: [{ name: s('innerField'), type: 'uint64' }] },
+      ],
+      [s('outerStruct')]: [{ name: s('structField'), type: struct }],
+    },
+    methods: [
+      method('call'),
+      method('readonly', { readonly: true }),
+      method('noArgs', { args: [], returns: { type: 'void', desc: s('returnDesc') } }),
+      method('overloaded'),
+      method('overloaded', { args: [{ type: 'string', name: s('stringArg') }] }),
+      method('lifecycle', {
+        actions: { create: ['NoOp', 'OptIn'], call: ['OptIn', 'CloseOut', 'UpdateApplication', 'DeleteApplication'] },
+      }),
+    ],
+    state: {
+      schema: { global: { ints: 1, bytes: 1 }, local: { ints: 1, bytes: 1 } },
+      keys: { global: global.keys, local: local.keys, box: box.keys },
+      maps: { global: global.maps, local: local.maps, box: box.maps },
+    },
+    bareActions: { create: ['NoOp'], call: ['NoOp', 'OptIn', 'CloseOut', 'UpdateApplication', 'DeleteApplication'] },
+    templateVariables: { [s('template')]: { type: 'uint64', value: s('value') }, [s('structTemplate')]: { type: struct } },
+    scratchVariables: { [s('scratch')]: { slot: 1, type: s('type') } },
+    networks: { [s('network')]: { appID: 1 } },
+    source: { approval: s('approval'), clear: s('clear') },
+    byteCode: { approval: s('approval'), clear: s('clear') },
+    sourceInfo: { approval: programInfo, clear: programInfo },
+    events: [{ name: s('event'), desc: s('eventDesc'), args: [] }],
+  } satisfies Arc56Contract
+  return validateApplicationJson(spec, 'spec.json')
+}
+
+const generateClient = (spec: Arc56Contract, options: GeneratorOptions) => writeDocumentPartsToString(generate(spec, options))
+
+function parse(code: string) {
+  const { diagnostics, outputText } = ts.transpileModule(code, {
+    reportDiagnostics: true,
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  })
+  const syntaxErrors = (diagnostics ?? []).map((d) => ts.flattenDiagnosticMessageText(d.messageText, '\n'))
+
+  const nodeKinds: string[] = []
+  const identifiers = new Set<string>()
+  const visit = (node: ts.Node) => {
+    nodeKinds.push(ts.SyntaxKind[node.kind])
+    if (ts.isIdentifier(node)) identifiers.add(node.text)
+    ts.forEachChild(node, visit)
+  }
+  const sourceFile = ts.createSourceFile('client.ts', code, ts.ScriptTarget.Latest)
+  visit(sourceFile)
+  const statements = sourceFile.statements.map((statement) => ts.SyntaxKind[statement.kind])
+
+  return { syntaxErrors, statements, nodeKinds, identifiers, outputText }
+}
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/** Runs a generated client with its imports stubbed */
+function load(outputText: string) {
+  class AppClient {}
+  const stubs = {
+    AppClient,
+    AppFactory: class {},
+    getABIStructFromABITuple: (_: unknown, struct: unknown) => struct,
+    encodeAddress: () => '',
+  }
+  const exports: Record<string, any> = {}
+  new Function('require', 'exports', outputText)(() => stubs, exports)
+  return { exports, AppClient }
+}
+
+describe.each(optionCombinations)('When generating a $mode client from a hostile spec with preserveNames $preserveNames', (options) => {
+  // Has the same shape as the hostile specs, and also needs its names to be quoted
+  const benign = parse(generateClient(buildSpec(' x'), options))
+
+  test.each(payloads.map((payload) => [JSON.stringify(payload), payload]))('%s cannot inject code', (_, payload) => {
+    const hostile = parse(generateClient(buildSpec(payload), options))
+
+    expect(hostile.syntaxErrors).toEqual([])
+    expect(hostile.identifiers).not.toContain('pwned')
+    expect(hostile.statements).toEqual(benign.statements)
+    // Every node is the same kind as in the benign client, so the payload can only have changed the text of names and literals
+    expect(hostile.nodeKinds.join('\n') === benign.nodeKinds.join('\n')).toBe(true)
+  })
+
+  test.each(payloads.map((payload) => [JSON.stringify(payload), payload]))('%s keeps its value at runtime', async (_, payload) => {
+    const spec = buildSpec(payload)
+    const { exports: generated, AppClient } = load(parse(generateClient(spec, options)).outputText)
+    const find = (suffix: string) => Object.entries(generated).find(([name]) => name.endsWith(suffix))![1]
+    const { APP_SPEC } = generated
+
+    // The embedded spec only differs by the documented field name conversion and the parts which are stripped
+    expect(APP_SPEC.name).toBe(spec.name)
+    expect(APP_SPEC.methods).toEqual(spec.methods)
+    expect(APP_SPEC.state).toEqual(spec.state)
+    expect(Object.keys(APP_SPEC.structs)).toEqual(Object.keys(spec.structs))
+    if (options.preserveNames) expect(APP_SPEC.structs).toEqual(spec.structs)
+    if (options.mode === 'full') expect(APP_SPEC.templateVariables).toEqual(spec.templateVariables)
+
+    const fromTuple = Object.keys(generated).filter((name) => name.endsWith('FromTuple'))
+    expect(fromTuple.map((name) => generated[name]([]))).toEqual(Object.values(APP_SPEC.structs))
+
+    // Every method accessor must find its params factory, which must pass on the original signature
+    const identity = (value: unknown) => value
+    const storage = (type: 'global' | 'local' | 'box') => ({
+      getAll: async () => Object.fromEntries(Object.keys(spec.state.keys[type]).map((name) => [name, name])),
+      getValue: async (name: string) => name,
+      getMap: async (name: string) => name,
+      getMapValue: async (name: string) => name,
+    })
+    const Client = find('Client')
+    const client = new Client(
+      Object.assign(new AppClient(), {
+        params: { call: identity, optIn: identity, closeOut: identity, update: identity, delete: identity },
+        state: { global: storage('global'), local: () => storage('local'), box: storage('box') },
+      }),
+    )
+    const signature = (m: Method) => new ABIMethod(m).getSignature()
+    const callArgs = { args: new Proxy({}, { get: (_target, name) => name }) }
+    const callAll = (methods: Record<string, any>) =>
+      Object.entries(methods)
+        .filter(([, value]) => typeof value === 'function')
+        .filter(([name]) => !['bare', 'clearState', '_resolveByMethod'].includes(name))
+        .map(([, call]) => call(callArgs))
+
+    const noOps = spec.methods.filter((m) => m.actions.call.includes('NoOp'))
+    const lifecycle = spec.methods.filter((m) => m.actions.call.includes('OptIn'))
+    const calls = callAll(client.params)
+    expect(calls.map((c) => c.method)).toEqual(noOps.map(signature))
+    if (options.preserveNames) expect(calls.map((c) => c.args)).toEqual(noOps.map((m) => m.args.map((a) => a.name)))
+    for (const verb of ['optIn', 'closeOut', ...(options.mode === 'full' ? ['update', 'delete'] : [])]) {
+      expect(callAll(client.params[verb]).map((c) => c.method)).toEqual(lifecycle.map(signature))
+    }
+    if (options.mode === 'full') {
+      const { create } = find('ParamsFactory')
+      for (const method of [lifecycle[0].name, signature(lifecycle[0])]) {
+        expect(create._resolveByMethod({ ...callArgs, method }).method).toBe(signature(lifecycle[0]))
+      }
+    }
+
+    // State accessors must use the original key and map names
+    for (const type of ['global', 'local', 'box'] as const) {
+      const { getAll, ...accessors } = type === 'local' ? client.state.local('') : client.state[type]
+      const keys = Object.keys(spec.state.keys[type])
+      const maps = Object.keys(spec.state.maps[type])
+      const unwrap = (value: any) => (typeof value === 'object' ? value.asByteArray() : value)
+
+      const all = await getAll()
+      expect(Object.values(all).map(unwrap)).toEqual(keys)
+      expect(Object.keys(accessors).slice(0, keys.length)).toEqual(Object.keys(all))
+
+      const [keyAccessors, mapAccessors] = [
+        Object.values<any>(accessors).slice(0, keys.length),
+        Object.values<any>(accessors).slice(keys.length),
+      ]
+      expect((await Promise.all(keyAccessors.map((get) => get()))).map(unwrap)).toEqual(keys)
+      expect(await Promise.all(mapAccessors.map((map) => map.getMap()))).toEqual(maps)
+      expect(await Promise.all(mapAccessors.map((map) => map.value('')))).toEqual(maps)
+    }
+  })
+})
+
+test('On complete actions, which are emitted as code, are restricted by the spec validation', () => {
+  const spec = buildSpec('')
+  spec.methods[0].actions.call = ['NoOp; pwned()' as 'NoOp']
+  expect(() => validateApplicationJson(spec, 'spec.json')).toThrow('Could not parse spec.json as ARC-56')
+})

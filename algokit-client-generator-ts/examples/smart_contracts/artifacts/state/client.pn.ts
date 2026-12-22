@@ -98,72 +98,72 @@ export type StateArgs = {
    * The object representation of the arguments for each method
    */
   obj: {
-    'create_abi(string)string': {
+    "create_abi(string)string": {
       input: string
     }
-    'update_abi(string)string': {
+    "update_abi(string)string": {
       input: string
     }
-    'delete_abi(string)string': {
+    "delete_abi(string)string": {
       input: string
     }
-    'opt_in()void': Record<string, never>
-    'error()void': Record<string, never>
-    'call_abi(string)string': {
+    "opt_in()void": Record<string, never>
+    "error()void": Record<string, never>
+    "call_abi(string)string": {
       value: string
     }
-    'call_abi_uint32(uint32)uint32': {
+    "call_abi_uint32(uint32)uint32": {
       input: bigint | number
     }
-    'call_abi_uint32_readonly(uint32)uint32': {
+    "call_abi_uint32_readonly(uint32)uint32": {
       input: bigint | number
     }
-    'call_abi_uint64(uint64)uint64': {
+    "call_abi_uint64(uint64)uint64": {
       input: bigint | number
     }
-    'call_abi_uint64_readonly(uint64)uint64': {
+    "call_abi_uint64_readonly(uint64)uint64": {
       input: bigint | number
     }
-    'call_abi_txn(pay,string)string': {
+    "call_abi_txn(pay,string)string": {
       txn: AppMethodCallTransactionArgument
       value: string
     }
-    'call_with_references(asset,account,application)uint64': {
+    "call_with_references(asset,account,application)uint64": {
       asset: bigint
       account: Uint8Array | string
       application: bigint
     }
-    'default_value(string)string': {
+    "default_value(string)string": {
       arg_with_default?: string
     }
-    'default_value_int(uint64)uint64': {
+    "default_value_int(uint64)uint64": {
       arg_with_default?: bigint | number
     }
-    'default_value_from_abi(string)string': {
+    "default_value_from_abi(string)string": {
       arg_with_default?: string
     }
-    'default_value_from_global_state(uint64)uint64': {
+    "default_value_from_global_state(uint64)uint64": {
       arg_with_default?: bigint | number
     }
-    'default_value_from_local_state(string)string': {
+    "default_value_from_local_state(string)string": {
       arg_with_default?: string
     }
-    'structs((string,uint64))(string,uint64)': {
+    "structs((string,uint64))(string,uint64)": {
       name_age: Input
     }
-    'set_global(uint64,uint64,string,byte[4])void': {
+    "set_global(uint64,uint64,string,byte[4])void": {
       int1: bigint | number
       int2: bigint | number
       bytes1: string
       bytes2: Uint8Array
     }
-    'set_local(uint64,uint64,string,byte[4])void': {
+    "set_local(uint64,uint64,string,byte[4])void": {
       int1: bigint | number
       int2: bigint | number
       bytes1: string
       bytes2: Uint8Array
     }
-    'set_box(byte[4],string)void': {
+    "set_box(byte[4],string)void": {
       name: Uint8Array
       value: string
     }
@@ -172,27 +172,27 @@ export type StateArgs = {
    * The tuple representation of the arguments for each method
    */
   tuple: {
-    'create_abi(string)string': [input: string]
-    'update_abi(string)string': [input: string]
-    'delete_abi(string)string': [input: string]
-    'opt_in()void': []
-    'error()void': []
-    'call_abi(string)string': [value: string]
-    'call_abi_uint32(uint32)uint32': [input: bigint | number]
-    'call_abi_uint32_readonly(uint32)uint32': [input: bigint | number]
-    'call_abi_uint64(uint64)uint64': [input: bigint | number]
-    'call_abi_uint64_readonly(uint64)uint64': [input: bigint | number]
-    'call_abi_txn(pay,string)string': [txn: AppMethodCallTransactionArgument, value: string]
-    'call_with_references(asset,account,application)uint64': [asset: bigint, account: Uint8Array | string, application: bigint]
-    'default_value(string)string': [arg_with_default: string | undefined]
-    'default_value_int(uint64)uint64': [arg_with_default: bigint | number | undefined]
-    'default_value_from_abi(string)string': [arg_with_default: string | undefined]
-    'default_value_from_global_state(uint64)uint64': [arg_with_default: bigint | number | undefined]
-    'default_value_from_local_state(string)string': [arg_with_default: string | undefined]
-    'structs((string,uint64))(string,uint64)': [name_age: Input]
-    'set_global(uint64,uint64,string,byte[4])void': [int1: bigint | number, int2: bigint | number, bytes1: string, bytes2: Uint8Array]
-    'set_local(uint64,uint64,string,byte[4])void': [int1: bigint | number, int2: bigint | number, bytes1: string, bytes2: Uint8Array]
-    'set_box(byte[4],string)void': [name: Uint8Array, value: string]
+    "create_abi(string)string": [input: string]
+    "update_abi(string)string": [input: string]
+    "delete_abi(string)string": [input: string]
+    "opt_in()void": []
+    "error()void": []
+    "call_abi(string)string": [value: string]
+    "call_abi_uint32(uint32)uint32": [input: bigint | number]
+    "call_abi_uint32_readonly(uint32)uint32": [input: bigint | number]
+    "call_abi_uint64(uint64)uint64": [input: bigint | number]
+    "call_abi_uint64_readonly(uint64)uint64": [input: bigint | number]
+    "call_abi_txn(pay,string)string": [txn: AppMethodCallTransactionArgument, value: string]
+    "call_with_references(asset,account,application)uint64": [asset: bigint, account: Uint8Array | string, application: bigint]
+    "default_value(string)string": [arg_with_default: string | undefined]
+    "default_value_int(uint64)uint64": [arg_with_default: bigint | number | undefined]
+    "default_value_from_abi(string)string": [arg_with_default: string | undefined]
+    "default_value_from_global_state(uint64)uint64": [arg_with_default: bigint | number | undefined]
+    "default_value_from_local_state(string)string": [arg_with_default: string | undefined]
+    "structs((string,uint64))(string,uint64)": [name_age: Input]
+    "set_global(uint64,uint64,string,byte[4])void": [int1: bigint | number, int2: bigint | number, bytes1: string, bytes2: Uint8Array]
+    "set_local(uint64,uint64,string,byte[4])void": [int1: bigint | number, int2: bigint | number, bytes1: string, bytes2: Uint8Array]
+    "set_box(byte[4],string)void": [name: Uint8Array, value: string]
   }
 }
 
@@ -200,27 +200,27 @@ export type StateArgs = {
  * The return type for each method
  */
 export type StateReturns = {
-  'create_abi(string)string': string
-  'update_abi(string)string': string
-  'delete_abi(string)string': string
-  'opt_in()void': void
-  'error()void': void
-  'call_abi(string)string': string
-  'call_abi_uint32(uint32)uint32': number
-  'call_abi_uint32_readonly(uint32)uint32': number
-  'call_abi_uint64(uint64)uint64': bigint
-  'call_abi_uint64_readonly(uint64)uint64': bigint
-  'call_abi_txn(pay,string)string': string
-  'call_with_references(asset,account,application)uint64': bigint
-  'default_value(string)string': string
-  'default_value_int(uint64)uint64': bigint
-  'default_value_from_abi(string)string': string
-  'default_value_from_global_state(uint64)uint64': bigint
-  'default_value_from_local_state(string)string': string
-  'structs((string,uint64))(string,uint64)': Output
-  'set_global(uint64,uint64,string,byte[4])void': void
-  'set_local(uint64,uint64,string,byte[4])void': void
-  'set_box(byte[4],string)void': void
+  "create_abi(string)string": string
+  "update_abi(string)string": string
+  "delete_abi(string)string": string
+  "opt_in()void": void
+  "error()void": void
+  "call_abi(string)string": string
+  "call_abi_uint32(uint32)uint32": number
+  "call_abi_uint32_readonly(uint32)uint32": number
+  "call_abi_uint64(uint64)uint64": bigint
+  "call_abi_uint64_readonly(uint64)uint64": bigint
+  "call_abi_txn(pay,string)string": string
+  "call_with_references(asset,account,application)uint64": bigint
+  "default_value(string)string": string
+  "default_value_int(uint64)uint64": bigint
+  "default_value_from_abi(string)string": string
+  "default_value_from_global_state(uint64)uint64": bigint
+  "default_value_from_local_state(string)string": string
+  "structs((string,uint64))(string,uint64)": Output
+  "set_global(uint64,uint64,string,byte[4])void": void
+  "set_local(uint64,uint64,string,byte[4])void": void
+  "set_box(byte[4],string)void": void
 }
 
 /**
@@ -231,110 +231,110 @@ export type StateTypes = {
    * Maps method signatures / names to their argument and return types.
    */
   methods:
-    & Record<'create_abi(string)string' | 'create_abi', {
-      argsObj: StateArgs['obj']['create_abi(string)string']
-      argsTuple: StateArgs['tuple']['create_abi(string)string']
-      returns: StateReturns['create_abi(string)string']
+    & Record<"create_abi(string)string" | "create_abi", {
+      argsObj: StateArgs['obj']["create_abi(string)string"]
+      argsTuple: StateArgs['tuple']["create_abi(string)string"]
+      returns: StateReturns["create_abi(string)string"]
     }>
-    & Record<'update_abi(string)string' | 'update_abi', {
-      argsObj: StateArgs['obj']['update_abi(string)string']
-      argsTuple: StateArgs['tuple']['update_abi(string)string']
-      returns: StateReturns['update_abi(string)string']
+    & Record<"update_abi(string)string" | "update_abi", {
+      argsObj: StateArgs['obj']["update_abi(string)string"]
+      argsTuple: StateArgs['tuple']["update_abi(string)string"]
+      returns: StateReturns["update_abi(string)string"]
     }>
-    & Record<'delete_abi(string)string' | 'delete_abi', {
-      argsObj: StateArgs['obj']['delete_abi(string)string']
-      argsTuple: StateArgs['tuple']['delete_abi(string)string']
-      returns: StateReturns['delete_abi(string)string']
+    & Record<"delete_abi(string)string" | "delete_abi", {
+      argsObj: StateArgs['obj']["delete_abi(string)string"]
+      argsTuple: StateArgs['tuple']["delete_abi(string)string"]
+      returns: StateReturns["delete_abi(string)string"]
     }>
-    & Record<'opt_in()void' | 'opt_in', {
-      argsObj: StateArgs['obj']['opt_in()void']
-      argsTuple: StateArgs['tuple']['opt_in()void']
-      returns: StateReturns['opt_in()void']
+    & Record<"opt_in()void" | "opt_in", {
+      argsObj: StateArgs['obj']["opt_in()void"]
+      argsTuple: StateArgs['tuple']["opt_in()void"]
+      returns: StateReturns["opt_in()void"]
     }>
-    & Record<'error()void' | 'error', {
-      argsObj: StateArgs['obj']['error()void']
-      argsTuple: StateArgs['tuple']['error()void']
-      returns: StateReturns['error()void']
+    & Record<"error()void" | "error", {
+      argsObj: StateArgs['obj']["error()void"]
+      argsTuple: StateArgs['tuple']["error()void"]
+      returns: StateReturns["error()void"]
     }>
-    & Record<'call_abi(string)string' | 'call_abi', {
-      argsObj: StateArgs['obj']['call_abi(string)string']
-      argsTuple: StateArgs['tuple']['call_abi(string)string']
-      returns: StateReturns['call_abi(string)string']
+    & Record<"call_abi(string)string" | "call_abi", {
+      argsObj: StateArgs['obj']["call_abi(string)string"]
+      argsTuple: StateArgs['tuple']["call_abi(string)string"]
+      returns: StateReturns["call_abi(string)string"]
     }>
-    & Record<'call_abi_uint32(uint32)uint32' | 'call_abi_uint32', {
-      argsObj: StateArgs['obj']['call_abi_uint32(uint32)uint32']
-      argsTuple: StateArgs['tuple']['call_abi_uint32(uint32)uint32']
-      returns: StateReturns['call_abi_uint32(uint32)uint32']
+    & Record<"call_abi_uint32(uint32)uint32" | "call_abi_uint32", {
+      argsObj: StateArgs['obj']["call_abi_uint32(uint32)uint32"]
+      argsTuple: StateArgs['tuple']["call_abi_uint32(uint32)uint32"]
+      returns: StateReturns["call_abi_uint32(uint32)uint32"]
     }>
-    & Record<'call_abi_uint32_readonly(uint32)uint32' | 'call_abi_uint32_readonly', {
-      argsObj: StateArgs['obj']['call_abi_uint32_readonly(uint32)uint32']
-      argsTuple: StateArgs['tuple']['call_abi_uint32_readonly(uint32)uint32']
-      returns: StateReturns['call_abi_uint32_readonly(uint32)uint32']
+    & Record<"call_abi_uint32_readonly(uint32)uint32" | "call_abi_uint32_readonly", {
+      argsObj: StateArgs['obj']["call_abi_uint32_readonly(uint32)uint32"]
+      argsTuple: StateArgs['tuple']["call_abi_uint32_readonly(uint32)uint32"]
+      returns: StateReturns["call_abi_uint32_readonly(uint32)uint32"]
     }>
-    & Record<'call_abi_uint64(uint64)uint64' | 'call_abi_uint64', {
-      argsObj: StateArgs['obj']['call_abi_uint64(uint64)uint64']
-      argsTuple: StateArgs['tuple']['call_abi_uint64(uint64)uint64']
-      returns: StateReturns['call_abi_uint64(uint64)uint64']
+    & Record<"call_abi_uint64(uint64)uint64" | "call_abi_uint64", {
+      argsObj: StateArgs['obj']["call_abi_uint64(uint64)uint64"]
+      argsTuple: StateArgs['tuple']["call_abi_uint64(uint64)uint64"]
+      returns: StateReturns["call_abi_uint64(uint64)uint64"]
     }>
-    & Record<'call_abi_uint64_readonly(uint64)uint64' | 'call_abi_uint64_readonly', {
-      argsObj: StateArgs['obj']['call_abi_uint64_readonly(uint64)uint64']
-      argsTuple: StateArgs['tuple']['call_abi_uint64_readonly(uint64)uint64']
-      returns: StateReturns['call_abi_uint64_readonly(uint64)uint64']
+    & Record<"call_abi_uint64_readonly(uint64)uint64" | "call_abi_uint64_readonly", {
+      argsObj: StateArgs['obj']["call_abi_uint64_readonly(uint64)uint64"]
+      argsTuple: StateArgs['tuple']["call_abi_uint64_readonly(uint64)uint64"]
+      returns: StateReturns["call_abi_uint64_readonly(uint64)uint64"]
     }>
-    & Record<'call_abi_txn(pay,string)string' | 'call_abi_txn', {
-      argsObj: StateArgs['obj']['call_abi_txn(pay,string)string']
-      argsTuple: StateArgs['tuple']['call_abi_txn(pay,string)string']
-      returns: StateReturns['call_abi_txn(pay,string)string']
+    & Record<"call_abi_txn(pay,string)string" | "call_abi_txn", {
+      argsObj: StateArgs['obj']["call_abi_txn(pay,string)string"]
+      argsTuple: StateArgs['tuple']["call_abi_txn(pay,string)string"]
+      returns: StateReturns["call_abi_txn(pay,string)string"]
     }>
-    & Record<'call_with_references(asset,account,application)uint64' | 'call_with_references', {
-      argsObj: StateArgs['obj']['call_with_references(asset,account,application)uint64']
-      argsTuple: StateArgs['tuple']['call_with_references(asset,account,application)uint64']
-      returns: StateReturns['call_with_references(asset,account,application)uint64']
+    & Record<"call_with_references(asset,account,application)uint64" | "call_with_references", {
+      argsObj: StateArgs['obj']["call_with_references(asset,account,application)uint64"]
+      argsTuple: StateArgs['tuple']["call_with_references(asset,account,application)uint64"]
+      returns: StateReturns["call_with_references(asset,account,application)uint64"]
     }>
-    & Record<'default_value(string)string' | 'default_value', {
-      argsObj: StateArgs['obj']['default_value(string)string']
-      argsTuple: StateArgs['tuple']['default_value(string)string']
-      returns: StateReturns['default_value(string)string']
+    & Record<"default_value(string)string" | "default_value", {
+      argsObj: StateArgs['obj']["default_value(string)string"]
+      argsTuple: StateArgs['tuple']["default_value(string)string"]
+      returns: StateReturns["default_value(string)string"]
     }>
-    & Record<'default_value_int(uint64)uint64' | 'default_value_int', {
-      argsObj: StateArgs['obj']['default_value_int(uint64)uint64']
-      argsTuple: StateArgs['tuple']['default_value_int(uint64)uint64']
-      returns: StateReturns['default_value_int(uint64)uint64']
+    & Record<"default_value_int(uint64)uint64" | "default_value_int", {
+      argsObj: StateArgs['obj']["default_value_int(uint64)uint64"]
+      argsTuple: StateArgs['tuple']["default_value_int(uint64)uint64"]
+      returns: StateReturns["default_value_int(uint64)uint64"]
     }>
-    & Record<'default_value_from_abi(string)string' | 'default_value_from_abi', {
-      argsObj: StateArgs['obj']['default_value_from_abi(string)string']
-      argsTuple: StateArgs['tuple']['default_value_from_abi(string)string']
-      returns: StateReturns['default_value_from_abi(string)string']
+    & Record<"default_value_from_abi(string)string" | "default_value_from_abi", {
+      argsObj: StateArgs['obj']["default_value_from_abi(string)string"]
+      argsTuple: StateArgs['tuple']["default_value_from_abi(string)string"]
+      returns: StateReturns["default_value_from_abi(string)string"]
     }>
-    & Record<'default_value_from_global_state(uint64)uint64' | 'default_value_from_global_state', {
-      argsObj: StateArgs['obj']['default_value_from_global_state(uint64)uint64']
-      argsTuple: StateArgs['tuple']['default_value_from_global_state(uint64)uint64']
-      returns: StateReturns['default_value_from_global_state(uint64)uint64']
+    & Record<"default_value_from_global_state(uint64)uint64" | "default_value_from_global_state", {
+      argsObj: StateArgs['obj']["default_value_from_global_state(uint64)uint64"]
+      argsTuple: StateArgs['tuple']["default_value_from_global_state(uint64)uint64"]
+      returns: StateReturns["default_value_from_global_state(uint64)uint64"]
     }>
-    & Record<'default_value_from_local_state(string)string' | 'default_value_from_local_state', {
-      argsObj: StateArgs['obj']['default_value_from_local_state(string)string']
-      argsTuple: StateArgs['tuple']['default_value_from_local_state(string)string']
-      returns: StateReturns['default_value_from_local_state(string)string']
+    & Record<"default_value_from_local_state(string)string" | "default_value_from_local_state", {
+      argsObj: StateArgs['obj']["default_value_from_local_state(string)string"]
+      argsTuple: StateArgs['tuple']["default_value_from_local_state(string)string"]
+      returns: StateReturns["default_value_from_local_state(string)string"]
     }>
-    & Record<'structs((string,uint64))(string,uint64)' | 'structs', {
-      argsObj: StateArgs['obj']['structs((string,uint64))(string,uint64)']
-      argsTuple: StateArgs['tuple']['structs((string,uint64))(string,uint64)']
-      returns: StateReturns['structs((string,uint64))(string,uint64)']
+    & Record<"structs((string,uint64))(string,uint64)" | "structs", {
+      argsObj: StateArgs['obj']["structs((string,uint64))(string,uint64)"]
+      argsTuple: StateArgs['tuple']["structs((string,uint64))(string,uint64)"]
+      returns: StateReturns["structs((string,uint64))(string,uint64)"]
     }>
-    & Record<'set_global(uint64,uint64,string,byte[4])void' | 'set_global', {
-      argsObj: StateArgs['obj']['set_global(uint64,uint64,string,byte[4])void']
-      argsTuple: StateArgs['tuple']['set_global(uint64,uint64,string,byte[4])void']
-      returns: StateReturns['set_global(uint64,uint64,string,byte[4])void']
+    & Record<"set_global(uint64,uint64,string,byte[4])void" | "set_global", {
+      argsObj: StateArgs['obj']["set_global(uint64,uint64,string,byte[4])void"]
+      argsTuple: StateArgs['tuple']["set_global(uint64,uint64,string,byte[4])void"]
+      returns: StateReturns["set_global(uint64,uint64,string,byte[4])void"]
     }>
-    & Record<'set_local(uint64,uint64,string,byte[4])void' | 'set_local', {
-      argsObj: StateArgs['obj']['set_local(uint64,uint64,string,byte[4])void']
-      argsTuple: StateArgs['tuple']['set_local(uint64,uint64,string,byte[4])void']
-      returns: StateReturns['set_local(uint64,uint64,string,byte[4])void']
+    & Record<"set_local(uint64,uint64,string,byte[4])void" | "set_local", {
+      argsObj: StateArgs['obj']["set_local(uint64,uint64,string,byte[4])void"]
+      argsTuple: StateArgs['tuple']["set_local(uint64,uint64,string,byte[4])void"]
+      returns: StateReturns["set_local(uint64,uint64,string,byte[4])void"]
     }>
-    & Record<'set_box(byte[4],string)void' | 'set_box', {
-      argsObj: StateArgs['obj']['set_box(byte[4],string)void']
-      argsTuple: StateArgs['tuple']['set_box(byte[4],string)void']
-      returns: StateReturns['set_box(byte[4],string)void']
+    & Record<"set_box(byte[4],string)void" | "set_box", {
+      argsObj: StateArgs['obj']["set_box(byte[4],string)void"]
+      argsTuple: StateArgs['tuple']["set_box(byte[4],string)void"]
+      returns: StateReturns["set_box(byte[4],string)void"]
     }>
   /**
    * Defines the shape of the state of the application.
@@ -405,22 +405,22 @@ export type LocalKeysState = StateTypes['state']['local']['keys']
  */
 export type StateCreateCallParams =
   | Expand<AppClientBareCallParams & {method?: never} & {onComplete?: OnApplicationComplete.NoOpOC | OnApplicationComplete.OptInOC} & CreateSchema>
-  | Expand<CallParams<StateArgs['obj']['create_abi(string)string'] | StateArgs['tuple']['create_abi(string)string']> & {method: 'create_abi'} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
-  | Expand<CallParams<StateArgs['obj']['create_abi(string)string'] | StateArgs['tuple']['create_abi(string)string']> & {method: 'create_abi(string)string'} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
+  | Expand<CallParams<StateArgs['obj']["create_abi(string)string"] | StateArgs['tuple']["create_abi(string)string"]> & {method: "create_abi"} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
+  | Expand<CallParams<StateArgs['obj']["create_abi(string)string"] | StateArgs['tuple']["create_abi(string)string"]> & {method: "create_abi(string)string"} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
 /**
  * Defines supported update method params for this smart contract
  */
 export type StateUpdateCallParams =
   | Expand<AppClientBareCallParams> & {method?: never}
-  | Expand<CallParams<StateArgs['obj']['update_abi(string)string'] | StateArgs['tuple']['update_abi(string)string']> & {method: 'update_abi'}>
-  | Expand<CallParams<StateArgs['obj']['update_abi(string)string'] | StateArgs['tuple']['update_abi(string)string']> & {method: 'update_abi(string)string'}>
+  | Expand<CallParams<StateArgs['obj']["update_abi(string)string"] | StateArgs['tuple']["update_abi(string)string"]> & {method: "update_abi"}>
+  | Expand<CallParams<StateArgs['obj']["update_abi(string)string"] | StateArgs['tuple']["update_abi(string)string"]> & {method: "update_abi(string)string"}>
 /**
  * Defines supported delete method params for this smart contract
  */
 export type StateDeleteCallParams =
   | Expand<AppClientBareCallParams> & {method?: never}
-  | Expand<CallParams<StateArgs['obj']['delete_abi(string)string'] | StateArgs['tuple']['delete_abi(string)string']> & {method: 'delete_abi'}>
-  | Expand<CallParams<StateArgs['obj']['delete_abi(string)string'] | StateArgs['tuple']['delete_abi(string)string']> & {method: 'delete_abi(string)string'}>
+  | Expand<CallParams<StateArgs['obj']["delete_abi(string)string"] | StateArgs['tuple']["delete_abi(string)string"]> & {method: "delete_abi"}>
+  | Expand<CallParams<StateArgs['obj']["delete_abi(string)string"] | StateArgs['tuple']["delete_abi(string)string"]> & {method: "delete_abi(string)string"}>
 /**
  * Defines arguments required for the deploy method.
  */
@@ -451,8 +451,8 @@ export abstract class StateParamsFactory {
     return {
       _resolveByMethod<TParams extends StateCreateCallParams & {method: string}>(params: TParams) {
         switch(params.method) {
-          case 'create_abi':
-          case 'create_abi(string)string':
+          case "create_abi":
+          case "create_abi(string)string":
             return StateParamsFactory.create.create_abi(params)
         }
         throw new Error(`Unknown ' + verb + ' method`)
@@ -464,10 +464,10 @@ export abstract class StateParamsFactory {
        * @param params Parameters for the call
        * @returns An `AppClientMethodCallParams` object for the call
        */
-      create_abi(params: CallParams<StateArgs['obj']['create_abi(string)string'] | StateArgs['tuple']['create_abi(string)string']> & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC}): AppClientMethodCallParams & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC} {
+      create_abi(params: CallParams<StateArgs['obj']["create_abi(string)string"] | StateArgs['tuple']["create_abi(string)string"]> & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC}): AppClientMethodCallParams & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC} {
         return {
           ...params,
-          method: 'create_abi(string)string' as const,
+          method: "create_abi(string)string" as const,
           args: Array.isArray(params.args) ? params.args : [params.args.input],
         }
       },
@@ -481,8 +481,8 @@ export abstract class StateParamsFactory {
     return {
       _resolveByMethod<TParams extends StateUpdateCallParams & {method: string}>(params: TParams) {
         switch(params.method) {
-          case 'update_abi':
-          case 'update_abi(string)string':
+          case "update_abi":
+          case "update_abi(string)string":
             return StateParamsFactory.update.update_abi(params)
         }
         throw new Error(`Unknown ' + verb + ' method`)
@@ -494,10 +494,10 @@ export abstract class StateParamsFactory {
        * @param params Parameters for the call
        * @returns An `AppClientMethodCallParams` object for the call
        */
-      update_abi(params: CallParams<StateArgs['obj']['update_abi(string)string'] | StateArgs['tuple']['update_abi(string)string']> & AppClientCompilationParams): AppClientMethodCallParams & AppClientCompilationParams {
+      update_abi(params: CallParams<StateArgs['obj']["update_abi(string)string"] | StateArgs['tuple']["update_abi(string)string"]> & AppClientCompilationParams): AppClientMethodCallParams & AppClientCompilationParams {
         return {
           ...params,
-          method: 'update_abi(string)string' as const,
+          method: "update_abi(string)string" as const,
           args: Array.isArray(params.args) ? params.args : [params.args.input],
         }
       },
@@ -511,8 +511,8 @@ export abstract class StateParamsFactory {
     return {
       _resolveByMethod<TParams extends StateDeleteCallParams & {method: string}>(params: TParams) {
         switch(params.method) {
-          case 'delete_abi':
-          case 'delete_abi(string)string':
+          case "delete_abi":
+          case "delete_abi(string)string":
             return StateParamsFactory.delete.delete_abi(params)
         }
         throw new Error(`Unknown ' + verb + ' method`)
@@ -524,10 +524,10 @@ export abstract class StateParamsFactory {
        * @param params Parameters for the call
        * @returns An `AppClientMethodCallParams` object for the call
        */
-      delete_abi(params: CallParams<StateArgs['obj']['delete_abi(string)string'] | StateArgs['tuple']['delete_abi(string)string']>): AppClientMethodCallParams {
+      delete_abi(params: CallParams<StateArgs['obj']["delete_abi(string)string"] | StateArgs['tuple']["delete_abi(string)string"]>): AppClientMethodCallParams {
         return {
           ...params,
-          method: 'delete_abi(string)string' as const,
+          method: "delete_abi(string)string" as const,
           args: Array.isArray(params.args) ? params.args : [params.args.input],
         }
       },
@@ -545,10 +545,10 @@ export abstract class StateParamsFactory {
        * @param params Parameters for the call
        * @returns An `AppClientMethodCallParams` object for the call
        */
-      opt_in(params: CallParams<StateArgs['obj']['opt_in()void'] | StateArgs['tuple']['opt_in()void']>): AppClientMethodCallParams {
+      opt_in(params: CallParams<StateArgs['obj']["opt_in()void"] | StateArgs['tuple']["opt_in()void"]>): AppClientMethodCallParams {
         return {
           ...params,
-          method: 'opt_in()void' as const,
+          method: "opt_in()void" as const,
           args: Array.isArray(params.args) ? params.args : [],
         }
       },
@@ -561,10 +561,10 @@ export abstract class StateParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static error(params: CallParams<StateArgs['obj']['error()void'] | StateArgs['tuple']['error()void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static error(params: CallParams<StateArgs['obj']["error()void"] | StateArgs['tuple']["error()void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'error()void' as const,
+      method: "error()void" as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -574,10 +574,10 @@ export abstract class StateParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static call_abi(params: CallParams<StateArgs['obj']['call_abi(string)string'] | StateArgs['tuple']['call_abi(string)string']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static call_abi(params: CallParams<StateArgs['obj']["call_abi(string)string"] | StateArgs['tuple']["call_abi(string)string"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'call_abi(string)string' as const,
+      method: "call_abi(string)string" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.value],
     }
   }
@@ -587,10 +587,10 @@ export abstract class StateParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static call_abi_uint32(params: CallParams<StateArgs['obj']['call_abi_uint32(uint32)uint32'] | StateArgs['tuple']['call_abi_uint32(uint32)uint32']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static call_abi_uint32(params: CallParams<StateArgs['obj']["call_abi_uint32(uint32)uint32"] | StateArgs['tuple']["call_abi_uint32(uint32)uint32"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'call_abi_uint32(uint32)uint32' as const,
+      method: "call_abi_uint32(uint32)uint32" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.input],
     }
   }
@@ -600,10 +600,10 @@ export abstract class StateParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static call_abi_uint32_readonly(params: CallParams<StateArgs['obj']['call_abi_uint32_readonly(uint32)uint32'] | StateArgs['tuple']['call_abi_uint32_readonly(uint32)uint32']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static call_abi_uint32_readonly(params: CallParams<StateArgs['obj']["call_abi_uint32_readonly(uint32)uint32"] | StateArgs['tuple']["call_abi_uint32_readonly(uint32)uint32"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'call_abi_uint32_readonly(uint32)uint32' as const,
+      method: "call_abi_uint32_readonly(uint32)uint32" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.input],
     }
   }
@@ -613,10 +613,10 @@ export abstract class StateParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static call_abi_uint64(params: CallParams<StateArgs['obj']['call_abi_uint64(uint64)uint64'] | StateArgs['tuple']['call_abi_uint64(uint64)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static call_abi_uint64(params: CallParams<StateArgs['obj']["call_abi_uint64(uint64)uint64"] | StateArgs['tuple']["call_abi_uint64(uint64)uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'call_abi_uint64(uint64)uint64' as const,
+      method: "call_abi_uint64(uint64)uint64" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.input],
     }
   }
@@ -626,10 +626,10 @@ export abstract class StateParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static call_abi_uint64_readonly(params: CallParams<StateArgs['obj']['call_abi_uint64_readonly(uint64)uint64'] | StateArgs['tuple']['call_abi_uint64_readonly(uint64)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static call_abi_uint64_readonly(params: CallParams<StateArgs['obj']["call_abi_uint64_readonly(uint64)uint64"] | StateArgs['tuple']["call_abi_uint64_readonly(uint64)uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'call_abi_uint64_readonly(uint64)uint64' as const,
+      method: "call_abi_uint64_readonly(uint64)uint64" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.input],
     }
   }
@@ -639,10 +639,10 @@ export abstract class StateParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static call_abi_txn(params: CallParams<StateArgs['obj']['call_abi_txn(pay,string)string'] | StateArgs['tuple']['call_abi_txn(pay,string)string']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static call_abi_txn(params: CallParams<StateArgs['obj']["call_abi_txn(pay,string)string"] | StateArgs['tuple']["call_abi_txn(pay,string)string"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'call_abi_txn(pay,string)string' as const,
+      method: "call_abi_txn(pay,string)string" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.txn, params.args.value],
     }
   }
@@ -652,10 +652,10 @@ export abstract class StateParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static call_with_references(params: CallParams<StateArgs['obj']['call_with_references(asset,account,application)uint64'] | StateArgs['tuple']['call_with_references(asset,account,application)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static call_with_references(params: CallParams<StateArgs['obj']["call_with_references(asset,account,application)uint64"] | StateArgs['tuple']["call_with_references(asset,account,application)uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'call_with_references(asset,account,application)uint64' as const,
+      method: "call_with_references(asset,account,application)uint64" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.asset, params.args.account, params.args.application],
     }
   }
@@ -665,10 +665,10 @@ export abstract class StateParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static default_value(params: CallParams<StateArgs['obj']['default_value(string)string'] | StateArgs['tuple']['default_value(string)string']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static default_value(params: CallParams<StateArgs['obj']["default_value(string)string"] | StateArgs['tuple']["default_value(string)string"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'default_value(string)string' as const,
+      method: "default_value(string)string" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.arg_with_default],
     }
   }
@@ -678,10 +678,10 @@ export abstract class StateParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static default_value_int(params: CallParams<StateArgs['obj']['default_value_int(uint64)uint64'] | StateArgs['tuple']['default_value_int(uint64)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static default_value_int(params: CallParams<StateArgs['obj']["default_value_int(uint64)uint64"] | StateArgs['tuple']["default_value_int(uint64)uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'default_value_int(uint64)uint64' as const,
+      method: "default_value_int(uint64)uint64" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.arg_with_default],
     }
   }
@@ -691,10 +691,10 @@ export abstract class StateParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static default_value_from_abi(params: CallParams<StateArgs['obj']['default_value_from_abi(string)string'] | StateArgs['tuple']['default_value_from_abi(string)string']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static default_value_from_abi(params: CallParams<StateArgs['obj']["default_value_from_abi(string)string"] | StateArgs['tuple']["default_value_from_abi(string)string"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'default_value_from_abi(string)string' as const,
+      method: "default_value_from_abi(string)string" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.arg_with_default],
     }
   }
@@ -704,10 +704,10 @@ export abstract class StateParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static default_value_from_global_state(params: CallParams<StateArgs['obj']['default_value_from_global_state(uint64)uint64'] | StateArgs['tuple']['default_value_from_global_state(uint64)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static default_value_from_global_state(params: CallParams<StateArgs['obj']["default_value_from_global_state(uint64)uint64"] | StateArgs['tuple']["default_value_from_global_state(uint64)uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'default_value_from_global_state(uint64)uint64' as const,
+      method: "default_value_from_global_state(uint64)uint64" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.arg_with_default],
     }
   }
@@ -717,10 +717,10 @@ export abstract class StateParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static default_value_from_local_state(params: CallParams<StateArgs['obj']['default_value_from_local_state(string)string'] | StateArgs['tuple']['default_value_from_local_state(string)string']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static default_value_from_local_state(params: CallParams<StateArgs['obj']["default_value_from_local_state(string)string"] | StateArgs['tuple']["default_value_from_local_state(string)string"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'default_value_from_local_state(string)string' as const,
+      method: "default_value_from_local_state(string)string" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.arg_with_default],
     }
   }
@@ -730,10 +730,10 @@ export abstract class StateParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static structs(params: CallParams<StateArgs['obj']['structs((string,uint64))(string,uint64)'] | StateArgs['tuple']['structs((string,uint64))(string,uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static structs(params: CallParams<StateArgs['obj']["structs((string,uint64))(string,uint64)"] | StateArgs['tuple']["structs((string,uint64))(string,uint64)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'structs((string,uint64))(string,uint64)' as const,
+      method: "structs((string,uint64))(string,uint64)" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.name_age],
     }
   }
@@ -743,10 +743,10 @@ export abstract class StateParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static set_global(params: CallParams<StateArgs['obj']['set_global(uint64,uint64,string,byte[4])void'] | StateArgs['tuple']['set_global(uint64,uint64,string,byte[4])void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static set_global(params: CallParams<StateArgs['obj']["set_global(uint64,uint64,string,byte[4])void"] | StateArgs['tuple']["set_global(uint64,uint64,string,byte[4])void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'set_global(uint64,uint64,string,byte[4])void' as const,
+      method: "set_global(uint64,uint64,string,byte[4])void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.int1, params.args.int2, params.args.bytes1, params.args.bytes2],
     }
   }
@@ -756,10 +756,10 @@ export abstract class StateParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static set_local(params: CallParams<StateArgs['obj']['set_local(uint64,uint64,string,byte[4])void'] | StateArgs['tuple']['set_local(uint64,uint64,string,byte[4])void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static set_local(params: CallParams<StateArgs['obj']["set_local(uint64,uint64,string,byte[4])void"] | StateArgs['tuple']["set_local(uint64,uint64,string,byte[4])void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'set_local(uint64,uint64,string,byte[4])void' as const,
+      method: "set_local(uint64,uint64,string,byte[4])void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.int1, params.args.int2, params.args.bytes1, params.args.bytes2],
     }
   }
@@ -769,10 +769,10 @@ export abstract class StateParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static set_box(params: CallParams<StateArgs['obj']['set_box(byte[4],string)void'] | StateArgs['tuple']['set_box(byte[4],string)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static set_box(params: CallParams<StateArgs['obj']["set_box(byte[4],string)void"] | StateArgs['tuple']["set_box(byte[4],string)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'set_box(byte[4],string)void' as const,
+      method: "set_box(byte[4],string)void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.name, params.args.value],
     }
   }
@@ -880,7 +880,7 @@ export class StateFactory {
        * @param params The params for the smart contract call
        * @returns The create params
        */
-      create_abi: (params: CallParams<StateArgs['obj']['create_abi(string)string'] | StateArgs['tuple']['create_abi(string)string']> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+      create_abi: (params: CallParams<StateArgs['obj']["create_abi(string)string"] | StateArgs['tuple']["create_abi(string)string"]> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
         return this.appFactory.params.create(StateParamsFactory.create.create_abi(params))
       },
     },
@@ -904,7 +904,7 @@ export class StateFactory {
        * @param params The params for the smart contract call
        * @returns The deployUpdate params
        */
-      update_abi: (params: CallParams<StateArgs['obj']['update_abi(string)string'] | StateArgs['tuple']['update_abi(string)string']> & AppClientCompilationParams) => {
+      update_abi: (params: CallParams<StateArgs['obj']["update_abi(string)string"] | StateArgs['tuple']["update_abi(string)string"]> & AppClientCompilationParams) => {
         return this.appFactory.params.deployUpdate(StateParamsFactory.update.update_abi(params))
       },
     },
@@ -928,7 +928,7 @@ export class StateFactory {
        * @param params The params for the smart contract call
        * @returns The deployDelete params
        */
-      delete_abi: (params: CallParams<StateArgs['obj']['delete_abi(string)string'] | StateArgs['tuple']['delete_abi(string)string']>) => {
+      delete_abi: (params: CallParams<StateArgs['obj']["delete_abi(string)string"] | StateArgs['tuple']["delete_abi(string)string"]>) => {
         return this.appFactory.params.deployDelete(StateParamsFactory.delete.delete_abi(params))
       },
     },
@@ -958,7 +958,7 @@ export class StateFactory {
        * @param params The params for the smart contract call
        * @returns The create transaction
        */
-      create_abi: (params: CallParams<StateArgs['obj']['create_abi(string)string'] | StateArgs['tuple']['create_abi(string)string']> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+      create_abi: (params: CallParams<StateArgs['obj']["create_abi(string)string"] | StateArgs['tuple']["create_abi(string)string"]> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
         return this.appFactory.createTransaction.create(StateParamsFactory.create.create_abi(params))
       },
     },
@@ -989,9 +989,9 @@ export class StateFactory {
        * @param params The params for the smart contract call
        * @returns The create result
        */
-      create_abi: async (params: CallParams<StateArgs['obj']['create_abi(string)string'] | StateArgs['tuple']['create_abi(string)string']> & AppClientCompilationParams & CreateSchema & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+      create_abi: async (params: CallParams<StateArgs['obj']["create_abi(string)string"] | StateArgs['tuple']["create_abi(string)string"]> & AppClientCompilationParams & CreateSchema & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
         const result = await this.appFactory.send.create(StateParamsFactory.create.create_abi(params))
-        return { result: { ...result.result, return: result.result.return as unknown as (undefined | StateReturns['create_abi(string)string']) }, appClient: new StateClient(result.appClient) }
+        return { result: { ...result.result, return: result.result.return as unknown as (undefined | StateReturns["create_abi(string)string"]) }, appClient: new StateClient(result.appClient) }
       },
     },
 
@@ -1104,7 +1104,7 @@ export class StateClient {
        * @param params The params for the smart contract call
        * @returns The update params
        */
-      update_abi: (params: CallParams<StateArgs['obj']['update_abi(string)string'] | StateArgs['tuple']['update_abi(string)string']> & AppClientCompilationParams) => {
+      update_abi: (params: CallParams<StateArgs['obj']["update_abi(string)string"] | StateArgs['tuple']["update_abi(string)string"]> & AppClientCompilationParams) => {
         return this.appClient.params.update(StateParamsFactory.update.update_abi(params))
       },
 
@@ -1129,7 +1129,7 @@ export class StateClient {
        * @param params The params for the smart contract call
        * @returns The delete params
        */
-      delete_abi: (params: CallParams<StateArgs['obj']['delete_abi(string)string'] | StateArgs['tuple']['delete_abi(string)string']>) => {
+      delete_abi: (params: CallParams<StateArgs['obj']["delete_abi(string)string"] | StateArgs['tuple']["delete_abi(string)string"]>) => {
         return this.appClient.params.delete(StateParamsFactory.delete.delete_abi(params))
       },
 
@@ -1145,7 +1145,7 @@ export class StateClient {
        * @param params The params for the smart contract call
        * @returns The optIn params
        */
-      opt_in: (params: CallParams<StateArgs['obj']['opt_in()void'] | StateArgs['tuple']['opt_in()void']> = {args: []}) => {
+      opt_in: (params: CallParams<StateArgs['obj']["opt_in()void"] | StateArgs['tuple']["opt_in()void"]> = {args: []}) => {
         return this.appClient.params.optIn(StateParamsFactory.optIn.opt_in(params))
       },
 
@@ -1169,7 +1169,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    error: (params: CallParams<StateArgs['obj']['error()void'] | StateArgs['tuple']['error()void']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    error: (params: CallParams<StateArgs['obj']["error()void"] | StateArgs['tuple']["error()void"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.params.call(StateParamsFactory.error(params))
     },
 
@@ -1181,7 +1181,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    call_abi: (params: CallParams<StateArgs['obj']['call_abi(string)string'] | StateArgs['tuple']['call_abi(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_abi: (params: CallParams<StateArgs['obj']["call_abi(string)string"] | StateArgs['tuple']["call_abi(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(StateParamsFactory.call_abi(params))
     },
 
@@ -1191,7 +1191,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    call_abi_uint32: (params: CallParams<StateArgs['obj']['call_abi_uint32(uint32)uint32'] | StateArgs['tuple']['call_abi_uint32(uint32)uint32']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_abi_uint32: (params: CallParams<StateArgs['obj']["call_abi_uint32(uint32)uint32"] | StateArgs['tuple']["call_abi_uint32(uint32)uint32"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(StateParamsFactory.call_abi_uint32(params))
     },
 
@@ -1203,7 +1203,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    call_abi_uint32_readonly: (params: CallParams<StateArgs['obj']['call_abi_uint32_readonly(uint32)uint32'] | StateArgs['tuple']['call_abi_uint32_readonly(uint32)uint32']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_abi_uint32_readonly: (params: CallParams<StateArgs['obj']["call_abi_uint32_readonly(uint32)uint32"] | StateArgs['tuple']["call_abi_uint32_readonly(uint32)uint32"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(StateParamsFactory.call_abi_uint32_readonly(params))
     },
 
@@ -1213,7 +1213,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    call_abi_uint64: (params: CallParams<StateArgs['obj']['call_abi_uint64(uint64)uint64'] | StateArgs['tuple']['call_abi_uint64(uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_abi_uint64: (params: CallParams<StateArgs['obj']["call_abi_uint64(uint64)uint64"] | StateArgs['tuple']["call_abi_uint64(uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(StateParamsFactory.call_abi_uint64(params))
     },
 
@@ -1225,7 +1225,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    call_abi_uint64_readonly: (params: CallParams<StateArgs['obj']['call_abi_uint64_readonly(uint64)uint64'] | StateArgs['tuple']['call_abi_uint64_readonly(uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_abi_uint64_readonly: (params: CallParams<StateArgs['obj']["call_abi_uint64_readonly(uint64)uint64"] | StateArgs['tuple']["call_abi_uint64_readonly(uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(StateParamsFactory.call_abi_uint64_readonly(params))
     },
 
@@ -1237,7 +1237,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    call_abi_txn: (params: CallParams<StateArgs['obj']['call_abi_txn(pay,string)string'] | StateArgs['tuple']['call_abi_txn(pay,string)string']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_abi_txn: (params: CallParams<StateArgs['obj']["call_abi_txn(pay,string)string"] | StateArgs['tuple']["call_abi_txn(pay,string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(StateParamsFactory.call_abi_txn(params))
     },
 
@@ -1247,7 +1247,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    call_with_references: (params: CallParams<StateArgs['obj']['call_with_references(asset,account,application)uint64'] | StateArgs['tuple']['call_with_references(asset,account,application)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_with_references: (params: CallParams<StateArgs['obj']["call_with_references(asset,account,application)uint64"] | StateArgs['tuple']["call_with_references(asset,account,application)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(StateParamsFactory.call_with_references(params))
     },
 
@@ -1259,7 +1259,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    default_value: (params: CallParams<StateArgs['obj']['default_value(string)string'] | StateArgs['tuple']['default_value(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
+    default_value: (params: CallParams<StateArgs['obj']["default_value(string)string"] | StateArgs['tuple']["default_value(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
       return this.appClient.params.call(StateParamsFactory.default_value(params))
     },
 
@@ -1271,7 +1271,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    default_value_int: (params: CallParams<StateArgs['obj']['default_value_int(uint64)uint64'] | StateArgs['tuple']['default_value_int(uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
+    default_value_int: (params: CallParams<StateArgs['obj']["default_value_int(uint64)uint64"] | StateArgs['tuple']["default_value_int(uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
       return this.appClient.params.call(StateParamsFactory.default_value_int(params))
     },
 
@@ -1283,7 +1283,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    default_value_from_abi: (params: CallParams<StateArgs['obj']['default_value_from_abi(string)string'] | StateArgs['tuple']['default_value_from_abi(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
+    default_value_from_abi: (params: CallParams<StateArgs['obj']["default_value_from_abi(string)string"] | StateArgs['tuple']["default_value_from_abi(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
       return this.appClient.params.call(StateParamsFactory.default_value_from_abi(params))
     },
 
@@ -1295,7 +1295,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    default_value_from_global_state: (params: CallParams<StateArgs['obj']['default_value_from_global_state(uint64)uint64'] | StateArgs['tuple']['default_value_from_global_state(uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
+    default_value_from_global_state: (params: CallParams<StateArgs['obj']["default_value_from_global_state(uint64)uint64"] | StateArgs['tuple']["default_value_from_global_state(uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
       return this.appClient.params.call(StateParamsFactory.default_value_from_global_state(params))
     },
 
@@ -1307,7 +1307,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    default_value_from_local_state: (params: CallParams<StateArgs['obj']['default_value_from_local_state(string)string'] | StateArgs['tuple']['default_value_from_local_state(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
+    default_value_from_local_state: (params: CallParams<StateArgs['obj']["default_value_from_local_state(string)string"] | StateArgs['tuple']["default_value_from_local_state(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
       return this.appClient.params.call(StateParamsFactory.default_value_from_local_state(params))
     },
 
@@ -1317,7 +1317,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    structs: (params: CallParams<StateArgs['obj']['structs((string,uint64))(string,uint64)'] | StateArgs['tuple']['structs((string,uint64))(string,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    structs: (params: CallParams<StateArgs['obj']["structs((string,uint64))(string,uint64)"] | StateArgs['tuple']["structs((string,uint64))(string,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(StateParamsFactory.structs(params))
     },
 
@@ -1327,7 +1327,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    set_global: (params: CallParams<StateArgs['obj']['set_global(uint64,uint64,string,byte[4])void'] | StateArgs['tuple']['set_global(uint64,uint64,string,byte[4])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_global: (params: CallParams<StateArgs['obj']["set_global(uint64,uint64,string,byte[4])void"] | StateArgs['tuple']["set_global(uint64,uint64,string,byte[4])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(StateParamsFactory.set_global(params))
     },
 
@@ -1337,7 +1337,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    set_local: (params: CallParams<StateArgs['obj']['set_local(uint64,uint64,string,byte[4])void'] | StateArgs['tuple']['set_local(uint64,uint64,string,byte[4])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_local: (params: CallParams<StateArgs['obj']["set_local(uint64,uint64,string,byte[4])void"] | StateArgs['tuple']["set_local(uint64,uint64,string,byte[4])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(StateParamsFactory.set_local(params))
     },
 
@@ -1347,7 +1347,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    set_box: (params: CallParams<StateArgs['obj']['set_box(byte[4],string)void'] | StateArgs['tuple']['set_box(byte[4],string)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_box: (params: CallParams<StateArgs['obj']["set_box(byte[4],string)void"] | StateArgs['tuple']["set_box(byte[4],string)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(StateParamsFactory.set_box(params))
     },
 
@@ -1376,7 +1376,7 @@ export class StateClient {
        * @param params The params for the smart contract call
        * @returns The update transaction
        */
-      update_abi: (params: CallParams<StateArgs['obj']['update_abi(string)string'] | StateArgs['tuple']['update_abi(string)string']> & AppClientCompilationParams) => {
+      update_abi: (params: CallParams<StateArgs['obj']["update_abi(string)string"] | StateArgs['tuple']["update_abi(string)string"]> & AppClientCompilationParams) => {
         return this.appClient.createTransaction.update(StateParamsFactory.update.update_abi(params))
       },
 
@@ -1401,7 +1401,7 @@ export class StateClient {
        * @param params The params for the smart contract call
        * @returns The delete transaction
        */
-      delete_abi: (params: CallParams<StateArgs['obj']['delete_abi(string)string'] | StateArgs['tuple']['delete_abi(string)string']>) => {
+      delete_abi: (params: CallParams<StateArgs['obj']["delete_abi(string)string"] | StateArgs['tuple']["delete_abi(string)string"]>) => {
         return this.appClient.createTransaction.delete(StateParamsFactory.delete.delete_abi(params))
       },
 
@@ -1417,7 +1417,7 @@ export class StateClient {
        * @param params The params for the smart contract call
        * @returns The optIn transaction
        */
-      opt_in: (params: CallParams<StateArgs['obj']['opt_in()void'] | StateArgs['tuple']['opt_in()void']> = {args: []}) => {
+      opt_in: (params: CallParams<StateArgs['obj']["opt_in()void"] | StateArgs['tuple']["opt_in()void"]> = {args: []}) => {
         return this.appClient.createTransaction.optIn(StateParamsFactory.optIn.opt_in(params))
       },
 
@@ -1441,7 +1441,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    error: (params: CallParams<StateArgs['obj']['error()void'] | StateArgs['tuple']['error()void']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    error: (params: CallParams<StateArgs['obj']["error()void"] | StateArgs['tuple']["error()void"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.createTransaction.call(StateParamsFactory.error(params))
     },
 
@@ -1453,7 +1453,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    call_abi: (params: CallParams<StateArgs['obj']['call_abi(string)string'] | StateArgs['tuple']['call_abi(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_abi: (params: CallParams<StateArgs['obj']["call_abi(string)string"] | StateArgs['tuple']["call_abi(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(StateParamsFactory.call_abi(params))
     },
 
@@ -1463,7 +1463,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    call_abi_uint32: (params: CallParams<StateArgs['obj']['call_abi_uint32(uint32)uint32'] | StateArgs['tuple']['call_abi_uint32(uint32)uint32']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_abi_uint32: (params: CallParams<StateArgs['obj']["call_abi_uint32(uint32)uint32"] | StateArgs['tuple']["call_abi_uint32(uint32)uint32"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(StateParamsFactory.call_abi_uint32(params))
     },
 
@@ -1475,7 +1475,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    call_abi_uint32_readonly: (params: CallParams<StateArgs['obj']['call_abi_uint32_readonly(uint32)uint32'] | StateArgs['tuple']['call_abi_uint32_readonly(uint32)uint32']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_abi_uint32_readonly: (params: CallParams<StateArgs['obj']["call_abi_uint32_readonly(uint32)uint32"] | StateArgs['tuple']["call_abi_uint32_readonly(uint32)uint32"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(StateParamsFactory.call_abi_uint32_readonly(params))
     },
 
@@ -1485,7 +1485,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    call_abi_uint64: (params: CallParams<StateArgs['obj']['call_abi_uint64(uint64)uint64'] | StateArgs['tuple']['call_abi_uint64(uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_abi_uint64: (params: CallParams<StateArgs['obj']["call_abi_uint64(uint64)uint64"] | StateArgs['tuple']["call_abi_uint64(uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(StateParamsFactory.call_abi_uint64(params))
     },
 
@@ -1497,7 +1497,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    call_abi_uint64_readonly: (params: CallParams<StateArgs['obj']['call_abi_uint64_readonly(uint64)uint64'] | StateArgs['tuple']['call_abi_uint64_readonly(uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_abi_uint64_readonly: (params: CallParams<StateArgs['obj']["call_abi_uint64_readonly(uint64)uint64"] | StateArgs['tuple']["call_abi_uint64_readonly(uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(StateParamsFactory.call_abi_uint64_readonly(params))
     },
 
@@ -1509,7 +1509,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    call_abi_txn: (params: CallParams<StateArgs['obj']['call_abi_txn(pay,string)string'] | StateArgs['tuple']['call_abi_txn(pay,string)string']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_abi_txn: (params: CallParams<StateArgs['obj']["call_abi_txn(pay,string)string"] | StateArgs['tuple']["call_abi_txn(pay,string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(StateParamsFactory.call_abi_txn(params))
     },
 
@@ -1519,7 +1519,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    call_with_references: (params: CallParams<StateArgs['obj']['call_with_references(asset,account,application)uint64'] | StateArgs['tuple']['call_with_references(asset,account,application)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_with_references: (params: CallParams<StateArgs['obj']["call_with_references(asset,account,application)uint64"] | StateArgs['tuple']["call_with_references(asset,account,application)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(StateParamsFactory.call_with_references(params))
     },
 
@@ -1531,7 +1531,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    default_value: (params: CallParams<StateArgs['obj']['default_value(string)string'] | StateArgs['tuple']['default_value(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
+    default_value: (params: CallParams<StateArgs['obj']["default_value(string)string"] | StateArgs['tuple']["default_value(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
       return this.appClient.createTransaction.call(StateParamsFactory.default_value(params))
     },
 
@@ -1543,7 +1543,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    default_value_int: (params: CallParams<StateArgs['obj']['default_value_int(uint64)uint64'] | StateArgs['tuple']['default_value_int(uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
+    default_value_int: (params: CallParams<StateArgs['obj']["default_value_int(uint64)uint64"] | StateArgs['tuple']["default_value_int(uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
       return this.appClient.createTransaction.call(StateParamsFactory.default_value_int(params))
     },
 
@@ -1555,7 +1555,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    default_value_from_abi: (params: CallParams<StateArgs['obj']['default_value_from_abi(string)string'] | StateArgs['tuple']['default_value_from_abi(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
+    default_value_from_abi: (params: CallParams<StateArgs['obj']["default_value_from_abi(string)string"] | StateArgs['tuple']["default_value_from_abi(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
       return this.appClient.createTransaction.call(StateParamsFactory.default_value_from_abi(params))
     },
 
@@ -1567,7 +1567,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    default_value_from_global_state: (params: CallParams<StateArgs['obj']['default_value_from_global_state(uint64)uint64'] | StateArgs['tuple']['default_value_from_global_state(uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
+    default_value_from_global_state: (params: CallParams<StateArgs['obj']["default_value_from_global_state(uint64)uint64"] | StateArgs['tuple']["default_value_from_global_state(uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
       return this.appClient.createTransaction.call(StateParamsFactory.default_value_from_global_state(params))
     },
 
@@ -1579,7 +1579,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    default_value_from_local_state: (params: CallParams<StateArgs['obj']['default_value_from_local_state(string)string'] | StateArgs['tuple']['default_value_from_local_state(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
+    default_value_from_local_state: (params: CallParams<StateArgs['obj']["default_value_from_local_state(string)string"] | StateArgs['tuple']["default_value_from_local_state(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
       return this.appClient.createTransaction.call(StateParamsFactory.default_value_from_local_state(params))
     },
 
@@ -1589,7 +1589,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    structs: (params: CallParams<StateArgs['obj']['structs((string,uint64))(string,uint64)'] | StateArgs['tuple']['structs((string,uint64))(string,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    structs: (params: CallParams<StateArgs['obj']["structs((string,uint64))(string,uint64)"] | StateArgs['tuple']["structs((string,uint64))(string,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(StateParamsFactory.structs(params))
     },
 
@@ -1599,7 +1599,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    set_global: (params: CallParams<StateArgs['obj']['set_global(uint64,uint64,string,byte[4])void'] | StateArgs['tuple']['set_global(uint64,uint64,string,byte[4])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_global: (params: CallParams<StateArgs['obj']["set_global(uint64,uint64,string,byte[4])void"] | StateArgs['tuple']["set_global(uint64,uint64,string,byte[4])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(StateParamsFactory.set_global(params))
     },
 
@@ -1609,7 +1609,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    set_local: (params: CallParams<StateArgs['obj']['set_local(uint64,uint64,string,byte[4])void'] | StateArgs['tuple']['set_local(uint64,uint64,string,byte[4])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_local: (params: CallParams<StateArgs['obj']["set_local(uint64,uint64,string,byte[4])void"] | StateArgs['tuple']["set_local(uint64,uint64,string,byte[4])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(StateParamsFactory.set_local(params))
     },
 
@@ -1619,7 +1619,7 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    set_box: (params: CallParams<StateArgs['obj']['set_box(byte[4],string)void'] | StateArgs['tuple']['set_box(byte[4],string)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_box: (params: CallParams<StateArgs['obj']["set_box(byte[4],string)void"] | StateArgs['tuple']["set_box(byte[4],string)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(StateParamsFactory.set_box(params))
     },
 
@@ -1648,9 +1648,9 @@ export class StateClient {
        * @param params The params for the smart contract call
        * @returns The update result
        */
-      update_abi: async (params: CallParams<StateArgs['obj']['update_abi(string)string'] | StateArgs['tuple']['update_abi(string)string']> & AppClientCompilationParams & SendParams) => {
+      update_abi: async (params: CallParams<StateArgs['obj']["update_abi(string)string"] | StateArgs['tuple']["update_abi(string)string"]> & AppClientCompilationParams & SendParams) => {
         const result = await this.appClient.send.update(StateParamsFactory.update.update_abi(params))
-        return {...result, return: result.return as unknown as (undefined | StateReturns['update_abi(string)string'])}
+        return {...result, return: result.return as unknown as (undefined | StateReturns["update_abi(string)string"])}
       },
 
     },
@@ -1674,9 +1674,9 @@ export class StateClient {
        * @param params The params for the smart contract call
        * @returns The delete result
        */
-      delete_abi: async (params: CallParams<StateArgs['obj']['delete_abi(string)string'] | StateArgs['tuple']['delete_abi(string)string']> & SendParams) => {
+      delete_abi: async (params: CallParams<StateArgs['obj']["delete_abi(string)string"] | StateArgs['tuple']["delete_abi(string)string"]> & SendParams) => {
         const result = await this.appClient.send.delete(StateParamsFactory.delete.delete_abi(params))
-        return {...result, return: result.return as unknown as (undefined | StateReturns['delete_abi(string)string'])}
+        return {...result, return: result.return as unknown as (undefined | StateReturns["delete_abi(string)string"])}
       },
 
     },
@@ -1691,9 +1691,9 @@ export class StateClient {
        * @param params The params for the smart contract call
        * @returns The optIn result
        */
-      opt_in: async (params: CallParams<StateArgs['obj']['opt_in()void'] | StateArgs['tuple']['opt_in()void']> & SendParams = {args: []}) => {
+      opt_in: async (params: CallParams<StateArgs['obj']["opt_in()void"] | StateArgs['tuple']["opt_in()void"]> & SendParams = {args: []}) => {
         const result = await this.appClient.send.optIn(StateParamsFactory.optIn.opt_in(params))
-        return {...result, return: result.return as unknown as (undefined | StateReturns['opt_in()void'])}
+        return {...result, return: result.return as unknown as (undefined | StateReturns["opt_in()void"])}
       },
 
     },
@@ -1716,9 +1716,9 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    error: async (params: CallParams<StateArgs['obj']['error()void'] | StateArgs['tuple']['error()void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    error: async (params: CallParams<StateArgs['obj']["error()void"] | StateArgs['tuple']["error()void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       const result = await this.appClient.send.call(StateParamsFactory.error(params))
-      return {...result, return: result.return as unknown as (undefined | StateReturns['error()void'])}
+      return {...result, return: result.return as unknown as (undefined | StateReturns["error()void"])}
     },
 
     /**
@@ -1729,9 +1729,9 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    call_abi: async (params: CallParams<StateArgs['obj']['call_abi(string)string'] | StateArgs['tuple']['call_abi(string)string']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_abi: async (params: CallParams<StateArgs['obj']["call_abi(string)string"] | StateArgs['tuple']["call_abi(string)string"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(StateParamsFactory.call_abi(params))
-      return {...result, return: result.return as unknown as (undefined | StateReturns['call_abi(string)string'])}
+      return {...result, return: result.return as unknown as (undefined | StateReturns["call_abi(string)string"])}
     },
 
     /**
@@ -1740,9 +1740,9 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    call_abi_uint32: async (params: CallParams<StateArgs['obj']['call_abi_uint32(uint32)uint32'] | StateArgs['tuple']['call_abi_uint32(uint32)uint32']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_abi_uint32: async (params: CallParams<StateArgs['obj']["call_abi_uint32(uint32)uint32"] | StateArgs['tuple']["call_abi_uint32(uint32)uint32"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(StateParamsFactory.call_abi_uint32(params))
-      return {...result, return: result.return as unknown as (undefined | StateReturns['call_abi_uint32(uint32)uint32'])}
+      return {...result, return: result.return as unknown as (undefined | StateReturns["call_abi_uint32(uint32)uint32"])}
     },
 
     /**
@@ -1753,9 +1753,9 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    call_abi_uint32_readonly: async (params: CallParams<StateArgs['obj']['call_abi_uint32_readonly(uint32)uint32'] | StateArgs['tuple']['call_abi_uint32_readonly(uint32)uint32']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_abi_uint32_readonly: async (params: CallParams<StateArgs['obj']["call_abi_uint32_readonly(uint32)uint32"] | StateArgs['tuple']["call_abi_uint32_readonly(uint32)uint32"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(StateParamsFactory.call_abi_uint32_readonly(params))
-      return {...result, return: result.return as unknown as (undefined | StateReturns['call_abi_uint32_readonly(uint32)uint32'])}
+      return {...result, return: result.return as unknown as (undefined | StateReturns["call_abi_uint32_readonly(uint32)uint32"])}
     },
 
     /**
@@ -1764,9 +1764,9 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    call_abi_uint64: async (params: CallParams<StateArgs['obj']['call_abi_uint64(uint64)uint64'] | StateArgs['tuple']['call_abi_uint64(uint64)uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_abi_uint64: async (params: CallParams<StateArgs['obj']["call_abi_uint64(uint64)uint64"] | StateArgs['tuple']["call_abi_uint64(uint64)uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(StateParamsFactory.call_abi_uint64(params))
-      return {...result, return: result.return as unknown as (undefined | StateReturns['call_abi_uint64(uint64)uint64'])}
+      return {...result, return: result.return as unknown as (undefined | StateReturns["call_abi_uint64(uint64)uint64"])}
     },
 
     /**
@@ -1777,9 +1777,9 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    call_abi_uint64_readonly: async (params: CallParams<StateArgs['obj']['call_abi_uint64_readonly(uint64)uint64'] | StateArgs['tuple']['call_abi_uint64_readonly(uint64)uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_abi_uint64_readonly: async (params: CallParams<StateArgs['obj']["call_abi_uint64_readonly(uint64)uint64"] | StateArgs['tuple']["call_abi_uint64_readonly(uint64)uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(StateParamsFactory.call_abi_uint64_readonly(params))
-      return {...result, return: result.return as unknown as (undefined | StateReturns['call_abi_uint64_readonly(uint64)uint64'])}
+      return {...result, return: result.return as unknown as (undefined | StateReturns["call_abi_uint64_readonly(uint64)uint64"])}
     },
 
     /**
@@ -1790,9 +1790,9 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    call_abi_txn: async (params: CallParams<StateArgs['obj']['call_abi_txn(pay,string)string'] | StateArgs['tuple']['call_abi_txn(pay,string)string']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_abi_txn: async (params: CallParams<StateArgs['obj']["call_abi_txn(pay,string)string"] | StateArgs['tuple']["call_abi_txn(pay,string)string"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(StateParamsFactory.call_abi_txn(params))
-      return {...result, return: result.return as unknown as (undefined | StateReturns['call_abi_txn(pay,string)string'])}
+      return {...result, return: result.return as unknown as (undefined | StateReturns["call_abi_txn(pay,string)string"])}
     },
 
     /**
@@ -1801,9 +1801,9 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    call_with_references: async (params: CallParams<StateArgs['obj']['call_with_references(asset,account,application)uint64'] | StateArgs['tuple']['call_with_references(asset,account,application)uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    call_with_references: async (params: CallParams<StateArgs['obj']["call_with_references(asset,account,application)uint64"] | StateArgs['tuple']["call_with_references(asset,account,application)uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(StateParamsFactory.call_with_references(params))
-      return {...result, return: result.return as unknown as (undefined | StateReturns['call_with_references(asset,account,application)uint64'])}
+      return {...result, return: result.return as unknown as (undefined | StateReturns["call_with_references(asset,account,application)uint64"])}
     },
 
     /**
@@ -1814,9 +1814,9 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    default_value: async (params: CallParams<StateArgs['obj']['default_value(string)string'] | StateArgs['tuple']['default_value(string)string']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
+    default_value: async (params: CallParams<StateArgs['obj']["default_value(string)string"] | StateArgs['tuple']["default_value(string)string"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
       const result = await this.appClient.send.call(StateParamsFactory.default_value(params))
-      return {...result, return: result.return as unknown as (undefined | StateReturns['default_value(string)string'])}
+      return {...result, return: result.return as unknown as (undefined | StateReturns["default_value(string)string"])}
     },
 
     /**
@@ -1827,9 +1827,9 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    default_value_int: async (params: CallParams<StateArgs['obj']['default_value_int(uint64)uint64'] | StateArgs['tuple']['default_value_int(uint64)uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
+    default_value_int: async (params: CallParams<StateArgs['obj']["default_value_int(uint64)uint64"] | StateArgs['tuple']["default_value_int(uint64)uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
       const result = await this.appClient.send.call(StateParamsFactory.default_value_int(params))
-      return {...result, return: result.return as unknown as (undefined | StateReturns['default_value_int(uint64)uint64'])}
+      return {...result, return: result.return as unknown as (undefined | StateReturns["default_value_int(uint64)uint64"])}
     },
 
     /**
@@ -1840,9 +1840,9 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    default_value_from_abi: async (params: CallParams<StateArgs['obj']['default_value_from_abi(string)string'] | StateArgs['tuple']['default_value_from_abi(string)string']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
+    default_value_from_abi: async (params: CallParams<StateArgs['obj']["default_value_from_abi(string)string"] | StateArgs['tuple']["default_value_from_abi(string)string"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
       const result = await this.appClient.send.call(StateParamsFactory.default_value_from_abi(params))
-      return {...result, return: result.return as unknown as (undefined | StateReturns['default_value_from_abi(string)string'])}
+      return {...result, return: result.return as unknown as (undefined | StateReturns["default_value_from_abi(string)string"])}
     },
 
     /**
@@ -1853,9 +1853,9 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    default_value_from_global_state: async (params: CallParams<StateArgs['obj']['default_value_from_global_state(uint64)uint64'] | StateArgs['tuple']['default_value_from_global_state(uint64)uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
+    default_value_from_global_state: async (params: CallParams<StateArgs['obj']["default_value_from_global_state(uint64)uint64"] | StateArgs['tuple']["default_value_from_global_state(uint64)uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
       const result = await this.appClient.send.call(StateParamsFactory.default_value_from_global_state(params))
-      return {...result, return: result.return as unknown as (undefined | StateReturns['default_value_from_global_state(uint64)uint64'])}
+      return {...result, return: result.return as unknown as (undefined | StateReturns["default_value_from_global_state(uint64)uint64"])}
     },
 
     /**
@@ -1866,9 +1866,9 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    default_value_from_local_state: async (params: CallParams<StateArgs['obj']['default_value_from_local_state(string)string'] | StateArgs['tuple']['default_value_from_local_state(string)string']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
+    default_value_from_local_state: async (params: CallParams<StateArgs['obj']["default_value_from_local_state(string)string"] | StateArgs['tuple']["default_value_from_local_state(string)string"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: [undefined]}) => {
       const result = await this.appClient.send.call(StateParamsFactory.default_value_from_local_state(params))
-      return {...result, return: result.return as unknown as (undefined | StateReturns['default_value_from_local_state(string)string'])}
+      return {...result, return: result.return as unknown as (undefined | StateReturns["default_value_from_local_state(string)string"])}
     },
 
     /**
@@ -1877,9 +1877,9 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    structs: async (params: CallParams<StateArgs['obj']['structs((string,uint64))(string,uint64)'] | StateArgs['tuple']['structs((string,uint64))(string,uint64)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    structs: async (params: CallParams<StateArgs['obj']["structs((string,uint64))(string,uint64)"] | StateArgs['tuple']["structs((string,uint64))(string,uint64)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(StateParamsFactory.structs(params))
-      return {...result, return: result.return as unknown as (undefined | StateReturns['structs((string,uint64))(string,uint64)'])}
+      return {...result, return: result.return as unknown as (undefined | StateReturns["structs((string,uint64))(string,uint64)"])}
     },
 
     /**
@@ -1888,9 +1888,9 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    set_global: async (params: CallParams<StateArgs['obj']['set_global(uint64,uint64,string,byte[4])void'] | StateArgs['tuple']['set_global(uint64,uint64,string,byte[4])void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_global: async (params: CallParams<StateArgs['obj']["set_global(uint64,uint64,string,byte[4])void"] | StateArgs['tuple']["set_global(uint64,uint64,string,byte[4])void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(StateParamsFactory.set_global(params))
-      return {...result, return: result.return as unknown as (undefined | StateReturns['set_global(uint64,uint64,string,byte[4])void'])}
+      return {...result, return: result.return as unknown as (undefined | StateReturns["set_global(uint64,uint64,string,byte[4])void"])}
     },
 
     /**
@@ -1899,9 +1899,9 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    set_local: async (params: CallParams<StateArgs['obj']['set_local(uint64,uint64,string,byte[4])void'] | StateArgs['tuple']['set_local(uint64,uint64,string,byte[4])void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_local: async (params: CallParams<StateArgs['obj']["set_local(uint64,uint64,string,byte[4])void"] | StateArgs['tuple']["set_local(uint64,uint64,string,byte[4])void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(StateParamsFactory.set_local(params))
-      return {...result, return: result.return as unknown as (undefined | StateReturns['set_local(uint64,uint64,string,byte[4])void'])}
+      return {...result, return: result.return as unknown as (undefined | StateReturns["set_local(uint64,uint64,string,byte[4])void"])}
     },
 
     /**
@@ -1910,9 +1910,9 @@ export class StateClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    set_box: async (params: CallParams<StateArgs['obj']['set_box(byte[4],string)void'] | StateArgs['tuple']['set_box(byte[4],string)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_box: async (params: CallParams<StateArgs['obj']["set_box(byte[4],string)void"] | StateArgs['tuple']["set_box(byte[4],string)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(StateParamsFactory.set_box(params))
-      return {...result, return: result.return as unknown as (undefined | StateReturns['set_box(byte[4],string)void'])}
+      return {...result, return: result.return as unknown as (undefined | StateReturns["set_box(byte[4],string)void"])}
     },
 
   }
@@ -1935,9 +1935,9 @@ export class StateClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async error(params: CallParams<StateArgs['obj']['error()void'] | StateArgs['tuple']['error()void']> = {args: []}) {
+  async error(params: CallParams<StateArgs['obj']["error()void"] | StateArgs['tuple']["error()void"]> = {args: []}) {
     const result = await this.appClient.send.call(StateParamsFactory.error(params))
-    return result.return as unknown as StateReturns['error()void']
+    return result.return as unknown as StateReturns["error()void"]
   }
 
   /**
@@ -1948,9 +1948,9 @@ export class StateClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async call_abi(params: CallParams<StateArgs['obj']['call_abi(string)string'] | StateArgs['tuple']['call_abi(string)string']>) {
+  async call_abi(params: CallParams<StateArgs['obj']["call_abi(string)string"] | StateArgs['tuple']["call_abi(string)string"]>) {
     const result = await this.appClient.send.call(StateParamsFactory.call_abi(params))
-    return result.return as unknown as StateReturns['call_abi(string)string']
+    return result.return as unknown as StateReturns["call_abi(string)string"]
   }
 
   /**
@@ -1961,9 +1961,9 @@ export class StateClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async call_abi_uint32_readonly(params: CallParams<StateArgs['obj']['call_abi_uint32_readonly(uint32)uint32'] | StateArgs['tuple']['call_abi_uint32_readonly(uint32)uint32']>) {
+  async call_abi_uint32_readonly(params: CallParams<StateArgs['obj']["call_abi_uint32_readonly(uint32)uint32"] | StateArgs['tuple']["call_abi_uint32_readonly(uint32)uint32"]>) {
     const result = await this.appClient.send.call(StateParamsFactory.call_abi_uint32_readonly(params))
-    return result.return as unknown as StateReturns['call_abi_uint32_readonly(uint32)uint32']
+    return result.return as unknown as StateReturns["call_abi_uint32_readonly(uint32)uint32"]
   }
 
   /**
@@ -1974,9 +1974,9 @@ export class StateClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async call_abi_uint64_readonly(params: CallParams<StateArgs['obj']['call_abi_uint64_readonly(uint64)uint64'] | StateArgs['tuple']['call_abi_uint64_readonly(uint64)uint64']>) {
+  async call_abi_uint64_readonly(params: CallParams<StateArgs['obj']["call_abi_uint64_readonly(uint64)uint64"] | StateArgs['tuple']["call_abi_uint64_readonly(uint64)uint64"]>) {
     const result = await this.appClient.send.call(StateParamsFactory.call_abi_uint64_readonly(params))
-    return result.return as unknown as StateReturns['call_abi_uint64_readonly(uint64)uint64']
+    return result.return as unknown as StateReturns["call_abi_uint64_readonly(uint64)uint64"]
   }
 
   /**
@@ -1987,9 +1987,9 @@ export class StateClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async call_abi_txn(params: CallParams<StateArgs['obj']['call_abi_txn(pay,string)string'] | StateArgs['tuple']['call_abi_txn(pay,string)string']>) {
+  async call_abi_txn(params: CallParams<StateArgs['obj']["call_abi_txn(pay,string)string"] | StateArgs['tuple']["call_abi_txn(pay,string)string"]>) {
     const result = await this.appClient.send.call(StateParamsFactory.call_abi_txn(params))
-    return result.return as unknown as StateReturns['call_abi_txn(pay,string)string']
+    return result.return as unknown as StateReturns["call_abi_txn(pay,string)string"]
   }
 
   /**
@@ -2000,9 +2000,9 @@ export class StateClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async default_value(params: CallParams<StateArgs['obj']['default_value(string)string'] | StateArgs['tuple']['default_value(string)string']> = {args: [undefined]}) {
+  async default_value(params: CallParams<StateArgs['obj']["default_value(string)string"] | StateArgs['tuple']["default_value(string)string"]> = {args: [undefined]}) {
     const result = await this.appClient.send.call(StateParamsFactory.default_value(params))
-    return result.return as unknown as StateReturns['default_value(string)string']
+    return result.return as unknown as StateReturns["default_value(string)string"]
   }
 
   /**
@@ -2013,9 +2013,9 @@ export class StateClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async default_value_int(params: CallParams<StateArgs['obj']['default_value_int(uint64)uint64'] | StateArgs['tuple']['default_value_int(uint64)uint64']> = {args: [undefined]}) {
+  async default_value_int(params: CallParams<StateArgs['obj']["default_value_int(uint64)uint64"] | StateArgs['tuple']["default_value_int(uint64)uint64"]> = {args: [undefined]}) {
     const result = await this.appClient.send.call(StateParamsFactory.default_value_int(params))
-    return result.return as unknown as StateReturns['default_value_int(uint64)uint64']
+    return result.return as unknown as StateReturns["default_value_int(uint64)uint64"]
   }
 
   /**
@@ -2026,9 +2026,9 @@ export class StateClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async default_value_from_abi(params: CallParams<StateArgs['obj']['default_value_from_abi(string)string'] | StateArgs['tuple']['default_value_from_abi(string)string']> = {args: [undefined]}) {
+  async default_value_from_abi(params: CallParams<StateArgs['obj']["default_value_from_abi(string)string"] | StateArgs['tuple']["default_value_from_abi(string)string"]> = {args: [undefined]}) {
     const result = await this.appClient.send.call(StateParamsFactory.default_value_from_abi(params))
-    return result.return as unknown as StateReturns['default_value_from_abi(string)string']
+    return result.return as unknown as StateReturns["default_value_from_abi(string)string"]
   }
 
   /**
@@ -2039,9 +2039,9 @@ export class StateClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async default_value_from_global_state(params: CallParams<StateArgs['obj']['default_value_from_global_state(uint64)uint64'] | StateArgs['tuple']['default_value_from_global_state(uint64)uint64']> = {args: [undefined]}) {
+  async default_value_from_global_state(params: CallParams<StateArgs['obj']["default_value_from_global_state(uint64)uint64"] | StateArgs['tuple']["default_value_from_global_state(uint64)uint64"]> = {args: [undefined]}) {
     const result = await this.appClient.send.call(StateParamsFactory.default_value_from_global_state(params))
-    return result.return as unknown as StateReturns['default_value_from_global_state(uint64)uint64']
+    return result.return as unknown as StateReturns["default_value_from_global_state(uint64)uint64"]
   }
 
   /**
@@ -2052,9 +2052,9 @@ export class StateClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async default_value_from_local_state(params: CallParams<StateArgs['obj']['default_value_from_local_state(string)string'] | StateArgs['tuple']['default_value_from_local_state(string)string']> = {args: [undefined]}) {
+  async default_value_from_local_state(params: CallParams<StateArgs['obj']["default_value_from_local_state(string)string"] | StateArgs['tuple']["default_value_from_local_state(string)string"]> = {args: [undefined]}) {
     const result = await this.appClient.send.call(StateParamsFactory.default_value_from_local_state(params))
-    return result.return as unknown as StateReturns['default_value_from_local_state(string)string']
+    return result.return as unknown as StateReturns["default_value_from_local_state(string)string"]
   }
 
   /**
@@ -2146,7 +2146,7 @@ export class StateClient {
       /**
        * Add a error()void method call against the State contract
        */
-      error(params: CallParams<StateArgs['obj']['error()void'] | StateArgs['tuple']['error()void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      error(params: CallParams<StateArgs['obj']["error()void"] | StateArgs['tuple']["error()void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.error(params)))
         resultMappers.push(undefined)
         return this
@@ -2154,111 +2154,111 @@ export class StateClient {
       /**
        * Add a call_abi(string)string method call against the State contract
        */
-      call_abi(params: CallParams<StateArgs['obj']['call_abi(string)string'] | StateArgs['tuple']['call_abi(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      call_abi(params: CallParams<StateArgs['obj']["call_abi(string)string"] | StateArgs['tuple']["call_abi(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.call_abi(params)))
-        resultMappers.push((v) => client.decodeReturnValue('call_abi(string)string', v))
+        resultMappers.push((v) => client.decodeReturnValue("call_abi(string)string", v))
         return this
       },
       /**
        * Add a call_abi_uint32(uint32)uint32 method call against the State contract
        */
-      call_abi_uint32(params: CallParams<StateArgs['obj']['call_abi_uint32(uint32)uint32'] | StateArgs['tuple']['call_abi_uint32(uint32)uint32']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      call_abi_uint32(params: CallParams<StateArgs['obj']["call_abi_uint32(uint32)uint32"] | StateArgs['tuple']["call_abi_uint32(uint32)uint32"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.call_abi_uint32(params)))
-        resultMappers.push((v) => client.decodeReturnValue('call_abi_uint32(uint32)uint32', v))
+        resultMappers.push((v) => client.decodeReturnValue("call_abi_uint32(uint32)uint32", v))
         return this
       },
       /**
        * Add a call_abi_uint32_readonly(uint32)uint32 method call against the State contract
        */
-      call_abi_uint32_readonly(params: CallParams<StateArgs['obj']['call_abi_uint32_readonly(uint32)uint32'] | StateArgs['tuple']['call_abi_uint32_readonly(uint32)uint32']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      call_abi_uint32_readonly(params: CallParams<StateArgs['obj']["call_abi_uint32_readonly(uint32)uint32"] | StateArgs['tuple']["call_abi_uint32_readonly(uint32)uint32"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.call_abi_uint32_readonly(params)))
-        resultMappers.push((v) => client.decodeReturnValue('call_abi_uint32_readonly(uint32)uint32', v))
+        resultMappers.push((v) => client.decodeReturnValue("call_abi_uint32_readonly(uint32)uint32", v))
         return this
       },
       /**
        * Add a call_abi_uint64(uint64)uint64 method call against the State contract
        */
-      call_abi_uint64(params: CallParams<StateArgs['obj']['call_abi_uint64(uint64)uint64'] | StateArgs['tuple']['call_abi_uint64(uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      call_abi_uint64(params: CallParams<StateArgs['obj']["call_abi_uint64(uint64)uint64"] | StateArgs['tuple']["call_abi_uint64(uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.call_abi_uint64(params)))
-        resultMappers.push((v) => client.decodeReturnValue('call_abi_uint64(uint64)uint64', v))
+        resultMappers.push((v) => client.decodeReturnValue("call_abi_uint64(uint64)uint64", v))
         return this
       },
       /**
        * Add a call_abi_uint64_readonly(uint64)uint64 method call against the State contract
        */
-      call_abi_uint64_readonly(params: CallParams<StateArgs['obj']['call_abi_uint64_readonly(uint64)uint64'] | StateArgs['tuple']['call_abi_uint64_readonly(uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      call_abi_uint64_readonly(params: CallParams<StateArgs['obj']["call_abi_uint64_readonly(uint64)uint64"] | StateArgs['tuple']["call_abi_uint64_readonly(uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.call_abi_uint64_readonly(params)))
-        resultMappers.push((v) => client.decodeReturnValue('call_abi_uint64_readonly(uint64)uint64', v))
+        resultMappers.push((v) => client.decodeReturnValue("call_abi_uint64_readonly(uint64)uint64", v))
         return this
       },
       /**
        * Add a call_abi_txn(pay,string)string method call against the State contract
        */
-      call_abi_txn(params: CallParams<StateArgs['obj']['call_abi_txn(pay,string)string'] | StateArgs['tuple']['call_abi_txn(pay,string)string']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      call_abi_txn(params: CallParams<StateArgs['obj']["call_abi_txn(pay,string)string"] | StateArgs['tuple']["call_abi_txn(pay,string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.call_abi_txn(params)))
-        resultMappers.push((v) => client.decodeReturnValue('call_abi_txn(pay,string)string', v))
+        resultMappers.push((v) => client.decodeReturnValue("call_abi_txn(pay,string)string", v))
         return this
       },
       /**
        * Add a call_with_references(asset,account,application)uint64 method call against the State contract
        */
-      call_with_references(params: CallParams<StateArgs['obj']['call_with_references(asset,account,application)uint64'] | StateArgs['tuple']['call_with_references(asset,account,application)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      call_with_references(params: CallParams<StateArgs['obj']["call_with_references(asset,account,application)uint64"] | StateArgs['tuple']["call_with_references(asset,account,application)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.call_with_references(params)))
-        resultMappers.push((v) => client.decodeReturnValue('call_with_references(asset,account,application)uint64', v))
+        resultMappers.push((v) => client.decodeReturnValue("call_with_references(asset,account,application)uint64", v))
         return this
       },
       /**
        * Add a default_value(string)string method call against the State contract
        */
-      default_value(params: CallParams<StateArgs['obj']['default_value(string)string'] | StateArgs['tuple']['default_value(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      default_value(params: CallParams<StateArgs['obj']["default_value(string)string"] | StateArgs['tuple']["default_value(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.default_value(params)))
-        resultMappers.push((v) => client.decodeReturnValue('default_value(string)string', v))
+        resultMappers.push((v) => client.decodeReturnValue("default_value(string)string", v))
         return this
       },
       /**
        * Add a default_value_int(uint64)uint64 method call against the State contract
        */
-      default_value_int(params: CallParams<StateArgs['obj']['default_value_int(uint64)uint64'] | StateArgs['tuple']['default_value_int(uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      default_value_int(params: CallParams<StateArgs['obj']["default_value_int(uint64)uint64"] | StateArgs['tuple']["default_value_int(uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.default_value_int(params)))
-        resultMappers.push((v) => client.decodeReturnValue('default_value_int(uint64)uint64', v))
+        resultMappers.push((v) => client.decodeReturnValue("default_value_int(uint64)uint64", v))
         return this
       },
       /**
        * Add a default_value_from_abi(string)string method call against the State contract
        */
-      default_value_from_abi(params: CallParams<StateArgs['obj']['default_value_from_abi(string)string'] | StateArgs['tuple']['default_value_from_abi(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      default_value_from_abi(params: CallParams<StateArgs['obj']["default_value_from_abi(string)string"] | StateArgs['tuple']["default_value_from_abi(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.default_value_from_abi(params)))
-        resultMappers.push((v) => client.decodeReturnValue('default_value_from_abi(string)string', v))
+        resultMappers.push((v) => client.decodeReturnValue("default_value_from_abi(string)string", v))
         return this
       },
       /**
        * Add a default_value_from_global_state(uint64)uint64 method call against the State contract
        */
-      default_value_from_global_state(params: CallParams<StateArgs['obj']['default_value_from_global_state(uint64)uint64'] | StateArgs['tuple']['default_value_from_global_state(uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      default_value_from_global_state(params: CallParams<StateArgs['obj']["default_value_from_global_state(uint64)uint64"] | StateArgs['tuple']["default_value_from_global_state(uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.default_value_from_global_state(params)))
-        resultMappers.push((v) => client.decodeReturnValue('default_value_from_global_state(uint64)uint64', v))
+        resultMappers.push((v) => client.decodeReturnValue("default_value_from_global_state(uint64)uint64", v))
         return this
       },
       /**
        * Add a default_value_from_local_state(string)string method call against the State contract
        */
-      default_value_from_local_state(params: CallParams<StateArgs['obj']['default_value_from_local_state(string)string'] | StateArgs['tuple']['default_value_from_local_state(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      default_value_from_local_state(params: CallParams<StateArgs['obj']["default_value_from_local_state(string)string"] | StateArgs['tuple']["default_value_from_local_state(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.default_value_from_local_state(params)))
-        resultMappers.push((v) => client.decodeReturnValue('default_value_from_local_state(string)string', v))
+        resultMappers.push((v) => client.decodeReturnValue("default_value_from_local_state(string)string", v))
         return this
       },
       /**
        * Add a structs((string,uint64))(string,uint64) method call against the State contract
        */
-      structs(params: CallParams<StateArgs['obj']['structs((string,uint64))(string,uint64)'] | StateArgs['tuple']['structs((string,uint64))(string,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      structs(params: CallParams<StateArgs['obj']["structs((string,uint64))(string,uint64)"] | StateArgs['tuple']["structs((string,uint64))(string,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.structs(params)))
-        resultMappers.push((v) => client.decodeReturnValue('structs((string,uint64))(string,uint64)', v))
+        resultMappers.push((v) => client.decodeReturnValue("structs((string,uint64))(string,uint64)", v))
         return this
       },
       /**
        * Add a set_global(uint64,uint64,string,byte[4])void method call against the State contract
        */
-      set_global(params: CallParams<StateArgs['obj']['set_global(uint64,uint64,string,byte[4])void'] | StateArgs['tuple']['set_global(uint64,uint64,string,byte[4])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      set_global(params: CallParams<StateArgs['obj']["set_global(uint64,uint64,string,byte[4])void"] | StateArgs['tuple']["set_global(uint64,uint64,string,byte[4])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.set_global(params)))
         resultMappers.push(undefined)
         return this
@@ -2266,7 +2266,7 @@ export class StateClient {
       /**
        * Add a set_local(uint64,uint64,string,byte[4])void method call against the State contract
        */
-      set_local(params: CallParams<StateArgs['obj']['set_local(uint64,uint64,string,byte[4])void'] | StateArgs['tuple']['set_local(uint64,uint64,string,byte[4])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      set_local(params: CallParams<StateArgs['obj']["set_local(uint64,uint64,string,byte[4])void"] | StateArgs['tuple']["set_local(uint64,uint64,string,byte[4])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.set_local(params)))
         resultMappers.push(undefined)
         return this
@@ -2274,7 +2274,7 @@ export class StateClient {
       /**
        * Add a set_box(byte[4],string)void method call against the State contract
        */
-      set_box(params: CallParams<StateArgs['obj']['set_box(byte[4],string)void'] | StateArgs['tuple']['set_box(byte[4],string)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      set_box(params: CallParams<StateArgs['obj']["set_box(byte[4],string)void"] | StateArgs['tuple']["set_box(byte[4],string)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.set_box(params)))
         resultMappers.push(undefined)
         return this
@@ -2285,9 +2285,9 @@ export class StateClient {
             promiseChain = promiseChain.then(async () => composer.addAppUpdate(await client.params.update.bare(params)))
             return this
           },
-          update_abi: (params: CallParams<StateArgs['obj']['update_abi(string)string'] | StateArgs['tuple']['update_abi(string)string']> & AppClientCompilationParams) => {
+          update_abi: (params: CallParams<StateArgs['obj']["update_abi(string)string"] | StateArgs['tuple']["update_abi(string)string"]> & AppClientCompilationParams) => {
             promiseChain = promiseChain.then(async () => composer.addAppUpdateMethodCall(await client.params.update.update_abi(params)))
-            resultMappers.push((v) => client.decodeReturnValue('update_abi(string)string', v))
+            resultMappers.push((v) => client.decodeReturnValue("update_abi(string)string", v))
             return this
           },
         }
@@ -2298,16 +2298,16 @@ export class StateClient {
             promiseChain = promiseChain.then(() => composer.addAppDelete(client.params.delete.bare(params)))
             return this
           },
-          delete_abi: (params: CallParams<StateArgs['obj']['delete_abi(string)string'] | StateArgs['tuple']['delete_abi(string)string']>) => {
+          delete_abi: (params: CallParams<StateArgs['obj']["delete_abi(string)string"] | StateArgs['tuple']["delete_abi(string)string"]>) => {
             promiseChain = promiseChain.then(async () => composer.addAppDeleteMethodCall(await client.params.delete.delete_abi(params)))
-            resultMappers.push((v) => client.decodeReturnValue('delete_abi(string)string', v))
+            resultMappers.push((v) => client.decodeReturnValue("delete_abi(string)string", v))
             return this
           },
         }
       },
       get optIn() {
         return {
-          opt_in: (params: CallParams<StateArgs['obj']['opt_in()void'] | StateArgs['tuple']['opt_in()void']>) => {
+          opt_in: (params: CallParams<StateArgs['obj']["opt_in()void"] | StateArgs['tuple']["opt_in()void"]>) => {
             promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.optIn.opt_in(params)))
             resultMappers.push(undefined)
             return this
@@ -2356,7 +2356,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  error(params?: CallParams<StateArgs['obj']['error()void'] | StateArgs['tuple']['error()void']>): StateComposer<[...TReturns, StateReturns['error()void'] | undefined]>
+  error(params?: CallParams<StateArgs['obj']["error()void"] | StateArgs['tuple']["error()void"]>): StateComposer<[...TReturns, StateReturns["error()void"] | undefined]>
 
   /**
    * Calls the call_abi(string)string ABI method.
@@ -2365,7 +2365,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  call_abi(params?: CallParams<StateArgs['obj']['call_abi(string)string'] | StateArgs['tuple']['call_abi(string)string']>): StateComposer<[...TReturns, StateReturns['call_abi(string)string'] | undefined]>
+  call_abi(params?: CallParams<StateArgs['obj']["call_abi(string)string"] | StateArgs['tuple']["call_abi(string)string"]>): StateComposer<[...TReturns, StateReturns["call_abi(string)string"] | undefined]>
 
   /**
    * Calls the call_abi_uint32(uint32)uint32 ABI method.
@@ -2374,7 +2374,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  call_abi_uint32(params?: CallParams<StateArgs['obj']['call_abi_uint32(uint32)uint32'] | StateArgs['tuple']['call_abi_uint32(uint32)uint32']>): StateComposer<[...TReturns, StateReturns['call_abi_uint32(uint32)uint32'] | undefined]>
+  call_abi_uint32(params?: CallParams<StateArgs['obj']["call_abi_uint32(uint32)uint32"] | StateArgs['tuple']["call_abi_uint32(uint32)uint32"]>): StateComposer<[...TReturns, StateReturns["call_abi_uint32(uint32)uint32"] | undefined]>
 
   /**
    * Calls the call_abi_uint32_readonly(uint32)uint32 ABI method.
@@ -2383,7 +2383,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  call_abi_uint32_readonly(params?: CallParams<StateArgs['obj']['call_abi_uint32_readonly(uint32)uint32'] | StateArgs['tuple']['call_abi_uint32_readonly(uint32)uint32']>): StateComposer<[...TReturns, StateReturns['call_abi_uint32_readonly(uint32)uint32'] | undefined]>
+  call_abi_uint32_readonly(params?: CallParams<StateArgs['obj']["call_abi_uint32_readonly(uint32)uint32"] | StateArgs['tuple']["call_abi_uint32_readonly(uint32)uint32"]>): StateComposer<[...TReturns, StateReturns["call_abi_uint32_readonly(uint32)uint32"] | undefined]>
 
   /**
    * Calls the call_abi_uint64(uint64)uint64 ABI method.
@@ -2392,7 +2392,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  call_abi_uint64(params?: CallParams<StateArgs['obj']['call_abi_uint64(uint64)uint64'] | StateArgs['tuple']['call_abi_uint64(uint64)uint64']>): StateComposer<[...TReturns, StateReturns['call_abi_uint64(uint64)uint64'] | undefined]>
+  call_abi_uint64(params?: CallParams<StateArgs['obj']["call_abi_uint64(uint64)uint64"] | StateArgs['tuple']["call_abi_uint64(uint64)uint64"]>): StateComposer<[...TReturns, StateReturns["call_abi_uint64(uint64)uint64"] | undefined]>
 
   /**
    * Calls the call_abi_uint64_readonly(uint64)uint64 ABI method.
@@ -2401,7 +2401,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  call_abi_uint64_readonly(params?: CallParams<StateArgs['obj']['call_abi_uint64_readonly(uint64)uint64'] | StateArgs['tuple']['call_abi_uint64_readonly(uint64)uint64']>): StateComposer<[...TReturns, StateReturns['call_abi_uint64_readonly(uint64)uint64'] | undefined]>
+  call_abi_uint64_readonly(params?: CallParams<StateArgs['obj']["call_abi_uint64_readonly(uint64)uint64"] | StateArgs['tuple']["call_abi_uint64_readonly(uint64)uint64"]>): StateComposer<[...TReturns, StateReturns["call_abi_uint64_readonly(uint64)uint64"] | undefined]>
 
   /**
    * Calls the call_abi_txn(pay,string)string ABI method.
@@ -2410,7 +2410,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  call_abi_txn(params?: CallParams<StateArgs['obj']['call_abi_txn(pay,string)string'] | StateArgs['tuple']['call_abi_txn(pay,string)string']>): StateComposer<[...TReturns, StateReturns['call_abi_txn(pay,string)string'] | undefined]>
+  call_abi_txn(params?: CallParams<StateArgs['obj']["call_abi_txn(pay,string)string"] | StateArgs['tuple']["call_abi_txn(pay,string)string"]>): StateComposer<[...TReturns, StateReturns["call_abi_txn(pay,string)string"] | undefined]>
 
   /**
    * Calls the call_with_references(asset,account,application)uint64 ABI method.
@@ -2419,7 +2419,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  call_with_references(params?: CallParams<StateArgs['obj']['call_with_references(asset,account,application)uint64'] | StateArgs['tuple']['call_with_references(asset,account,application)uint64']>): StateComposer<[...TReturns, StateReturns['call_with_references(asset,account,application)uint64'] | undefined]>
+  call_with_references(params?: CallParams<StateArgs['obj']["call_with_references(asset,account,application)uint64"] | StateArgs['tuple']["call_with_references(asset,account,application)uint64"]>): StateComposer<[...TReturns, StateReturns["call_with_references(asset,account,application)uint64"] | undefined]>
 
   /**
    * Calls the default_value(string)string ABI method.
@@ -2428,7 +2428,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  default_value(params?: CallParams<StateArgs['obj']['default_value(string)string'] | StateArgs['tuple']['default_value(string)string']>): StateComposer<[...TReturns, StateReturns['default_value(string)string'] | undefined]>
+  default_value(params?: CallParams<StateArgs['obj']["default_value(string)string"] | StateArgs['tuple']["default_value(string)string"]>): StateComposer<[...TReturns, StateReturns["default_value(string)string"] | undefined]>
 
   /**
    * Calls the default_value_int(uint64)uint64 ABI method.
@@ -2437,7 +2437,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  default_value_int(params?: CallParams<StateArgs['obj']['default_value_int(uint64)uint64'] | StateArgs['tuple']['default_value_int(uint64)uint64']>): StateComposer<[...TReturns, StateReturns['default_value_int(uint64)uint64'] | undefined]>
+  default_value_int(params?: CallParams<StateArgs['obj']["default_value_int(uint64)uint64"] | StateArgs['tuple']["default_value_int(uint64)uint64"]>): StateComposer<[...TReturns, StateReturns["default_value_int(uint64)uint64"] | undefined]>
 
   /**
    * Calls the default_value_from_abi(string)string ABI method.
@@ -2446,7 +2446,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  default_value_from_abi(params?: CallParams<StateArgs['obj']['default_value_from_abi(string)string'] | StateArgs['tuple']['default_value_from_abi(string)string']>): StateComposer<[...TReturns, StateReturns['default_value_from_abi(string)string'] | undefined]>
+  default_value_from_abi(params?: CallParams<StateArgs['obj']["default_value_from_abi(string)string"] | StateArgs['tuple']["default_value_from_abi(string)string"]>): StateComposer<[...TReturns, StateReturns["default_value_from_abi(string)string"] | undefined]>
 
   /**
    * Calls the default_value_from_global_state(uint64)uint64 ABI method.
@@ -2455,7 +2455,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  default_value_from_global_state(params?: CallParams<StateArgs['obj']['default_value_from_global_state(uint64)uint64'] | StateArgs['tuple']['default_value_from_global_state(uint64)uint64']>): StateComposer<[...TReturns, StateReturns['default_value_from_global_state(uint64)uint64'] | undefined]>
+  default_value_from_global_state(params?: CallParams<StateArgs['obj']["default_value_from_global_state(uint64)uint64"] | StateArgs['tuple']["default_value_from_global_state(uint64)uint64"]>): StateComposer<[...TReturns, StateReturns["default_value_from_global_state(uint64)uint64"] | undefined]>
 
   /**
    * Calls the default_value_from_local_state(string)string ABI method.
@@ -2464,7 +2464,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  default_value_from_local_state(params?: CallParams<StateArgs['obj']['default_value_from_local_state(string)string'] | StateArgs['tuple']['default_value_from_local_state(string)string']>): StateComposer<[...TReturns, StateReturns['default_value_from_local_state(string)string'] | undefined]>
+  default_value_from_local_state(params?: CallParams<StateArgs['obj']["default_value_from_local_state(string)string"] | StateArgs['tuple']["default_value_from_local_state(string)string"]>): StateComposer<[...TReturns, StateReturns["default_value_from_local_state(string)string"] | undefined]>
 
   /**
    * Calls the structs((string,uint64))(string,uint64) ABI method.
@@ -2473,7 +2473,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  structs(params?: CallParams<StateArgs['obj']['structs((string,uint64))(string,uint64)'] | StateArgs['tuple']['structs((string,uint64))(string,uint64)']>): StateComposer<[...TReturns, StateReturns['structs((string,uint64))(string,uint64)'] | undefined]>
+  structs(params?: CallParams<StateArgs['obj']["structs((string,uint64))(string,uint64)"] | StateArgs['tuple']["structs((string,uint64))(string,uint64)"]>): StateComposer<[...TReturns, StateReturns["structs((string,uint64))(string,uint64)"] | undefined]>
 
   /**
    * Calls the set_global(uint64,uint64,string,byte[4])void ABI method.
@@ -2482,7 +2482,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  set_global(params?: CallParams<StateArgs['obj']['set_global(uint64,uint64,string,byte[4])void'] | StateArgs['tuple']['set_global(uint64,uint64,string,byte[4])void']>): StateComposer<[...TReturns, StateReturns['set_global(uint64,uint64,string,byte[4])void'] | undefined]>
+  set_global(params?: CallParams<StateArgs['obj']["set_global(uint64,uint64,string,byte[4])void"] | StateArgs['tuple']["set_global(uint64,uint64,string,byte[4])void"]>): StateComposer<[...TReturns, StateReturns["set_global(uint64,uint64,string,byte[4])void"] | undefined]>
 
   /**
    * Calls the set_local(uint64,uint64,string,byte[4])void ABI method.
@@ -2491,7 +2491,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  set_local(params?: CallParams<StateArgs['obj']['set_local(uint64,uint64,string,byte[4])void'] | StateArgs['tuple']['set_local(uint64,uint64,string,byte[4])void']>): StateComposer<[...TReturns, StateReturns['set_local(uint64,uint64,string,byte[4])void'] | undefined]>
+  set_local(params?: CallParams<StateArgs['obj']["set_local(uint64,uint64,string,byte[4])void"] | StateArgs['tuple']["set_local(uint64,uint64,string,byte[4])void"]>): StateComposer<[...TReturns, StateReturns["set_local(uint64,uint64,string,byte[4])void"] | undefined]>
 
   /**
    * Calls the set_box(byte[4],string)void ABI method.
@@ -2500,7 +2500,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  set_box(params?: CallParams<StateArgs['obj']['set_box(byte[4],string)void'] | StateArgs['tuple']['set_box(byte[4],string)void']>): StateComposer<[...TReturns, StateReturns['set_box(byte[4],string)void'] | undefined]>
+  set_box(params?: CallParams<StateArgs['obj']["set_box(byte[4],string)void"] | StateArgs['tuple']["set_box(byte[4],string)void"]>): StateComposer<[...TReturns, StateReturns["set_box(byte[4],string)void"] | undefined]>
 
   /**
    * Gets available update methods
@@ -2520,7 +2520,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
      * @param params Any additional parameters for the call
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
-    update_abi(params?: CallParams<StateArgs['obj']['update_abi(string)string'] | StateArgs['tuple']['update_abi(string)string']>): StateComposer<[...TReturns, StateReturns['update_abi(string)string'] | undefined]>
+    update_abi(params?: CallParams<StateArgs['obj']["update_abi(string)string"] | StateArgs['tuple']["update_abi(string)string"]>): StateComposer<[...TReturns, StateReturns["update_abi(string)string"] | undefined]>
   }
 
   /**
@@ -2541,7 +2541,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
      * @param params Any additional parameters for the call
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
-    delete_abi(params?: CallParams<StateArgs['obj']['delete_abi(string)string'] | StateArgs['tuple']['delete_abi(string)string']>): StateComposer<[...TReturns, StateReturns['delete_abi(string)string'] | undefined]>
+    delete_abi(params?: CallParams<StateArgs['obj']["delete_abi(string)string"] | StateArgs['tuple']["delete_abi(string)string"]>): StateComposer<[...TReturns, StateReturns["delete_abi(string)string"] | undefined]>
   }
 
   /**
@@ -2555,7 +2555,7 @@ export type StateComposer<TReturns extends [...any[]] = []> = {
      * @param params Any additional parameters for the call
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
-    opt_in(params?: CallParams<StateArgs['obj']['opt_in()void'] | StateArgs['tuple']['opt_in()void']>): StateComposer<[...TReturns, StateReturns['opt_in()void'] | undefined]>
+    opt_in(params?: CallParams<StateArgs['obj']["opt_in()void"] | StateArgs['tuple']["opt_in()void"]>): StateComposer<[...TReturns, StateReturns["opt_in()void"] | undefined]>
   }
 
   /**

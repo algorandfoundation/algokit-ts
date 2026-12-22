@@ -212,7 +212,7 @@ export type ZeroCouponBondArgs = {
    * The object representation of the arguments for each method
    */
   obj: {
-    'asset_transfer(address,address,uint64)uint64': {
+    "asset_transfer(address,address,uint64)uint64": {
       /**
        * Sender Account Holding Address
        */
@@ -226,7 +226,7 @@ export type ZeroCouponBondArgs = {
        */
       units: bigint | number
     }
-    'pay_principal(address,byte[])(uint64,uint64,byte[])': {
+    "pay_principal(address,byte[])(uint64,uint64,byte[])": {
       /**
        * Account Holding Address
        */
@@ -236,7 +236,7 @@ export type ZeroCouponBondArgs = {
        */
       payment_info: Uint8Array
     }
-    'get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))': {
+    "get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))": {
       /**
        * Account Holding Address
        */
@@ -246,13 +246,13 @@ export type ZeroCouponBondArgs = {
        */
       units: bigint | number
     }
-    'get_payment_amount(address)(uint64,uint64)': {
+    "get_payment_amount(address)(uint64,uint64)": {
       /**
        * Account Holding Address
        */
       holding_address: string
     }
-    'asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void': {
+    "asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void": {
       /**
        * D-ASA Arranger Address
        */
@@ -262,7 +262,7 @@ export type ZeroCouponBondArgs = {
        */
       metadata: AssetMetadata
     }
-    'asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void': {
+    "asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void": {
       /**
        * Denomination asset identifier
        */
@@ -300,13 +300,13 @@ export type ZeroCouponBondArgs = {
        */
       time_periods: [bigint | number, bigint | number][]
     }
-    'set_secondary_time_events(uint64[])(uint64,uint64)': {
+    "set_secondary_time_events(uint64[])(uint64,uint64)": {
       /**
        * Secondary market time events (strictly ascending order)
        */
       secondary_market_time_events: bigint[] | number[]
     }
-    'assign_role(address,uint8,byte[])uint64': {
+    "assign_role(address,uint8,byte[])uint64": {
       /**
        * Account Role Address
        */
@@ -320,7 +320,7 @@ export type ZeroCouponBondArgs = {
        */
       config: Uint8Array
     }
-    'revoke_role(address,uint8)uint64': {
+    "revoke_role(address,uint8)uint64": {
       /**
        * Account Role Address
        */
@@ -330,7 +330,7 @@ export type ZeroCouponBondArgs = {
        */
       role: bigint | number
     }
-    'open_account(address,address)uint64': {
+    "open_account(address,address)uint64": {
       /**
        * Account Holding Address
        */
@@ -340,13 +340,13 @@ export type ZeroCouponBondArgs = {
        */
       payment_address: string
     }
-    'close_account(address)(uint64,uint64)': {
+    "close_account(address)(uint64,uint64)": {
       /**
        * Account Holding Address
        */
       holding_address: string
     }
-    'primary_distribution(address,uint64)uint64': {
+    "primary_distribution(address,uint64)uint64": {
       /**
        * Account Holding Address
        */
@@ -356,13 +356,13 @@ export type ZeroCouponBondArgs = {
        */
       units: bigint | number
     }
-    'set_asset_suspension(bool)uint64': {
+    "set_asset_suspension(bool)uint64": {
       /**
        * Suspension status
        */
       suspended: boolean
     }
-    'set_account_suspension(address,bool)uint64': {
+    "set_account_suspension(address,bool)uint64": {
       /**
        * Account Holding Address
        */
@@ -372,47 +372,47 @@ export type ZeroCouponBondArgs = {
        */
       suspended: boolean
     }
-    'set_default_status(bool)void': {
+    "set_default_status(bool)void": {
       /**
        * Default status
        */
       defaulted: boolean
     }
-    'get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)': Record<string, never>
-    'get_account_info(address)(address,uint64,uint64,uint64,bool)': {
+    "get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)": Record<string, never>
+    "get_account_info(address)(address,uint64,uint64,uint64,bool)": {
       /**
        * Account Holding Address
        */
       holding_address: string
     }
-    'get_time_events()uint64[]': Record<string, never>
-    'get_secondary_market_schedule()uint64[]': Record<string, never>
-    'get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)': Record<string, never>
+    "get_time_events()uint64[]": Record<string, never>
+    "get_secondary_market_schedule()uint64[]": Record<string, never>
+    "get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)": Record<string, never>
   }
   /**
    * The tuple representation of the arguments for each method
    */
   tuple: {
-    'asset_transfer(address,address,uint64)uint64': [sender_holding_address: string, receiver_holding_address: string, units: bigint | number]
-    'pay_principal(address,byte[])(uint64,uint64,byte[])': [holding_address: string, payment_info: Uint8Array]
-    'get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))': [holding_address: string, units: bigint | number]
-    'get_payment_amount(address)(uint64,uint64)': [holding_address: string]
-    'asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void': [arranger: string, metadata: AssetMetadata]
-    'asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void': [denomination_asset_id: bigint | number, settlement_asset_id: bigint | number, principal: bigint | number, minimum_denomination: bigint | number, day_count_convention: bigint | number, interest_rate: bigint | number, coupon_rates: bigint[] | number[], time_events: bigint[] | number[], time_periods: [bigint | number, bigint | number][]]
-    'set_secondary_time_events(uint64[])(uint64,uint64)': [secondary_market_time_events: bigint[] | number[]]
-    'assign_role(address,uint8,byte[])uint64': [role_address: string, role: bigint | number, config: Uint8Array]
-    'revoke_role(address,uint8)uint64': [role_address: string, role: bigint | number]
-    'open_account(address,address)uint64': [holding_address: string, payment_address: string]
-    'close_account(address)(uint64,uint64)': [holding_address: string]
-    'primary_distribution(address,uint64)uint64': [holding_address: string, units: bigint | number]
-    'set_asset_suspension(bool)uint64': [suspended: boolean]
-    'set_account_suspension(address,bool)uint64': [holding_address: string, suspended: boolean]
-    'set_default_status(bool)void': [defaulted: boolean]
-    'get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)': []
-    'get_account_info(address)(address,uint64,uint64,uint64,bool)': [holding_address: string]
-    'get_time_events()uint64[]': []
-    'get_secondary_market_schedule()uint64[]': []
-    'get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)': []
+    "asset_transfer(address,address,uint64)uint64": [sender_holding_address: string, receiver_holding_address: string, units: bigint | number]
+    "pay_principal(address,byte[])(uint64,uint64,byte[])": [holding_address: string, payment_info: Uint8Array]
+    "get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))": [holding_address: string, units: bigint | number]
+    "get_payment_amount(address)(uint64,uint64)": [holding_address: string]
+    "asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void": [arranger: string, metadata: AssetMetadata]
+    "asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void": [denomination_asset_id: bigint | number, settlement_asset_id: bigint | number, principal: bigint | number, minimum_denomination: bigint | number, day_count_convention: bigint | number, interest_rate: bigint | number, coupon_rates: bigint[] | number[], time_events: bigint[] | number[], time_periods: [bigint | number, bigint | number][]]
+    "set_secondary_time_events(uint64[])(uint64,uint64)": [secondary_market_time_events: bigint[] | number[]]
+    "assign_role(address,uint8,byte[])uint64": [role_address: string, role: bigint | number, config: Uint8Array]
+    "revoke_role(address,uint8)uint64": [role_address: string, role: bigint | number]
+    "open_account(address,address)uint64": [holding_address: string, payment_address: string]
+    "close_account(address)(uint64,uint64)": [holding_address: string]
+    "primary_distribution(address,uint64)uint64": [holding_address: string, units: bigint | number]
+    "set_asset_suspension(bool)uint64": [suspended: boolean]
+    "set_account_suspension(address,bool)uint64": [holding_address: string, suspended: boolean]
+    "set_default_status(bool)void": [defaulted: boolean]
+    "get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)": []
+    "get_account_info(address)(address,uint64,uint64,uint64,bool)": [holding_address: string]
+    "get_time_events()uint64[]": []
+    "get_secondary_market_schedule()uint64[]": []
+    "get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)": []
   }
 }
 
@@ -420,26 +420,26 @@ export type ZeroCouponBondArgs = {
  * The return type for each method
  */
 export type ZeroCouponBondReturns = {
-  'asset_transfer(address,address,uint64)uint64': bigint
-  'pay_principal(address,byte[])(uint64,uint64,byte[])': PaymentResult
-  'get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))': CurrentUnitsValue
-  'get_payment_amount(address)(uint64,uint64)': PaymentAmounts
-  'asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void': void
-  'asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void': void
-  'set_secondary_time_events(uint64[])(uint64,uint64)': SecondaryMarketSchedule
-  'assign_role(address,uint8,byte[])uint64': bigint
-  'revoke_role(address,uint8)uint64': bigint
-  'open_account(address,address)uint64': bigint
-  'close_account(address)(uint64,uint64)': [bigint, bigint]
-  'primary_distribution(address,uint64)uint64': bigint
-  'set_asset_suspension(bool)uint64': bigint
-  'set_account_suspension(address,bool)uint64': bigint
-  'set_default_status(bool)void': void
-  'get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)': AssetInfo
-  'get_account_info(address)(address,uint64,uint64,uint64,bool)': AccountInfo
-  'get_time_events()uint64[]': bigint[]
-  'get_secondary_market_schedule()uint64[]': bigint[]
-  'get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)': AssetMetadata
+  "asset_transfer(address,address,uint64)uint64": bigint
+  "pay_principal(address,byte[])(uint64,uint64,byte[])": PaymentResult
+  "get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))": CurrentUnitsValue
+  "get_payment_amount(address)(uint64,uint64)": PaymentAmounts
+  "asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void": void
+  "asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void": void
+  "set_secondary_time_events(uint64[])(uint64,uint64)": SecondaryMarketSchedule
+  "assign_role(address,uint8,byte[])uint64": bigint
+  "revoke_role(address,uint8)uint64": bigint
+  "open_account(address,address)uint64": bigint
+  "close_account(address)(uint64,uint64)": [bigint, bigint]
+  "primary_distribution(address,uint64)uint64": bigint
+  "set_asset_suspension(bool)uint64": bigint
+  "set_account_suspension(address,bool)uint64": bigint
+  "set_default_status(bool)void": void
+  "get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)": AssetInfo
+  "get_account_info(address)(address,uint64,uint64,uint64,bool)": AccountInfo
+  "get_time_events()uint64[]": bigint[]
+  "get_secondary_market_schedule()uint64[]": bigint[]
+  "get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)": AssetMetadata
 }
 
 /**
@@ -450,156 +450,156 @@ export type ZeroCouponBondTypes = {
    * Maps method signatures / names to their argument and return types.
    */
   methods:
-    & Record<'asset_transfer(address,address,uint64)uint64' | 'asset_transfer', {
-      argsObj: ZeroCouponBondArgs['obj']['asset_transfer(address,address,uint64)uint64']
-      argsTuple: ZeroCouponBondArgs['tuple']['asset_transfer(address,address,uint64)uint64']
+    & Record<"asset_transfer(address,address,uint64)uint64" | "asset_transfer", {
+      argsObj: ZeroCouponBondArgs['obj']["asset_transfer(address,address,uint64)uint64"]
+      argsTuple: ZeroCouponBondArgs['tuple']["asset_transfer(address,address,uint64)uint64"]
       /**
        * Transferred actualized value in denomination asset
        */
-      returns: ZeroCouponBondReturns['asset_transfer(address,address,uint64)uint64']
+      returns: ZeroCouponBondReturns["asset_transfer(address,address,uint64)uint64"]
     }>
-    & Record<'pay_principal(address,byte[])(uint64,uint64,byte[])' | 'pay_principal', {
-      argsObj: ZeroCouponBondArgs['obj']['pay_principal(address,byte[])(uint64,uint64,byte[])']
-      argsTuple: ZeroCouponBondArgs['tuple']['pay_principal(address,byte[])(uint64,uint64,byte[])']
+    & Record<"pay_principal(address,byte[])(uint64,uint64,byte[])" | "pay_principal", {
+      argsObj: ZeroCouponBondArgs['obj']["pay_principal(address,byte[])(uint64,uint64,byte[])"]
+      argsTuple: ZeroCouponBondArgs['tuple']["pay_principal(address,byte[])(uint64,uint64,byte[])"]
       /**
        * Paid amount in denomination asset, Payment timestamp, Payment context
        */
-      returns: ZeroCouponBondReturns['pay_principal(address,byte[])(uint64,uint64,byte[])']
+      returns: ZeroCouponBondReturns["pay_principal(address,byte[])(uint64,uint64,byte[])"]
     }>
-    & Record<'get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))' | 'get_account_units_current_value', {
-      argsObj: ZeroCouponBondArgs['obj']['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))']
-      argsTuple: ZeroCouponBondArgs['tuple']['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))']
+    & Record<"get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))" | "get_account_units_current_value", {
+      argsObj: ZeroCouponBondArgs['obj']["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"]
+      argsTuple: ZeroCouponBondArgs['tuple']["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"]
       /**
        * Units current value in denomination asset, Accrued interest in denomination asset
        */
-      returns: ZeroCouponBondReturns['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))']
+      returns: ZeroCouponBondReturns["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"]
     }>
-    & Record<'get_payment_amount(address)(uint64,uint64)' | 'get_payment_amount', {
-      argsObj: ZeroCouponBondArgs['obj']['get_payment_amount(address)(uint64,uint64)']
-      argsTuple: ZeroCouponBondArgs['tuple']['get_payment_amount(address)(uint64,uint64)']
+    & Record<"get_payment_amount(address)(uint64,uint64)" | "get_payment_amount", {
+      argsObj: ZeroCouponBondArgs['obj']["get_payment_amount(address)(uint64,uint64)"]
+      argsTuple: ZeroCouponBondArgs['tuple']["get_payment_amount(address)(uint64,uint64)"]
       /**
        * Interest amount in denomination asset, Principal amount in denomination asset
        */
-      returns: ZeroCouponBondReturns['get_payment_amount(address)(uint64,uint64)']
+      returns: ZeroCouponBondReturns["get_payment_amount(address)(uint64,uint64)"]
     }>
-    & Record<'asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void' | 'asset_create', {
-      argsObj: ZeroCouponBondArgs['obj']['asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void']
-      argsTuple: ZeroCouponBondArgs['tuple']['asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void']
-      returns: ZeroCouponBondReturns['asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void']
+    & Record<"asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void" | "asset_create", {
+      argsObj: ZeroCouponBondArgs['obj']["asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void"]
+      argsTuple: ZeroCouponBondArgs['tuple']["asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void"]
+      returns: ZeroCouponBondReturns["asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void"]
     }>
-    & Record<'asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void' | 'asset_config', {
-      argsObj: ZeroCouponBondArgs['obj']['asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void']
-      argsTuple: ZeroCouponBondArgs['tuple']['asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void']
-      returns: ZeroCouponBondReturns['asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void']
+    & Record<"asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void" | "asset_config", {
+      argsObj: ZeroCouponBondArgs['obj']["asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void"]
+      argsTuple: ZeroCouponBondArgs['tuple']["asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void"]
+      returns: ZeroCouponBondReturns["asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void"]
     }>
-    & Record<'set_secondary_time_events(uint64[])(uint64,uint64)' | 'set_secondary_time_events', {
-      argsObj: ZeroCouponBondArgs['obj']['set_secondary_time_events(uint64[])(uint64,uint64)']
-      argsTuple: ZeroCouponBondArgs['tuple']['set_secondary_time_events(uint64[])(uint64,uint64)']
+    & Record<"set_secondary_time_events(uint64[])(uint64,uint64)" | "set_secondary_time_events", {
+      argsObj: ZeroCouponBondArgs['obj']["set_secondary_time_events(uint64[])(uint64,uint64)"]
+      argsTuple: ZeroCouponBondArgs['tuple']["set_secondary_time_events(uint64[])(uint64,uint64)"]
       /**
        * Secondary Market Opening Date, Secondary Market Closure Date
        */
-      returns: ZeroCouponBondReturns['set_secondary_time_events(uint64[])(uint64,uint64)']
+      returns: ZeroCouponBondReturns["set_secondary_time_events(uint64[])(uint64,uint64)"]
     }>
-    & Record<'assign_role(address,uint8,byte[])uint64' | 'assign_role', {
-      argsObj: ZeroCouponBondArgs['obj']['assign_role(address,uint8,byte[])uint64']
-      argsTuple: ZeroCouponBondArgs['tuple']['assign_role(address,uint8,byte[])uint64']
+    & Record<"assign_role(address,uint8,byte[])uint64" | "assign_role", {
+      argsObj: ZeroCouponBondArgs['obj']["assign_role(address,uint8,byte[])uint64"]
+      argsTuple: ZeroCouponBondArgs['tuple']["assign_role(address,uint8,byte[])uint64"]
       /**
        * Timestamp of the role assignment
        */
-      returns: ZeroCouponBondReturns['assign_role(address,uint8,byte[])uint64']
+      returns: ZeroCouponBondReturns["assign_role(address,uint8,byte[])uint64"]
     }>
-    & Record<'revoke_role(address,uint8)uint64' | 'revoke_role', {
-      argsObj: ZeroCouponBondArgs['obj']['revoke_role(address,uint8)uint64']
-      argsTuple: ZeroCouponBondArgs['tuple']['revoke_role(address,uint8)uint64']
+    & Record<"revoke_role(address,uint8)uint64" | "revoke_role", {
+      argsObj: ZeroCouponBondArgs['obj']["revoke_role(address,uint8)uint64"]
+      argsTuple: ZeroCouponBondArgs['tuple']["revoke_role(address,uint8)uint64"]
       /**
        * Timestamp of the role revocation
        */
-      returns: ZeroCouponBondReturns['revoke_role(address,uint8)uint64']
+      returns: ZeroCouponBondReturns["revoke_role(address,uint8)uint64"]
     }>
-    & Record<'open_account(address,address)uint64' | 'open_account', {
-      argsObj: ZeroCouponBondArgs['obj']['open_account(address,address)uint64']
-      argsTuple: ZeroCouponBondArgs['tuple']['open_account(address,address)uint64']
+    & Record<"open_account(address,address)uint64" | "open_account", {
+      argsObj: ZeroCouponBondArgs['obj']["open_account(address,address)uint64"]
+      argsTuple: ZeroCouponBondArgs['tuple']["open_account(address,address)uint64"]
       /**
        * Timestamp of the account opening
        */
-      returns: ZeroCouponBondReturns['open_account(address,address)uint64']
+      returns: ZeroCouponBondReturns["open_account(address,address)uint64"]
     }>
-    & Record<'close_account(address)(uint64,uint64)' | 'close_account', {
-      argsObj: ZeroCouponBondArgs['obj']['close_account(address)(uint64,uint64)']
-      argsTuple: ZeroCouponBondArgs['tuple']['close_account(address)(uint64,uint64)']
+    & Record<"close_account(address)(uint64,uint64)" | "close_account", {
+      argsObj: ZeroCouponBondArgs['obj']["close_account(address)(uint64,uint64)"]
+      argsTuple: ZeroCouponBondArgs['tuple']["close_account(address)(uint64,uint64)"]
       /**
        * Closed units, Timestamp of the account closing
        */
-      returns: ZeroCouponBondReturns['close_account(address)(uint64,uint64)']
+      returns: ZeroCouponBondReturns["close_account(address)(uint64,uint64)"]
     }>
-    & Record<'primary_distribution(address,uint64)uint64' | 'primary_distribution', {
-      argsObj: ZeroCouponBondArgs['obj']['primary_distribution(address,uint64)uint64']
-      argsTuple: ZeroCouponBondArgs['tuple']['primary_distribution(address,uint64)uint64']
+    & Record<"primary_distribution(address,uint64)uint64" | "primary_distribution", {
+      argsObj: ZeroCouponBondArgs['obj']["primary_distribution(address,uint64)uint64"]
+      argsTuple: ZeroCouponBondArgs['tuple']["primary_distribution(address,uint64)uint64"]
       /**
        * Remaining D-ASA units to be distributed
        */
-      returns: ZeroCouponBondReturns['primary_distribution(address,uint64)uint64']
+      returns: ZeroCouponBondReturns["primary_distribution(address,uint64)uint64"]
     }>
-    & Record<'set_asset_suspension(bool)uint64' | 'set_asset_suspension', {
-      argsObj: ZeroCouponBondArgs['obj']['set_asset_suspension(bool)uint64']
-      argsTuple: ZeroCouponBondArgs['tuple']['set_asset_suspension(bool)uint64']
+    & Record<"set_asset_suspension(bool)uint64" | "set_asset_suspension", {
+      argsObj: ZeroCouponBondArgs['obj']["set_asset_suspension(bool)uint64"]
+      argsTuple: ZeroCouponBondArgs['tuple']["set_asset_suspension(bool)uint64"]
       /**
        * Timestamp of the set asset suspension status
        */
-      returns: ZeroCouponBondReturns['set_asset_suspension(bool)uint64']
+      returns: ZeroCouponBondReturns["set_asset_suspension(bool)uint64"]
     }>
-    & Record<'set_account_suspension(address,bool)uint64' | 'set_account_suspension', {
-      argsObj: ZeroCouponBondArgs['obj']['set_account_suspension(address,bool)uint64']
-      argsTuple: ZeroCouponBondArgs['tuple']['set_account_suspension(address,bool)uint64']
+    & Record<"set_account_suspension(address,bool)uint64" | "set_account_suspension", {
+      argsObj: ZeroCouponBondArgs['obj']["set_account_suspension(address,bool)uint64"]
+      argsTuple: ZeroCouponBondArgs['tuple']["set_account_suspension(address,bool)uint64"]
       /**
        * Timestamp of the set account suspension status
        */
-      returns: ZeroCouponBondReturns['set_account_suspension(address,bool)uint64']
+      returns: ZeroCouponBondReturns["set_account_suspension(address,bool)uint64"]
     }>
-    & Record<'set_default_status(bool)void' | 'set_default_status', {
-      argsObj: ZeroCouponBondArgs['obj']['set_default_status(bool)void']
-      argsTuple: ZeroCouponBondArgs['tuple']['set_default_status(bool)void']
-      returns: ZeroCouponBondReturns['set_default_status(bool)void']
+    & Record<"set_default_status(bool)void" | "set_default_status", {
+      argsObj: ZeroCouponBondArgs['obj']["set_default_status(bool)void"]
+      argsTuple: ZeroCouponBondArgs['tuple']["set_default_status(bool)void"]
+      returns: ZeroCouponBondReturns["set_default_status(bool)void"]
     }>
-    & Record<'get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)' | 'get_asset_info', {
-      argsObj: ZeroCouponBondArgs['obj']['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)']
-      argsTuple: ZeroCouponBondArgs['tuple']['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)']
+    & Record<"get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)" | "get_asset_info", {
+      argsObj: ZeroCouponBondArgs['obj']["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"]
+      argsTuple: ZeroCouponBondArgs['tuple']["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"]
       /**
        * Denomination asset ID, Settlement asset ID, Outstanding principal, Unit nominal value, Day-count convention, Interest rate, Total supply, Circulating supply, Primary distribution opening date, Primary distribution closure date, Issuance date, Maturity date, Suspended, Performance
        */
-      returns: ZeroCouponBondReturns['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)']
+      returns: ZeroCouponBondReturns["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"]
     }>
-    & Record<'get_account_info(address)(address,uint64,uint64,uint64,bool)' | 'get_account_info', {
-      argsObj: ZeroCouponBondArgs['obj']['get_account_info(address)(address,uint64,uint64,uint64,bool)']
-      argsTuple: ZeroCouponBondArgs['tuple']['get_account_info(address)(address,uint64,uint64,uint64,bool)']
+    & Record<"get_account_info(address)(address,uint64,uint64,uint64,bool)" | "get_account_info", {
+      argsObj: ZeroCouponBondArgs['obj']["get_account_info(address)(address,uint64,uint64,uint64,bool)"]
+      argsTuple: ZeroCouponBondArgs['tuple']["get_account_info(address)(address,uint64,uint64,uint64,bool)"]
       /**
        * Payment Address, D-ASA units, Unit nominal value in denomination asset, Paid coupons, Suspended
        */
-      returns: ZeroCouponBondReturns['get_account_info(address)(address,uint64,uint64,uint64,bool)']
+      returns: ZeroCouponBondReturns["get_account_info(address)(address,uint64,uint64,uint64,bool)"]
     }>
-    & Record<'get_time_events()uint64[]' | 'get_time_events', {
-      argsObj: ZeroCouponBondArgs['obj']['get_time_events()uint64[]']
-      argsTuple: ZeroCouponBondArgs['tuple']['get_time_events()uint64[]']
+    & Record<"get_time_events()uint64[]" | "get_time_events", {
+      argsObj: ZeroCouponBondArgs['obj']["get_time_events()uint64[]"]
+      argsTuple: ZeroCouponBondArgs['tuple']["get_time_events()uint64[]"]
       /**
        * Time events
        */
-      returns: ZeroCouponBondReturns['get_time_events()uint64[]']
+      returns: ZeroCouponBondReturns["get_time_events()uint64[]"]
     }>
-    & Record<'get_secondary_market_schedule()uint64[]' | 'get_secondary_market_schedule', {
-      argsObj: ZeroCouponBondArgs['obj']['get_secondary_market_schedule()uint64[]']
-      argsTuple: ZeroCouponBondArgs['tuple']['get_secondary_market_schedule()uint64[]']
+    & Record<"get_secondary_market_schedule()uint64[]" | "get_secondary_market_schedule", {
+      argsObj: ZeroCouponBondArgs['obj']["get_secondary_market_schedule()uint64[]"]
+      argsTuple: ZeroCouponBondArgs['tuple']["get_secondary_market_schedule()uint64[]"]
       /**
        * Secondary market schedule
        */
-      returns: ZeroCouponBondReturns['get_secondary_market_schedule()uint64[]']
+      returns: ZeroCouponBondReturns["get_secondary_market_schedule()uint64[]"]
     }>
-    & Record<'get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)' | 'get_asset_metadata', {
-      argsObj: ZeroCouponBondArgs['obj']['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)']
-      argsTuple: ZeroCouponBondArgs['tuple']['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)']
+    & Record<"get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)" | "get_asset_metadata", {
+      argsObj: ZeroCouponBondArgs['obj']["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"]
+      argsTuple: ZeroCouponBondArgs['tuple']["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"]
       /**
        * Contract type, Calendar, Business day convention, End of month convention, Early repayment effect, Early repayment penalty type, Prospectus hash, Prospectus URL
        */
-      returns: ZeroCouponBondReturns['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)']
+      returns: ZeroCouponBondReturns["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"]
     }>
   /**
    * Defines the shape of the state of the application.
@@ -689,8 +689,8 @@ export type BoxKeysState = ZeroCouponBondTypes['state']['box']['keys']
  * Defines supported create method params for this smart contract
  */
 export type ZeroCouponBondCreateCallParams =
-  | Expand<CallParams<ZeroCouponBondArgs['obj']['asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void'] | ZeroCouponBondArgs['tuple']['asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void']> & {method: 'asset_create'} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
-  | Expand<CallParams<ZeroCouponBondArgs['obj']['asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void'] | ZeroCouponBondArgs['tuple']['asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void']> & {method: 'asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void'} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
+  | Expand<CallParams<ZeroCouponBondArgs['obj']["asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void"] | ZeroCouponBondArgs['tuple']["asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void"]> & {method: "asset_create"} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
+  | Expand<CallParams<ZeroCouponBondArgs['obj']["asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void"] | ZeroCouponBondArgs['tuple']["asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void"]> & {method: "asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void"} & {onComplete?: OnApplicationComplete.NoOpOC} & CreateSchema>
 /**
  * Defines supported update method params for this smart contract
  */
@@ -722,8 +722,8 @@ export abstract class ZeroCouponBondParamsFactory {
     return {
       _resolveByMethod<TParams extends ZeroCouponBondCreateCallParams & {method: string}>(params: TParams) {
         switch(params.method) {
-          case 'asset_create':
-          case 'asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void':
+          case "asset_create":
+          case "asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void":
             return ZeroCouponBondParamsFactory.create.asset_create(params)
         }
         throw new Error(`Unknown ' + verb + ' method`)
@@ -735,10 +735,10 @@ export abstract class ZeroCouponBondParamsFactory {
        * @param params Parameters for the call
        * @returns An `AppClientMethodCallParams` object for the call
        */
-      asset_create(params: CallParams<ZeroCouponBondArgs['obj']['asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void'] | ZeroCouponBondArgs['tuple']['asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void']> & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC}): AppClientMethodCallParams & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC} {
+      asset_create(params: CallParams<ZeroCouponBondArgs['obj']["asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void"] | ZeroCouponBondArgs['tuple']["asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void"]> & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC}): AppClientMethodCallParams & AppClientCompilationParams & {onComplete?: OnApplicationComplete.NoOpOC} {
         return {
           ...params,
-          method: 'asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void' as const,
+          method: "asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void" as const,
           args: Array.isArray(params.args) ? params.args : [params.args.arranger, params.args.metadata],
         }
       },
@@ -753,10 +753,10 @@ export abstract class ZeroCouponBondParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static asset_transfer(params: CallParams<ZeroCouponBondArgs['obj']['asset_transfer(address,address,uint64)uint64'] | ZeroCouponBondArgs['tuple']['asset_transfer(address,address,uint64)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static asset_transfer(params: CallParams<ZeroCouponBondArgs['obj']["asset_transfer(address,address,uint64)uint64"] | ZeroCouponBondArgs['tuple']["asset_transfer(address,address,uint64)uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'asset_transfer(address,address,uint64)uint64' as const,
+      method: "asset_transfer(address,address,uint64)uint64" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.sender_holding_address, params.args.receiver_holding_address, params.args.units],
     }
   }
@@ -768,10 +768,10 @@ export abstract class ZeroCouponBondParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static pay_principal(params: CallParams<ZeroCouponBondArgs['obj']['pay_principal(address,byte[])(uint64,uint64,byte[])'] | ZeroCouponBondArgs['tuple']['pay_principal(address,byte[])(uint64,uint64,byte[])']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static pay_principal(params: CallParams<ZeroCouponBondArgs['obj']["pay_principal(address,byte[])(uint64,uint64,byte[])"] | ZeroCouponBondArgs['tuple']["pay_principal(address,byte[])(uint64,uint64,byte[])"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'pay_principal(address,byte[])(uint64,uint64,byte[])' as const,
+      method: "pay_principal(address,byte[])(uint64,uint64,byte[])" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.holding_address, params.args.payment_info],
     }
   }
@@ -783,10 +783,10 @@ export abstract class ZeroCouponBondParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static get_account_units_current_value(params: CallParams<ZeroCouponBondArgs['obj']['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))'] | ZeroCouponBondArgs['tuple']['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static get_account_units_current_value(params: CallParams<ZeroCouponBondArgs['obj']["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"] | ZeroCouponBondArgs['tuple']["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))' as const,
+      method: "get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.holding_address, params.args.units],
     }
   }
@@ -798,10 +798,10 @@ export abstract class ZeroCouponBondParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static get_payment_amount(params: CallParams<ZeroCouponBondArgs['obj']['get_payment_amount(address)(uint64,uint64)'] | ZeroCouponBondArgs['tuple']['get_payment_amount(address)(uint64,uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static get_payment_amount(params: CallParams<ZeroCouponBondArgs['obj']["get_payment_amount(address)(uint64,uint64)"] | ZeroCouponBondArgs['tuple']["get_payment_amount(address)(uint64,uint64)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'get_payment_amount(address)(uint64,uint64)' as const,
+      method: "get_payment_amount(address)(uint64,uint64)" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.holding_address],
     }
   }
@@ -813,10 +813,10 @@ export abstract class ZeroCouponBondParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static asset_config(params: CallParams<ZeroCouponBondArgs['obj']['asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void'] | ZeroCouponBondArgs['tuple']['asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static asset_config(params: CallParams<ZeroCouponBondArgs['obj']["asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void"] | ZeroCouponBondArgs['tuple']["asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void' as const,
+      method: "asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.denomination_asset_id, params.args.settlement_asset_id, params.args.principal, params.args.minimum_denomination, params.args.day_count_convention, params.args.interest_rate, params.args.coupon_rates, params.args.time_events, params.args.time_periods],
     }
   }
@@ -828,10 +828,10 @@ export abstract class ZeroCouponBondParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static set_secondary_time_events(params: CallParams<ZeroCouponBondArgs['obj']['set_secondary_time_events(uint64[])(uint64,uint64)'] | ZeroCouponBondArgs['tuple']['set_secondary_time_events(uint64[])(uint64,uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static set_secondary_time_events(params: CallParams<ZeroCouponBondArgs['obj']["set_secondary_time_events(uint64[])(uint64,uint64)"] | ZeroCouponBondArgs['tuple']["set_secondary_time_events(uint64[])(uint64,uint64)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'set_secondary_time_events(uint64[])(uint64,uint64)' as const,
+      method: "set_secondary_time_events(uint64[])(uint64,uint64)" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.secondary_market_time_events],
     }
   }
@@ -843,10 +843,10 @@ export abstract class ZeroCouponBondParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static assign_role(params: CallParams<ZeroCouponBondArgs['obj']['assign_role(address,uint8,byte[])uint64'] | ZeroCouponBondArgs['tuple']['assign_role(address,uint8,byte[])uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static assign_role(params: CallParams<ZeroCouponBondArgs['obj']["assign_role(address,uint8,byte[])uint64"] | ZeroCouponBondArgs['tuple']["assign_role(address,uint8,byte[])uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'assign_role(address,uint8,byte[])uint64' as const,
+      method: "assign_role(address,uint8,byte[])uint64" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.role_address, params.args.role, params.args.config],
     }
   }
@@ -858,10 +858,10 @@ export abstract class ZeroCouponBondParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static revoke_role(params: CallParams<ZeroCouponBondArgs['obj']['revoke_role(address,uint8)uint64'] | ZeroCouponBondArgs['tuple']['revoke_role(address,uint8)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static revoke_role(params: CallParams<ZeroCouponBondArgs['obj']["revoke_role(address,uint8)uint64"] | ZeroCouponBondArgs['tuple']["revoke_role(address,uint8)uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'revoke_role(address,uint8)uint64' as const,
+      method: "revoke_role(address,uint8)uint64" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.role_address, params.args.role],
     }
   }
@@ -873,10 +873,10 @@ export abstract class ZeroCouponBondParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static open_account(params: CallParams<ZeroCouponBondArgs['obj']['open_account(address,address)uint64'] | ZeroCouponBondArgs['tuple']['open_account(address,address)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static open_account(params: CallParams<ZeroCouponBondArgs['obj']["open_account(address,address)uint64"] | ZeroCouponBondArgs['tuple']["open_account(address,address)uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'open_account(address,address)uint64' as const,
+      method: "open_account(address,address)uint64" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.holding_address, params.args.payment_address],
     }
   }
@@ -888,10 +888,10 @@ export abstract class ZeroCouponBondParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static close_account(params: CallParams<ZeroCouponBondArgs['obj']['close_account(address)(uint64,uint64)'] | ZeroCouponBondArgs['tuple']['close_account(address)(uint64,uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static close_account(params: CallParams<ZeroCouponBondArgs['obj']["close_account(address)(uint64,uint64)"] | ZeroCouponBondArgs['tuple']["close_account(address)(uint64,uint64)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'close_account(address)(uint64,uint64)' as const,
+      method: "close_account(address)(uint64,uint64)" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.holding_address],
     }
   }
@@ -903,10 +903,10 @@ export abstract class ZeroCouponBondParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static primary_distribution(params: CallParams<ZeroCouponBondArgs['obj']['primary_distribution(address,uint64)uint64'] | ZeroCouponBondArgs['tuple']['primary_distribution(address,uint64)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static primary_distribution(params: CallParams<ZeroCouponBondArgs['obj']["primary_distribution(address,uint64)uint64"] | ZeroCouponBondArgs['tuple']["primary_distribution(address,uint64)uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'primary_distribution(address,uint64)uint64' as const,
+      method: "primary_distribution(address,uint64)uint64" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.holding_address, params.args.units],
     }
   }
@@ -918,10 +918,10 @@ export abstract class ZeroCouponBondParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static set_asset_suspension(params: CallParams<ZeroCouponBondArgs['obj']['set_asset_suspension(bool)uint64'] | ZeroCouponBondArgs['tuple']['set_asset_suspension(bool)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static set_asset_suspension(params: CallParams<ZeroCouponBondArgs['obj']["set_asset_suspension(bool)uint64"] | ZeroCouponBondArgs['tuple']["set_asset_suspension(bool)uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'set_asset_suspension(bool)uint64' as const,
+      method: "set_asset_suspension(bool)uint64" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.suspended],
     }
   }
@@ -933,10 +933,10 @@ export abstract class ZeroCouponBondParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static set_account_suspension(params: CallParams<ZeroCouponBondArgs['obj']['set_account_suspension(address,bool)uint64'] | ZeroCouponBondArgs['tuple']['set_account_suspension(address,bool)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static set_account_suspension(params: CallParams<ZeroCouponBondArgs['obj']["set_account_suspension(address,bool)uint64"] | ZeroCouponBondArgs['tuple']["set_account_suspension(address,bool)uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'set_account_suspension(address,bool)uint64' as const,
+      method: "set_account_suspension(address,bool)uint64" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.holding_address, params.args.suspended],
     }
   }
@@ -948,10 +948,10 @@ export abstract class ZeroCouponBondParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static set_default_status(params: CallParams<ZeroCouponBondArgs['obj']['set_default_status(bool)void'] | ZeroCouponBondArgs['tuple']['set_default_status(bool)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static set_default_status(params: CallParams<ZeroCouponBondArgs['obj']["set_default_status(bool)void"] | ZeroCouponBondArgs['tuple']["set_default_status(bool)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'set_default_status(bool)void' as const,
+      method: "set_default_status(bool)void" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.defaulted],
     }
   }
@@ -963,10 +963,10 @@ export abstract class ZeroCouponBondParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static get_asset_info(params: CallParams<ZeroCouponBondArgs['obj']['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)'] | ZeroCouponBondArgs['tuple']['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static get_asset_info(params: CallParams<ZeroCouponBondArgs['obj']["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"] | ZeroCouponBondArgs['tuple']["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)' as const,
+      method: "get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)" as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -978,10 +978,10 @@ export abstract class ZeroCouponBondParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static get_account_info(params: CallParams<ZeroCouponBondArgs['obj']['get_account_info(address)(address,uint64,uint64,uint64,bool)'] | ZeroCouponBondArgs['tuple']['get_account_info(address)(address,uint64,uint64,uint64,bool)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static get_account_info(params: CallParams<ZeroCouponBondArgs['obj']["get_account_info(address)(address,uint64,uint64,uint64,bool)"] | ZeroCouponBondArgs['tuple']["get_account_info(address)(address,uint64,uint64,uint64,bool)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'get_account_info(address)(address,uint64,uint64,uint64,bool)' as const,
+      method: "get_account_info(address)(address,uint64,uint64,uint64,bool)" as const,
       args: Array.isArray(params.args) ? params.args : [params.args.holding_address],
     }
   }
@@ -993,10 +993,10 @@ export abstract class ZeroCouponBondParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static get_time_events(params: CallParams<ZeroCouponBondArgs['obj']['get_time_events()uint64[]'] | ZeroCouponBondArgs['tuple']['get_time_events()uint64[]']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static get_time_events(params: CallParams<ZeroCouponBondArgs['obj']["get_time_events()uint64[]"] | ZeroCouponBondArgs['tuple']["get_time_events()uint64[]"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'get_time_events()uint64[]' as const,
+      method: "get_time_events()uint64[]" as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -1008,10 +1008,10 @@ export abstract class ZeroCouponBondParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static get_secondary_market_schedule(params: CallParams<ZeroCouponBondArgs['obj']['get_secondary_market_schedule()uint64[]'] | ZeroCouponBondArgs['tuple']['get_secondary_market_schedule()uint64[]']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static get_secondary_market_schedule(params: CallParams<ZeroCouponBondArgs['obj']["get_secondary_market_schedule()uint64[]"] | ZeroCouponBondArgs['tuple']["get_secondary_market_schedule()uint64[]"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'get_secondary_market_schedule()uint64[]' as const,
+      method: "get_secondary_market_schedule()uint64[]" as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -1023,10 +1023,10 @@ export abstract class ZeroCouponBondParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static get_asset_metadata(params: CallParams<ZeroCouponBondArgs['obj']['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)'] | ZeroCouponBondArgs['tuple']['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static get_asset_metadata(params: CallParams<ZeroCouponBondArgs['obj']["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"] | ZeroCouponBondArgs['tuple']["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: 'get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)' as const,
+      method: "get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)" as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -1125,7 +1125,7 @@ export class ZeroCouponBondFactory {
        * @param params The params for the smart contract call
        * @returns The create params
        */
-      asset_create: (params: CallParams<ZeroCouponBondArgs['obj']['asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void'] | ZeroCouponBondArgs['tuple']['asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void']> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+      asset_create: (params: CallParams<ZeroCouponBondArgs['obj']["asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void"] | ZeroCouponBondArgs['tuple']["asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void"]> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
         return this.appFactory.params.create(ZeroCouponBondParamsFactory.create.asset_create(params))
       },
     },
@@ -1163,7 +1163,7 @@ export class ZeroCouponBondFactory {
        * @param params The params for the smart contract call
        * @returns The create transaction
        */
-      asset_create: (params: CallParams<ZeroCouponBondArgs['obj']['asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void'] | ZeroCouponBondArgs['tuple']['asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void']> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+      asset_create: (params: CallParams<ZeroCouponBondArgs['obj']["asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void"] | ZeroCouponBondArgs['tuple']["asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void"]> & AppClientCompilationParams & CreateSchema & {onComplete?: OnApplicationComplete.NoOpOC}) => {
         return this.appFactory.createTransaction.create(ZeroCouponBondParamsFactory.create.asset_create(params))
       },
     },
@@ -1186,9 +1186,9 @@ export class ZeroCouponBondFactory {
        * @param params The params for the smart contract call
        * @returns The create result
        */
-      asset_create: async (params: CallParams<ZeroCouponBondArgs['obj']['asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void'] | ZeroCouponBondArgs['tuple']['asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void']> & AppClientCompilationParams & CreateSchema & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+      asset_create: async (params: CallParams<ZeroCouponBondArgs['obj']["asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void"] | ZeroCouponBondArgs['tuple']["asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void"]> & AppClientCompilationParams & CreateSchema & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
         const result = await this.appFactory.send.create(ZeroCouponBondParamsFactory.create.asset_create(params))
-        return { result: { ...result.result, return: result.result.return as unknown as (undefined | ZeroCouponBondReturns['asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void']) }, appClient: new ZeroCouponBondClient(result.appClient) }
+        return { result: { ...result.result, return: result.result.return as unknown as (undefined | ZeroCouponBondReturns["asset_create(address,(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string))void"]) }, appClient: new ZeroCouponBondClient(result.appClient) }
       },
     },
 
@@ -1315,7 +1315,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call params: Transferred actualized value in denomination asset
      */
-    asset_transfer: (params: CallParams<ZeroCouponBondArgs['obj']['asset_transfer(address,address,uint64)uint64'] | ZeroCouponBondArgs['tuple']['asset_transfer(address,address,uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    asset_transfer: (params: CallParams<ZeroCouponBondArgs['obj']["asset_transfer(address,address,uint64)uint64"] | ZeroCouponBondArgs['tuple']["asset_transfer(address,address,uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ZeroCouponBondParamsFactory.asset_transfer(params))
     },
 
@@ -1327,7 +1327,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call params: Paid amount in denomination asset, Payment timestamp, Payment context
      */
-    pay_principal: (params: CallParams<ZeroCouponBondArgs['obj']['pay_principal(address,byte[])(uint64,uint64,byte[])'] | ZeroCouponBondArgs['tuple']['pay_principal(address,byte[])(uint64,uint64,byte[])']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    pay_principal: (params: CallParams<ZeroCouponBondArgs['obj']["pay_principal(address,byte[])(uint64,uint64,byte[])"] | ZeroCouponBondArgs['tuple']["pay_principal(address,byte[])(uint64,uint64,byte[])"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ZeroCouponBondParamsFactory.pay_principal(params))
     },
 
@@ -1341,7 +1341,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call params: Units current value in denomination asset, Accrued interest in denomination asset
      */
-    get_account_units_current_value: (params: CallParams<ZeroCouponBondArgs['obj']['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))'] | ZeroCouponBondArgs['tuple']['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    get_account_units_current_value: (params: CallParams<ZeroCouponBondArgs['obj']["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"] | ZeroCouponBondArgs['tuple']["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ZeroCouponBondParamsFactory.get_account_units_current_value(params))
     },
 
@@ -1355,7 +1355,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call params: Interest amount in denomination asset, Principal amount in denomination asset
      */
-    get_payment_amount: (params: CallParams<ZeroCouponBondArgs['obj']['get_payment_amount(address)(uint64,uint64)'] | ZeroCouponBondArgs['tuple']['get_payment_amount(address)(uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    get_payment_amount: (params: CallParams<ZeroCouponBondArgs['obj']["get_payment_amount(address)(uint64,uint64)"] | ZeroCouponBondArgs['tuple']["get_payment_amount(address)(uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ZeroCouponBondParamsFactory.get_payment_amount(params))
     },
 
@@ -1367,7 +1367,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    asset_config: (params: CallParams<ZeroCouponBondArgs['obj']['asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void'] | ZeroCouponBondArgs['tuple']['asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    asset_config: (params: CallParams<ZeroCouponBondArgs['obj']["asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void"] | ZeroCouponBondArgs['tuple']["asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ZeroCouponBondParamsFactory.asset_config(params))
     },
 
@@ -1379,7 +1379,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call params: Secondary Market Opening Date, Secondary Market Closure Date
      */
-    set_secondary_time_events: (params: CallParams<ZeroCouponBondArgs['obj']['set_secondary_time_events(uint64[])(uint64,uint64)'] | ZeroCouponBondArgs['tuple']['set_secondary_time_events(uint64[])(uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_secondary_time_events: (params: CallParams<ZeroCouponBondArgs['obj']["set_secondary_time_events(uint64[])(uint64,uint64)"] | ZeroCouponBondArgs['tuple']["set_secondary_time_events(uint64[])(uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ZeroCouponBondParamsFactory.set_secondary_time_events(params))
     },
 
@@ -1391,7 +1391,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call params: Timestamp of the role assignment
      */
-    assign_role: (params: CallParams<ZeroCouponBondArgs['obj']['assign_role(address,uint8,byte[])uint64'] | ZeroCouponBondArgs['tuple']['assign_role(address,uint8,byte[])uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    assign_role: (params: CallParams<ZeroCouponBondArgs['obj']["assign_role(address,uint8,byte[])uint64"] | ZeroCouponBondArgs['tuple']["assign_role(address,uint8,byte[])uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ZeroCouponBondParamsFactory.assign_role(params))
     },
 
@@ -1403,7 +1403,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call params: Timestamp of the role revocation
      */
-    revoke_role: (params: CallParams<ZeroCouponBondArgs['obj']['revoke_role(address,uint8)uint64'] | ZeroCouponBondArgs['tuple']['revoke_role(address,uint8)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    revoke_role: (params: CallParams<ZeroCouponBondArgs['obj']["revoke_role(address,uint8)uint64"] | ZeroCouponBondArgs['tuple']["revoke_role(address,uint8)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ZeroCouponBondParamsFactory.revoke_role(params))
     },
 
@@ -1415,7 +1415,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call params: Timestamp of the account opening
      */
-    open_account: (params: CallParams<ZeroCouponBondArgs['obj']['open_account(address,address)uint64'] | ZeroCouponBondArgs['tuple']['open_account(address,address)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    open_account: (params: CallParams<ZeroCouponBondArgs['obj']["open_account(address,address)uint64"] | ZeroCouponBondArgs['tuple']["open_account(address,address)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ZeroCouponBondParamsFactory.open_account(params))
     },
 
@@ -1427,7 +1427,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call params: Closed units, Timestamp of the account closing
      */
-    close_account: (params: CallParams<ZeroCouponBondArgs['obj']['close_account(address)(uint64,uint64)'] | ZeroCouponBondArgs['tuple']['close_account(address)(uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    close_account: (params: CallParams<ZeroCouponBondArgs['obj']["close_account(address)(uint64,uint64)"] | ZeroCouponBondArgs['tuple']["close_account(address)(uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ZeroCouponBondParamsFactory.close_account(params))
     },
 
@@ -1439,7 +1439,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call params: Remaining D-ASA units to be distributed
      */
-    primary_distribution: (params: CallParams<ZeroCouponBondArgs['obj']['primary_distribution(address,uint64)uint64'] | ZeroCouponBondArgs['tuple']['primary_distribution(address,uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    primary_distribution: (params: CallParams<ZeroCouponBondArgs['obj']["primary_distribution(address,uint64)uint64"] | ZeroCouponBondArgs['tuple']["primary_distribution(address,uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ZeroCouponBondParamsFactory.primary_distribution(params))
     },
 
@@ -1451,7 +1451,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call params: Timestamp of the set asset suspension status
      */
-    set_asset_suspension: (params: CallParams<ZeroCouponBondArgs['obj']['set_asset_suspension(bool)uint64'] | ZeroCouponBondArgs['tuple']['set_asset_suspension(bool)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_asset_suspension: (params: CallParams<ZeroCouponBondArgs['obj']["set_asset_suspension(bool)uint64"] | ZeroCouponBondArgs['tuple']["set_asset_suspension(bool)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ZeroCouponBondParamsFactory.set_asset_suspension(params))
     },
 
@@ -1463,7 +1463,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call params: Timestamp of the set account suspension status
      */
-    set_account_suspension: (params: CallParams<ZeroCouponBondArgs['obj']['set_account_suspension(address,bool)uint64'] | ZeroCouponBondArgs['tuple']['set_account_suspension(address,bool)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_account_suspension: (params: CallParams<ZeroCouponBondArgs['obj']["set_account_suspension(address,bool)uint64"] | ZeroCouponBondArgs['tuple']["set_account_suspension(address,bool)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ZeroCouponBondParamsFactory.set_account_suspension(params))
     },
 
@@ -1475,7 +1475,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    set_default_status: (params: CallParams<ZeroCouponBondArgs['obj']['set_default_status(bool)void'] | ZeroCouponBondArgs['tuple']['set_default_status(bool)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_default_status: (params: CallParams<ZeroCouponBondArgs['obj']["set_default_status(bool)void"] | ZeroCouponBondArgs['tuple']["set_default_status(bool)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ZeroCouponBondParamsFactory.set_default_status(params))
     },
 
@@ -1489,7 +1489,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call params: Denomination asset ID, Settlement asset ID, Outstanding principal, Unit nominal value, Day-count convention, Interest rate, Total supply, Circulating supply, Primary distribution opening date, Primary distribution closure date, Issuance date, Maturity date, Suspended, Performance
      */
-    get_asset_info: (params: CallParams<ZeroCouponBondArgs['obj']['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)'] | ZeroCouponBondArgs['tuple']['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    get_asset_info: (params: CallParams<ZeroCouponBondArgs['obj']["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"] | ZeroCouponBondArgs['tuple']["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.params.call(ZeroCouponBondParamsFactory.get_asset_info(params))
     },
 
@@ -1503,7 +1503,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call params: Payment Address, D-ASA units, Unit nominal value in denomination asset, Paid coupons, Suspended
      */
-    get_account_info: (params: CallParams<ZeroCouponBondArgs['obj']['get_account_info(address)(address,uint64,uint64,uint64,bool)'] | ZeroCouponBondArgs['tuple']['get_account_info(address)(address,uint64,uint64,uint64,bool)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    get_account_info: (params: CallParams<ZeroCouponBondArgs['obj']["get_account_info(address)(address,uint64,uint64,uint64,bool)"] | ZeroCouponBondArgs['tuple']["get_account_info(address)(address,uint64,uint64,uint64,bool)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ZeroCouponBondParamsFactory.get_account_info(params))
     },
 
@@ -1517,7 +1517,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call params: Time events
      */
-    get_time_events: (params: CallParams<ZeroCouponBondArgs['obj']['get_time_events()uint64[]'] | ZeroCouponBondArgs['tuple']['get_time_events()uint64[]']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    get_time_events: (params: CallParams<ZeroCouponBondArgs['obj']["get_time_events()uint64[]"] | ZeroCouponBondArgs['tuple']["get_time_events()uint64[]"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.params.call(ZeroCouponBondParamsFactory.get_time_events(params))
     },
 
@@ -1531,7 +1531,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call params: Secondary market schedule
      */
-    get_secondary_market_schedule: (params: CallParams<ZeroCouponBondArgs['obj']['get_secondary_market_schedule()uint64[]'] | ZeroCouponBondArgs['tuple']['get_secondary_market_schedule()uint64[]']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    get_secondary_market_schedule: (params: CallParams<ZeroCouponBondArgs['obj']["get_secondary_market_schedule()uint64[]"] | ZeroCouponBondArgs['tuple']["get_secondary_market_schedule()uint64[]"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.params.call(ZeroCouponBondParamsFactory.get_secondary_market_schedule(params))
     },
 
@@ -1545,7 +1545,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call params: Contract type, Calendar, Business day convention, End of month convention, Early repayment effect, Early repayment penalty type, Prospectus hash, Prospectus URL
      */
-    get_asset_metadata: (params: CallParams<ZeroCouponBondArgs['obj']['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)'] | ZeroCouponBondArgs['tuple']['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    get_asset_metadata: (params: CallParams<ZeroCouponBondArgs['obj']["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"] | ZeroCouponBondArgs['tuple']["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.params.call(ZeroCouponBondParamsFactory.get_asset_metadata(params))
     },
 
@@ -1588,7 +1588,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: Transferred actualized value in denomination asset
      */
-    asset_transfer: (params: CallParams<ZeroCouponBondArgs['obj']['asset_transfer(address,address,uint64)uint64'] | ZeroCouponBondArgs['tuple']['asset_transfer(address,address,uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    asset_transfer: (params: CallParams<ZeroCouponBondArgs['obj']["asset_transfer(address,address,uint64)uint64"] | ZeroCouponBondArgs['tuple']["asset_transfer(address,address,uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ZeroCouponBondParamsFactory.asset_transfer(params))
     },
 
@@ -1600,7 +1600,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: Paid amount in denomination asset, Payment timestamp, Payment context
      */
-    pay_principal: (params: CallParams<ZeroCouponBondArgs['obj']['pay_principal(address,byte[])(uint64,uint64,byte[])'] | ZeroCouponBondArgs['tuple']['pay_principal(address,byte[])(uint64,uint64,byte[])']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    pay_principal: (params: CallParams<ZeroCouponBondArgs['obj']["pay_principal(address,byte[])(uint64,uint64,byte[])"] | ZeroCouponBondArgs['tuple']["pay_principal(address,byte[])(uint64,uint64,byte[])"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ZeroCouponBondParamsFactory.pay_principal(params))
     },
 
@@ -1614,7 +1614,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: Units current value in denomination asset, Accrued interest in denomination asset
      */
-    get_account_units_current_value: (params: CallParams<ZeroCouponBondArgs['obj']['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))'] | ZeroCouponBondArgs['tuple']['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    get_account_units_current_value: (params: CallParams<ZeroCouponBondArgs['obj']["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"] | ZeroCouponBondArgs['tuple']["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ZeroCouponBondParamsFactory.get_account_units_current_value(params))
     },
 
@@ -1628,7 +1628,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: Interest amount in denomination asset, Principal amount in denomination asset
      */
-    get_payment_amount: (params: CallParams<ZeroCouponBondArgs['obj']['get_payment_amount(address)(uint64,uint64)'] | ZeroCouponBondArgs['tuple']['get_payment_amount(address)(uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    get_payment_amount: (params: CallParams<ZeroCouponBondArgs['obj']["get_payment_amount(address)(uint64,uint64)"] | ZeroCouponBondArgs['tuple']["get_payment_amount(address)(uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ZeroCouponBondParamsFactory.get_payment_amount(params))
     },
 
@@ -1640,7 +1640,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    asset_config: (params: CallParams<ZeroCouponBondArgs['obj']['asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void'] | ZeroCouponBondArgs['tuple']['asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    asset_config: (params: CallParams<ZeroCouponBondArgs['obj']["asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void"] | ZeroCouponBondArgs['tuple']["asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ZeroCouponBondParamsFactory.asset_config(params))
     },
 
@@ -1652,7 +1652,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: Secondary Market Opening Date, Secondary Market Closure Date
      */
-    set_secondary_time_events: (params: CallParams<ZeroCouponBondArgs['obj']['set_secondary_time_events(uint64[])(uint64,uint64)'] | ZeroCouponBondArgs['tuple']['set_secondary_time_events(uint64[])(uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_secondary_time_events: (params: CallParams<ZeroCouponBondArgs['obj']["set_secondary_time_events(uint64[])(uint64,uint64)"] | ZeroCouponBondArgs['tuple']["set_secondary_time_events(uint64[])(uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ZeroCouponBondParamsFactory.set_secondary_time_events(params))
     },
 
@@ -1664,7 +1664,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: Timestamp of the role assignment
      */
-    assign_role: (params: CallParams<ZeroCouponBondArgs['obj']['assign_role(address,uint8,byte[])uint64'] | ZeroCouponBondArgs['tuple']['assign_role(address,uint8,byte[])uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    assign_role: (params: CallParams<ZeroCouponBondArgs['obj']["assign_role(address,uint8,byte[])uint64"] | ZeroCouponBondArgs['tuple']["assign_role(address,uint8,byte[])uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ZeroCouponBondParamsFactory.assign_role(params))
     },
 
@@ -1676,7 +1676,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: Timestamp of the role revocation
      */
-    revoke_role: (params: CallParams<ZeroCouponBondArgs['obj']['revoke_role(address,uint8)uint64'] | ZeroCouponBondArgs['tuple']['revoke_role(address,uint8)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    revoke_role: (params: CallParams<ZeroCouponBondArgs['obj']["revoke_role(address,uint8)uint64"] | ZeroCouponBondArgs['tuple']["revoke_role(address,uint8)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ZeroCouponBondParamsFactory.revoke_role(params))
     },
 
@@ -1688,7 +1688,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: Timestamp of the account opening
      */
-    open_account: (params: CallParams<ZeroCouponBondArgs['obj']['open_account(address,address)uint64'] | ZeroCouponBondArgs['tuple']['open_account(address,address)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    open_account: (params: CallParams<ZeroCouponBondArgs['obj']["open_account(address,address)uint64"] | ZeroCouponBondArgs['tuple']["open_account(address,address)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ZeroCouponBondParamsFactory.open_account(params))
     },
 
@@ -1700,7 +1700,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: Closed units, Timestamp of the account closing
      */
-    close_account: (params: CallParams<ZeroCouponBondArgs['obj']['close_account(address)(uint64,uint64)'] | ZeroCouponBondArgs['tuple']['close_account(address)(uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    close_account: (params: CallParams<ZeroCouponBondArgs['obj']["close_account(address)(uint64,uint64)"] | ZeroCouponBondArgs['tuple']["close_account(address)(uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ZeroCouponBondParamsFactory.close_account(params))
     },
 
@@ -1712,7 +1712,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: Remaining D-ASA units to be distributed
      */
-    primary_distribution: (params: CallParams<ZeroCouponBondArgs['obj']['primary_distribution(address,uint64)uint64'] | ZeroCouponBondArgs['tuple']['primary_distribution(address,uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    primary_distribution: (params: CallParams<ZeroCouponBondArgs['obj']["primary_distribution(address,uint64)uint64"] | ZeroCouponBondArgs['tuple']["primary_distribution(address,uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ZeroCouponBondParamsFactory.primary_distribution(params))
     },
 
@@ -1724,7 +1724,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: Timestamp of the set asset suspension status
      */
-    set_asset_suspension: (params: CallParams<ZeroCouponBondArgs['obj']['set_asset_suspension(bool)uint64'] | ZeroCouponBondArgs['tuple']['set_asset_suspension(bool)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_asset_suspension: (params: CallParams<ZeroCouponBondArgs['obj']["set_asset_suspension(bool)uint64"] | ZeroCouponBondArgs['tuple']["set_asset_suspension(bool)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ZeroCouponBondParamsFactory.set_asset_suspension(params))
     },
 
@@ -1736,7 +1736,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: Timestamp of the set account suspension status
      */
-    set_account_suspension: (params: CallParams<ZeroCouponBondArgs['obj']['set_account_suspension(address,bool)uint64'] | ZeroCouponBondArgs['tuple']['set_account_suspension(address,bool)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_account_suspension: (params: CallParams<ZeroCouponBondArgs['obj']["set_account_suspension(address,bool)uint64"] | ZeroCouponBondArgs['tuple']["set_account_suspension(address,bool)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ZeroCouponBondParamsFactory.set_account_suspension(params))
     },
 
@@ -1748,7 +1748,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    set_default_status: (params: CallParams<ZeroCouponBondArgs['obj']['set_default_status(bool)void'] | ZeroCouponBondArgs['tuple']['set_default_status(bool)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_default_status: (params: CallParams<ZeroCouponBondArgs['obj']["set_default_status(bool)void"] | ZeroCouponBondArgs['tuple']["set_default_status(bool)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ZeroCouponBondParamsFactory.set_default_status(params))
     },
 
@@ -1762,7 +1762,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: Denomination asset ID, Settlement asset ID, Outstanding principal, Unit nominal value, Day-count convention, Interest rate, Total supply, Circulating supply, Primary distribution opening date, Primary distribution closure date, Issuance date, Maturity date, Suspended, Performance
      */
-    get_asset_info: (params: CallParams<ZeroCouponBondArgs['obj']['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)'] | ZeroCouponBondArgs['tuple']['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    get_asset_info: (params: CallParams<ZeroCouponBondArgs['obj']["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"] | ZeroCouponBondArgs['tuple']["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.createTransaction.call(ZeroCouponBondParamsFactory.get_asset_info(params))
     },
 
@@ -1776,7 +1776,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: Payment Address, D-ASA units, Unit nominal value in denomination asset, Paid coupons, Suspended
      */
-    get_account_info: (params: CallParams<ZeroCouponBondArgs['obj']['get_account_info(address)(address,uint64,uint64,uint64,bool)'] | ZeroCouponBondArgs['tuple']['get_account_info(address)(address,uint64,uint64,uint64,bool)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    get_account_info: (params: CallParams<ZeroCouponBondArgs['obj']["get_account_info(address)(address,uint64,uint64,uint64,bool)"] | ZeroCouponBondArgs['tuple']["get_account_info(address)(address,uint64,uint64,uint64,bool)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ZeroCouponBondParamsFactory.get_account_info(params))
     },
 
@@ -1790,7 +1790,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: Time events
      */
-    get_time_events: (params: CallParams<ZeroCouponBondArgs['obj']['get_time_events()uint64[]'] | ZeroCouponBondArgs['tuple']['get_time_events()uint64[]']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    get_time_events: (params: CallParams<ZeroCouponBondArgs['obj']["get_time_events()uint64[]"] | ZeroCouponBondArgs['tuple']["get_time_events()uint64[]"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.createTransaction.call(ZeroCouponBondParamsFactory.get_time_events(params))
     },
 
@@ -1804,7 +1804,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: Secondary market schedule
      */
-    get_secondary_market_schedule: (params: CallParams<ZeroCouponBondArgs['obj']['get_secondary_market_schedule()uint64[]'] | ZeroCouponBondArgs['tuple']['get_secondary_market_schedule()uint64[]']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    get_secondary_market_schedule: (params: CallParams<ZeroCouponBondArgs['obj']["get_secondary_market_schedule()uint64[]"] | ZeroCouponBondArgs['tuple']["get_secondary_market_schedule()uint64[]"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.createTransaction.call(ZeroCouponBondParamsFactory.get_secondary_market_schedule(params))
     },
 
@@ -1818,7 +1818,7 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: Contract type, Calendar, Business day convention, End of month convention, Early repayment effect, Early repayment penalty type, Prospectus hash, Prospectus URL
      */
-    get_asset_metadata: (params: CallParams<ZeroCouponBondArgs['obj']['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)'] | ZeroCouponBondArgs['tuple']['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    get_asset_metadata: (params: CallParams<ZeroCouponBondArgs['obj']["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"] | ZeroCouponBondArgs['tuple']["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.createTransaction.call(ZeroCouponBondParamsFactory.get_asset_metadata(params))
     },
 
@@ -1861,9 +1861,9 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call result: Transferred actualized value in denomination asset
      */
-    asset_transfer: async (params: CallParams<ZeroCouponBondArgs['obj']['asset_transfer(address,address,uint64)uint64'] | ZeroCouponBondArgs['tuple']['asset_transfer(address,address,uint64)uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    asset_transfer: async (params: CallParams<ZeroCouponBondArgs['obj']["asset_transfer(address,address,uint64)uint64"] | ZeroCouponBondArgs['tuple']["asset_transfer(address,address,uint64)uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.asset_transfer(params))
-      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns['asset_transfer(address,address,uint64)uint64'])}
+      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns["asset_transfer(address,address,uint64)uint64"])}
     },
 
     /**
@@ -1874,9 +1874,9 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call result: Paid amount in denomination asset, Payment timestamp, Payment context
      */
-    pay_principal: async (params: CallParams<ZeroCouponBondArgs['obj']['pay_principal(address,byte[])(uint64,uint64,byte[])'] | ZeroCouponBondArgs['tuple']['pay_principal(address,byte[])(uint64,uint64,byte[])']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    pay_principal: async (params: CallParams<ZeroCouponBondArgs['obj']["pay_principal(address,byte[])(uint64,uint64,byte[])"] | ZeroCouponBondArgs['tuple']["pay_principal(address,byte[])(uint64,uint64,byte[])"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.pay_principal(params))
-      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns['pay_principal(address,byte[])(uint64,uint64,byte[])'])}
+      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns["pay_principal(address,byte[])(uint64,uint64,byte[])"])}
     },
 
     /**
@@ -1889,9 +1889,9 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call result: Units current value in denomination asset, Accrued interest in denomination asset
      */
-    get_account_units_current_value: async (params: CallParams<ZeroCouponBondArgs['obj']['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))'] | ZeroCouponBondArgs['tuple']['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    get_account_units_current_value: async (params: CallParams<ZeroCouponBondArgs['obj']["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"] | ZeroCouponBondArgs['tuple']["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.get_account_units_current_value(params))
-      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))'])}
+      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"])}
     },
 
     /**
@@ -1904,9 +1904,9 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call result: Interest amount in denomination asset, Principal amount in denomination asset
      */
-    get_payment_amount: async (params: CallParams<ZeroCouponBondArgs['obj']['get_payment_amount(address)(uint64,uint64)'] | ZeroCouponBondArgs['tuple']['get_payment_amount(address)(uint64,uint64)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    get_payment_amount: async (params: CallParams<ZeroCouponBondArgs['obj']["get_payment_amount(address)(uint64,uint64)"] | ZeroCouponBondArgs['tuple']["get_payment_amount(address)(uint64,uint64)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.get_payment_amount(params))
-      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns['get_payment_amount(address)(uint64,uint64)'])}
+      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns["get_payment_amount(address)(uint64,uint64)"])}
     },
 
     /**
@@ -1917,9 +1917,9 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    asset_config: async (params: CallParams<ZeroCouponBondArgs['obj']['asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void'] | ZeroCouponBondArgs['tuple']['asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    asset_config: async (params: CallParams<ZeroCouponBondArgs['obj']["asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void"] | ZeroCouponBondArgs['tuple']["asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.asset_config(params))
-      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns['asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void'])}
+      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns["asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void"])}
     },
 
     /**
@@ -1930,9 +1930,9 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call result: Secondary Market Opening Date, Secondary Market Closure Date
      */
-    set_secondary_time_events: async (params: CallParams<ZeroCouponBondArgs['obj']['set_secondary_time_events(uint64[])(uint64,uint64)'] | ZeroCouponBondArgs['tuple']['set_secondary_time_events(uint64[])(uint64,uint64)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_secondary_time_events: async (params: CallParams<ZeroCouponBondArgs['obj']["set_secondary_time_events(uint64[])(uint64,uint64)"] | ZeroCouponBondArgs['tuple']["set_secondary_time_events(uint64[])(uint64,uint64)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.set_secondary_time_events(params))
-      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns['set_secondary_time_events(uint64[])(uint64,uint64)'])}
+      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns["set_secondary_time_events(uint64[])(uint64,uint64)"])}
     },
 
     /**
@@ -1943,9 +1943,9 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call result: Timestamp of the role assignment
      */
-    assign_role: async (params: CallParams<ZeroCouponBondArgs['obj']['assign_role(address,uint8,byte[])uint64'] | ZeroCouponBondArgs['tuple']['assign_role(address,uint8,byte[])uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    assign_role: async (params: CallParams<ZeroCouponBondArgs['obj']["assign_role(address,uint8,byte[])uint64"] | ZeroCouponBondArgs['tuple']["assign_role(address,uint8,byte[])uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.assign_role(params))
-      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns['assign_role(address,uint8,byte[])uint64'])}
+      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns["assign_role(address,uint8,byte[])uint64"])}
     },
 
     /**
@@ -1956,9 +1956,9 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call result: Timestamp of the role revocation
      */
-    revoke_role: async (params: CallParams<ZeroCouponBondArgs['obj']['revoke_role(address,uint8)uint64'] | ZeroCouponBondArgs['tuple']['revoke_role(address,uint8)uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    revoke_role: async (params: CallParams<ZeroCouponBondArgs['obj']["revoke_role(address,uint8)uint64"] | ZeroCouponBondArgs['tuple']["revoke_role(address,uint8)uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.revoke_role(params))
-      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns['revoke_role(address,uint8)uint64'])}
+      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns["revoke_role(address,uint8)uint64"])}
     },
 
     /**
@@ -1969,9 +1969,9 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call result: Timestamp of the account opening
      */
-    open_account: async (params: CallParams<ZeroCouponBondArgs['obj']['open_account(address,address)uint64'] | ZeroCouponBondArgs['tuple']['open_account(address,address)uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    open_account: async (params: CallParams<ZeroCouponBondArgs['obj']["open_account(address,address)uint64"] | ZeroCouponBondArgs['tuple']["open_account(address,address)uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.open_account(params))
-      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns['open_account(address,address)uint64'])}
+      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns["open_account(address,address)uint64"])}
     },
 
     /**
@@ -1982,9 +1982,9 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call result: Closed units, Timestamp of the account closing
      */
-    close_account: async (params: CallParams<ZeroCouponBondArgs['obj']['close_account(address)(uint64,uint64)'] | ZeroCouponBondArgs['tuple']['close_account(address)(uint64,uint64)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    close_account: async (params: CallParams<ZeroCouponBondArgs['obj']["close_account(address)(uint64,uint64)"] | ZeroCouponBondArgs['tuple']["close_account(address)(uint64,uint64)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.close_account(params))
-      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns['close_account(address)(uint64,uint64)'])}
+      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns["close_account(address)(uint64,uint64)"])}
     },
 
     /**
@@ -1995,9 +1995,9 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call result: Remaining D-ASA units to be distributed
      */
-    primary_distribution: async (params: CallParams<ZeroCouponBondArgs['obj']['primary_distribution(address,uint64)uint64'] | ZeroCouponBondArgs['tuple']['primary_distribution(address,uint64)uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    primary_distribution: async (params: CallParams<ZeroCouponBondArgs['obj']["primary_distribution(address,uint64)uint64"] | ZeroCouponBondArgs['tuple']["primary_distribution(address,uint64)uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.primary_distribution(params))
-      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns['primary_distribution(address,uint64)uint64'])}
+      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns["primary_distribution(address,uint64)uint64"])}
     },
 
     /**
@@ -2008,9 +2008,9 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call result: Timestamp of the set asset suspension status
      */
-    set_asset_suspension: async (params: CallParams<ZeroCouponBondArgs['obj']['set_asset_suspension(bool)uint64'] | ZeroCouponBondArgs['tuple']['set_asset_suspension(bool)uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_asset_suspension: async (params: CallParams<ZeroCouponBondArgs['obj']["set_asset_suspension(bool)uint64"] | ZeroCouponBondArgs['tuple']["set_asset_suspension(bool)uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.set_asset_suspension(params))
-      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns['set_asset_suspension(bool)uint64'])}
+      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns["set_asset_suspension(bool)uint64"])}
     },
 
     /**
@@ -2021,9 +2021,9 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call result: Timestamp of the set account suspension status
      */
-    set_account_suspension: async (params: CallParams<ZeroCouponBondArgs['obj']['set_account_suspension(address,bool)uint64'] | ZeroCouponBondArgs['tuple']['set_account_suspension(address,bool)uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_account_suspension: async (params: CallParams<ZeroCouponBondArgs['obj']["set_account_suspension(address,bool)uint64"] | ZeroCouponBondArgs['tuple']["set_account_suspension(address,bool)uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.set_account_suspension(params))
-      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns['set_account_suspension(address,bool)uint64'])}
+      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns["set_account_suspension(address,bool)uint64"])}
     },
 
     /**
@@ -2034,9 +2034,9 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    set_default_status: async (params: CallParams<ZeroCouponBondArgs['obj']['set_default_status(bool)void'] | ZeroCouponBondArgs['tuple']['set_default_status(bool)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    set_default_status: async (params: CallParams<ZeroCouponBondArgs['obj']["set_default_status(bool)void"] | ZeroCouponBondArgs['tuple']["set_default_status(bool)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.set_default_status(params))
-      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns['set_default_status(bool)void'])}
+      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns["set_default_status(bool)void"])}
     },
 
     /**
@@ -2049,9 +2049,9 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call result: Denomination asset ID, Settlement asset ID, Outstanding principal, Unit nominal value, Day-count convention, Interest rate, Total supply, Circulating supply, Primary distribution opening date, Primary distribution closure date, Issuance date, Maturity date, Suspended, Performance
      */
-    get_asset_info: async (params: CallParams<ZeroCouponBondArgs['obj']['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)'] | ZeroCouponBondArgs['tuple']['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    get_asset_info: async (params: CallParams<ZeroCouponBondArgs['obj']["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"] | ZeroCouponBondArgs['tuple']["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.get_asset_info(params))
-      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)'])}
+      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"])}
     },
 
     /**
@@ -2064,9 +2064,9 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call result: Payment Address, D-ASA units, Unit nominal value in denomination asset, Paid coupons, Suspended
      */
-    get_account_info: async (params: CallParams<ZeroCouponBondArgs['obj']['get_account_info(address)(address,uint64,uint64,uint64,bool)'] | ZeroCouponBondArgs['tuple']['get_account_info(address)(address,uint64,uint64,uint64,bool)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    get_account_info: async (params: CallParams<ZeroCouponBondArgs['obj']["get_account_info(address)(address,uint64,uint64,uint64,bool)"] | ZeroCouponBondArgs['tuple']["get_account_info(address)(address,uint64,uint64,uint64,bool)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.get_account_info(params))
-      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns['get_account_info(address)(address,uint64,uint64,uint64,bool)'])}
+      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns["get_account_info(address)(address,uint64,uint64,uint64,bool)"])}
     },
 
     /**
@@ -2079,9 +2079,9 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call result: Time events
      */
-    get_time_events: async (params: CallParams<ZeroCouponBondArgs['obj']['get_time_events()uint64[]'] | ZeroCouponBondArgs['tuple']['get_time_events()uint64[]']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    get_time_events: async (params: CallParams<ZeroCouponBondArgs['obj']["get_time_events()uint64[]"] | ZeroCouponBondArgs['tuple']["get_time_events()uint64[]"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.get_time_events(params))
-      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns['get_time_events()uint64[]'])}
+      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns["get_time_events()uint64[]"])}
     },
 
     /**
@@ -2094,9 +2094,9 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call result: Secondary market schedule
      */
-    get_secondary_market_schedule: async (params: CallParams<ZeroCouponBondArgs['obj']['get_secondary_market_schedule()uint64[]'] | ZeroCouponBondArgs['tuple']['get_secondary_market_schedule()uint64[]']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    get_secondary_market_schedule: async (params: CallParams<ZeroCouponBondArgs['obj']["get_secondary_market_schedule()uint64[]"] | ZeroCouponBondArgs['tuple']["get_secondary_market_schedule()uint64[]"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.get_secondary_market_schedule(params))
-      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns['get_secondary_market_schedule()uint64[]'])}
+      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns["get_secondary_market_schedule()uint64[]"])}
     },
 
     /**
@@ -2109,9 +2109,9 @@ export class ZeroCouponBondClient {
      * @param params The params for the smart contract call
      * @returns The call result: Contract type, Calendar, Business day convention, End of month convention, Early repayment effect, Early repayment penalty type, Prospectus hash, Prospectus URL
      */
-    get_asset_metadata: async (params: CallParams<ZeroCouponBondArgs['obj']['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)'] | ZeroCouponBondArgs['tuple']['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    get_asset_metadata: async (params: CallParams<ZeroCouponBondArgs['obj']["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"] | ZeroCouponBondArgs['tuple']["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.get_asset_metadata(params))
-      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)'])}
+      return {...result, return: result.return as unknown as (undefined | ZeroCouponBondReturns["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"])}
     },
 
   }
@@ -2136,9 +2136,9 @@ export class ZeroCouponBondClient {
    * @param params The params for the smart contract call
    * @returns The call result: Units current value in denomination asset, Accrued interest in denomination asset
    */
-  async get_account_units_current_value(params: CallParams<ZeroCouponBondArgs['obj']['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))'] | ZeroCouponBondArgs['tuple']['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))']>) {
+  async get_account_units_current_value(params: CallParams<ZeroCouponBondArgs['obj']["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"] | ZeroCouponBondArgs['tuple']["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"]>) {
     const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.get_account_units_current_value(params))
-    return result.return as unknown as ZeroCouponBondReturns['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))']
+    return result.return as unknown as ZeroCouponBondReturns["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"]
   }
 
   /**
@@ -2151,9 +2151,9 @@ export class ZeroCouponBondClient {
    * @param params The params for the smart contract call
    * @returns The call result: Interest amount in denomination asset, Principal amount in denomination asset
    */
-  async get_payment_amount(params: CallParams<ZeroCouponBondArgs['obj']['get_payment_amount(address)(uint64,uint64)'] | ZeroCouponBondArgs['tuple']['get_payment_amount(address)(uint64,uint64)']>) {
+  async get_payment_amount(params: CallParams<ZeroCouponBondArgs['obj']["get_payment_amount(address)(uint64,uint64)"] | ZeroCouponBondArgs['tuple']["get_payment_amount(address)(uint64,uint64)"]>) {
     const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.get_payment_amount(params))
-    return result.return as unknown as ZeroCouponBondReturns['get_payment_amount(address)(uint64,uint64)']
+    return result.return as unknown as ZeroCouponBondReturns["get_payment_amount(address)(uint64,uint64)"]
   }
 
   /**
@@ -2166,9 +2166,9 @@ export class ZeroCouponBondClient {
    * @param params The params for the smart contract call
    * @returns The call result: Denomination asset ID, Settlement asset ID, Outstanding principal, Unit nominal value, Day-count convention, Interest rate, Total supply, Circulating supply, Primary distribution opening date, Primary distribution closure date, Issuance date, Maturity date, Suspended, Performance
    */
-  async get_asset_info(params: CallParams<ZeroCouponBondArgs['obj']['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)'] | ZeroCouponBondArgs['tuple']['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)']> = {args: []}) {
+  async get_asset_info(params: CallParams<ZeroCouponBondArgs['obj']["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"] | ZeroCouponBondArgs['tuple']["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"]> = {args: []}) {
     const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.get_asset_info(params))
-    return result.return as unknown as ZeroCouponBondReturns['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)']
+    return result.return as unknown as ZeroCouponBondReturns["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"]
   }
 
   /**
@@ -2181,9 +2181,9 @@ export class ZeroCouponBondClient {
    * @param params The params for the smart contract call
    * @returns The call result: Payment Address, D-ASA units, Unit nominal value in denomination asset, Paid coupons, Suspended
    */
-  async get_account_info(params: CallParams<ZeroCouponBondArgs['obj']['get_account_info(address)(address,uint64,uint64,uint64,bool)'] | ZeroCouponBondArgs['tuple']['get_account_info(address)(address,uint64,uint64,uint64,bool)']>) {
+  async get_account_info(params: CallParams<ZeroCouponBondArgs['obj']["get_account_info(address)(address,uint64,uint64,uint64,bool)"] | ZeroCouponBondArgs['tuple']["get_account_info(address)(address,uint64,uint64,uint64,bool)"]>) {
     const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.get_account_info(params))
-    return result.return as unknown as ZeroCouponBondReturns['get_account_info(address)(address,uint64,uint64,uint64,bool)']
+    return result.return as unknown as ZeroCouponBondReturns["get_account_info(address)(address,uint64,uint64,uint64,bool)"]
   }
 
   /**
@@ -2196,9 +2196,9 @@ export class ZeroCouponBondClient {
    * @param params The params for the smart contract call
    * @returns The call result: Time events
    */
-  async get_time_events(params: CallParams<ZeroCouponBondArgs['obj']['get_time_events()uint64[]'] | ZeroCouponBondArgs['tuple']['get_time_events()uint64[]']> = {args: []}) {
+  async get_time_events(params: CallParams<ZeroCouponBondArgs['obj']["get_time_events()uint64[]"] | ZeroCouponBondArgs['tuple']["get_time_events()uint64[]"]> = {args: []}) {
     const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.get_time_events(params))
-    return result.return as unknown as ZeroCouponBondReturns['get_time_events()uint64[]']
+    return result.return as unknown as ZeroCouponBondReturns["get_time_events()uint64[]"]
   }
 
   /**
@@ -2211,9 +2211,9 @@ export class ZeroCouponBondClient {
    * @param params The params for the smart contract call
    * @returns The call result: Secondary market schedule
    */
-  async get_secondary_market_schedule(params: CallParams<ZeroCouponBondArgs['obj']['get_secondary_market_schedule()uint64[]'] | ZeroCouponBondArgs['tuple']['get_secondary_market_schedule()uint64[]']> = {args: []}) {
+  async get_secondary_market_schedule(params: CallParams<ZeroCouponBondArgs['obj']["get_secondary_market_schedule()uint64[]"] | ZeroCouponBondArgs['tuple']["get_secondary_market_schedule()uint64[]"]> = {args: []}) {
     const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.get_secondary_market_schedule(params))
-    return result.return as unknown as ZeroCouponBondReturns['get_secondary_market_schedule()uint64[]']
+    return result.return as unknown as ZeroCouponBondReturns["get_secondary_market_schedule()uint64[]"]
   }
 
   /**
@@ -2226,9 +2226,9 @@ export class ZeroCouponBondClient {
    * @param params The params for the smart contract call
    * @returns The call result: Contract type, Calendar, Business day convention, End of month convention, Early repayment effect, Early repayment penalty type, Prospectus hash, Prospectus URL
    */
-  async get_asset_metadata(params: CallParams<ZeroCouponBondArgs['obj']['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)'] | ZeroCouponBondArgs['tuple']['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)']> = {args: []}) {
+  async get_asset_metadata(params: CallParams<ZeroCouponBondArgs['obj']["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"] | ZeroCouponBondArgs['tuple']["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"]> = {args: []}) {
     const result = await this.appClient.send.call(ZeroCouponBondParamsFactory.get_asset_metadata(params))
-    return result.return as unknown as ZeroCouponBondReturns['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)']
+    return result.return as unknown as ZeroCouponBondReturns["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"]
   }
 
   /**
@@ -2460,39 +2460,39 @@ export class ZeroCouponBondClient {
       /**
        * Add a asset_transfer(address,address,uint64)uint64 method call against the ZeroCouponBond contract
        */
-      asset_transfer(params: CallParams<ZeroCouponBondArgs['obj']['asset_transfer(address,address,uint64)uint64'] | ZeroCouponBondArgs['tuple']['asset_transfer(address,address,uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      asset_transfer(params: CallParams<ZeroCouponBondArgs['obj']["asset_transfer(address,address,uint64)uint64"] | ZeroCouponBondArgs['tuple']["asset_transfer(address,address,uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.asset_transfer(params)))
-        resultMappers.push((v) => client.decodeReturnValue('asset_transfer(address,address,uint64)uint64', v))
+        resultMappers.push((v) => client.decodeReturnValue("asset_transfer(address,address,uint64)uint64", v))
         return this
       },
       /**
        * Add a pay_principal(address,byte[])(uint64,uint64,byte[]) method call against the ZeroCouponBond contract
        */
-      pay_principal(params: CallParams<ZeroCouponBondArgs['obj']['pay_principal(address,byte[])(uint64,uint64,byte[])'] | ZeroCouponBondArgs['tuple']['pay_principal(address,byte[])(uint64,uint64,byte[])']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      pay_principal(params: CallParams<ZeroCouponBondArgs['obj']["pay_principal(address,byte[])(uint64,uint64,byte[])"] | ZeroCouponBondArgs['tuple']["pay_principal(address,byte[])(uint64,uint64,byte[])"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.pay_principal(params)))
-        resultMappers.push((v) => client.decodeReturnValue('pay_principal(address,byte[])(uint64,uint64,byte[])', v))
+        resultMappers.push((v) => client.decodeReturnValue("pay_principal(address,byte[])(uint64,uint64,byte[])", v))
         return this
       },
       /**
        * Add a get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64)) method call against the ZeroCouponBond contract
        */
-      get_account_units_current_value(params: CallParams<ZeroCouponBondArgs['obj']['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))'] | ZeroCouponBondArgs['tuple']['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      get_account_units_current_value(params: CallParams<ZeroCouponBondArgs['obj']["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"] | ZeroCouponBondArgs['tuple']["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.get_account_units_current_value(params)))
-        resultMappers.push((v) => client.decodeReturnValue('get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))', v))
+        resultMappers.push((v) => client.decodeReturnValue("get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))", v))
         return this
       },
       /**
        * Add a get_payment_amount(address)(uint64,uint64) method call against the ZeroCouponBond contract
        */
-      get_payment_amount(params: CallParams<ZeroCouponBondArgs['obj']['get_payment_amount(address)(uint64,uint64)'] | ZeroCouponBondArgs['tuple']['get_payment_amount(address)(uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      get_payment_amount(params: CallParams<ZeroCouponBondArgs['obj']["get_payment_amount(address)(uint64,uint64)"] | ZeroCouponBondArgs['tuple']["get_payment_amount(address)(uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.get_payment_amount(params)))
-        resultMappers.push((v) => client.decodeReturnValue('get_payment_amount(address)(uint64,uint64)', v))
+        resultMappers.push((v) => client.decodeReturnValue("get_payment_amount(address)(uint64,uint64)", v))
         return this
       },
       /**
        * Add a asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void method call against the ZeroCouponBond contract
        */
-      asset_config(params: CallParams<ZeroCouponBondArgs['obj']['asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void'] | ZeroCouponBondArgs['tuple']['asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      asset_config(params: CallParams<ZeroCouponBondArgs['obj']["asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void"] | ZeroCouponBondArgs['tuple']["asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.asset_config(params)))
         resultMappers.push(undefined)
         return this
@@ -2500,71 +2500,71 @@ export class ZeroCouponBondClient {
       /**
        * Add a set_secondary_time_events(uint64[])(uint64,uint64) method call against the ZeroCouponBond contract
        */
-      set_secondary_time_events(params: CallParams<ZeroCouponBondArgs['obj']['set_secondary_time_events(uint64[])(uint64,uint64)'] | ZeroCouponBondArgs['tuple']['set_secondary_time_events(uint64[])(uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      set_secondary_time_events(params: CallParams<ZeroCouponBondArgs['obj']["set_secondary_time_events(uint64[])(uint64,uint64)"] | ZeroCouponBondArgs['tuple']["set_secondary_time_events(uint64[])(uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.set_secondary_time_events(params)))
-        resultMappers.push((v) => client.decodeReturnValue('set_secondary_time_events(uint64[])(uint64,uint64)', v))
+        resultMappers.push((v) => client.decodeReturnValue("set_secondary_time_events(uint64[])(uint64,uint64)", v))
         return this
       },
       /**
        * Add a assign_role(address,uint8,byte[])uint64 method call against the ZeroCouponBond contract
        */
-      assign_role(params: CallParams<ZeroCouponBondArgs['obj']['assign_role(address,uint8,byte[])uint64'] | ZeroCouponBondArgs['tuple']['assign_role(address,uint8,byte[])uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      assign_role(params: CallParams<ZeroCouponBondArgs['obj']["assign_role(address,uint8,byte[])uint64"] | ZeroCouponBondArgs['tuple']["assign_role(address,uint8,byte[])uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.assign_role(params)))
-        resultMappers.push((v) => client.decodeReturnValue('assign_role(address,uint8,byte[])uint64', v))
+        resultMappers.push((v) => client.decodeReturnValue("assign_role(address,uint8,byte[])uint64", v))
         return this
       },
       /**
        * Add a revoke_role(address,uint8)uint64 method call against the ZeroCouponBond contract
        */
-      revoke_role(params: CallParams<ZeroCouponBondArgs['obj']['revoke_role(address,uint8)uint64'] | ZeroCouponBondArgs['tuple']['revoke_role(address,uint8)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      revoke_role(params: CallParams<ZeroCouponBondArgs['obj']["revoke_role(address,uint8)uint64"] | ZeroCouponBondArgs['tuple']["revoke_role(address,uint8)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.revoke_role(params)))
-        resultMappers.push((v) => client.decodeReturnValue('revoke_role(address,uint8)uint64', v))
+        resultMappers.push((v) => client.decodeReturnValue("revoke_role(address,uint8)uint64", v))
         return this
       },
       /**
        * Add a open_account(address,address)uint64 method call against the ZeroCouponBond contract
        */
-      open_account(params: CallParams<ZeroCouponBondArgs['obj']['open_account(address,address)uint64'] | ZeroCouponBondArgs['tuple']['open_account(address,address)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      open_account(params: CallParams<ZeroCouponBondArgs['obj']["open_account(address,address)uint64"] | ZeroCouponBondArgs['tuple']["open_account(address,address)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.open_account(params)))
-        resultMappers.push((v) => client.decodeReturnValue('open_account(address,address)uint64', v))
+        resultMappers.push((v) => client.decodeReturnValue("open_account(address,address)uint64", v))
         return this
       },
       /**
        * Add a close_account(address)(uint64,uint64) method call against the ZeroCouponBond contract
        */
-      close_account(params: CallParams<ZeroCouponBondArgs['obj']['close_account(address)(uint64,uint64)'] | ZeroCouponBondArgs['tuple']['close_account(address)(uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      close_account(params: CallParams<ZeroCouponBondArgs['obj']["close_account(address)(uint64,uint64)"] | ZeroCouponBondArgs['tuple']["close_account(address)(uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.close_account(params)))
-        resultMappers.push((v) => client.decodeReturnValue('close_account(address)(uint64,uint64)', v))
+        resultMappers.push((v) => client.decodeReturnValue("close_account(address)(uint64,uint64)", v))
         return this
       },
       /**
        * Add a primary_distribution(address,uint64)uint64 method call against the ZeroCouponBond contract
        */
-      primary_distribution(params: CallParams<ZeroCouponBondArgs['obj']['primary_distribution(address,uint64)uint64'] | ZeroCouponBondArgs['tuple']['primary_distribution(address,uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      primary_distribution(params: CallParams<ZeroCouponBondArgs['obj']["primary_distribution(address,uint64)uint64"] | ZeroCouponBondArgs['tuple']["primary_distribution(address,uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.primary_distribution(params)))
-        resultMappers.push((v) => client.decodeReturnValue('primary_distribution(address,uint64)uint64', v))
+        resultMappers.push((v) => client.decodeReturnValue("primary_distribution(address,uint64)uint64", v))
         return this
       },
       /**
        * Add a set_asset_suspension(bool)uint64 method call against the ZeroCouponBond contract
        */
-      set_asset_suspension(params: CallParams<ZeroCouponBondArgs['obj']['set_asset_suspension(bool)uint64'] | ZeroCouponBondArgs['tuple']['set_asset_suspension(bool)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      set_asset_suspension(params: CallParams<ZeroCouponBondArgs['obj']["set_asset_suspension(bool)uint64"] | ZeroCouponBondArgs['tuple']["set_asset_suspension(bool)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.set_asset_suspension(params)))
-        resultMappers.push((v) => client.decodeReturnValue('set_asset_suspension(bool)uint64', v))
+        resultMappers.push((v) => client.decodeReturnValue("set_asset_suspension(bool)uint64", v))
         return this
       },
       /**
        * Add a set_account_suspension(address,bool)uint64 method call against the ZeroCouponBond contract
        */
-      set_account_suspension(params: CallParams<ZeroCouponBondArgs['obj']['set_account_suspension(address,bool)uint64'] | ZeroCouponBondArgs['tuple']['set_account_suspension(address,bool)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      set_account_suspension(params: CallParams<ZeroCouponBondArgs['obj']["set_account_suspension(address,bool)uint64"] | ZeroCouponBondArgs['tuple']["set_account_suspension(address,bool)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.set_account_suspension(params)))
-        resultMappers.push((v) => client.decodeReturnValue('set_account_suspension(address,bool)uint64', v))
+        resultMappers.push((v) => client.decodeReturnValue("set_account_suspension(address,bool)uint64", v))
         return this
       },
       /**
        * Add a set_default_status(bool)void method call against the ZeroCouponBond contract
        */
-      set_default_status(params: CallParams<ZeroCouponBondArgs['obj']['set_default_status(bool)void'] | ZeroCouponBondArgs['tuple']['set_default_status(bool)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      set_default_status(params: CallParams<ZeroCouponBondArgs['obj']["set_default_status(bool)void"] | ZeroCouponBondArgs['tuple']["set_default_status(bool)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.set_default_status(params)))
         resultMappers.push(undefined)
         return this
@@ -2572,41 +2572,41 @@ export class ZeroCouponBondClient {
       /**
        * Add a get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8) method call against the ZeroCouponBond contract
        */
-      get_asset_info(params: CallParams<ZeroCouponBondArgs['obj']['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)'] | ZeroCouponBondArgs['tuple']['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      get_asset_info(params: CallParams<ZeroCouponBondArgs['obj']["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"] | ZeroCouponBondArgs['tuple']["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.get_asset_info(params)))
-        resultMappers.push((v) => client.decodeReturnValue('get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)', v))
+        resultMappers.push((v) => client.decodeReturnValue("get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)", v))
         return this
       },
       /**
        * Add a get_account_info(address)(address,uint64,uint64,uint64,bool) method call against the ZeroCouponBond contract
        */
-      get_account_info(params: CallParams<ZeroCouponBondArgs['obj']['get_account_info(address)(address,uint64,uint64,uint64,bool)'] | ZeroCouponBondArgs['tuple']['get_account_info(address)(address,uint64,uint64,uint64,bool)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      get_account_info(params: CallParams<ZeroCouponBondArgs['obj']["get_account_info(address)(address,uint64,uint64,uint64,bool)"] | ZeroCouponBondArgs['tuple']["get_account_info(address)(address,uint64,uint64,uint64,bool)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.get_account_info(params)))
-        resultMappers.push((v) => client.decodeReturnValue('get_account_info(address)(address,uint64,uint64,uint64,bool)', v))
+        resultMappers.push((v) => client.decodeReturnValue("get_account_info(address)(address,uint64,uint64,uint64,bool)", v))
         return this
       },
       /**
        * Add a get_time_events()uint64[] method call against the ZeroCouponBond contract
        */
-      get_time_events(params: CallParams<ZeroCouponBondArgs['obj']['get_time_events()uint64[]'] | ZeroCouponBondArgs['tuple']['get_time_events()uint64[]']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      get_time_events(params: CallParams<ZeroCouponBondArgs['obj']["get_time_events()uint64[]"] | ZeroCouponBondArgs['tuple']["get_time_events()uint64[]"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.get_time_events(params)))
-        resultMappers.push((v) => client.decodeReturnValue('get_time_events()uint64[]', v))
+        resultMappers.push((v) => client.decodeReturnValue("get_time_events()uint64[]", v))
         return this
       },
       /**
        * Add a get_secondary_market_schedule()uint64[] method call against the ZeroCouponBond contract
        */
-      get_secondary_market_schedule(params: CallParams<ZeroCouponBondArgs['obj']['get_secondary_market_schedule()uint64[]'] | ZeroCouponBondArgs['tuple']['get_secondary_market_schedule()uint64[]']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      get_secondary_market_schedule(params: CallParams<ZeroCouponBondArgs['obj']["get_secondary_market_schedule()uint64[]"] | ZeroCouponBondArgs['tuple']["get_secondary_market_schedule()uint64[]"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.get_secondary_market_schedule(params)))
-        resultMappers.push((v) => client.decodeReturnValue('get_secondary_market_schedule()uint64[]', v))
+        resultMappers.push((v) => client.decodeReturnValue("get_secondary_market_schedule()uint64[]", v))
         return this
       },
       /**
        * Add a get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string) method call against the ZeroCouponBond contract
        */
-      get_asset_metadata(params: CallParams<ZeroCouponBondArgs['obj']['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)'] | ZeroCouponBondArgs['tuple']['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      get_asset_metadata(params: CallParams<ZeroCouponBondArgs['obj']["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"] | ZeroCouponBondArgs['tuple']["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.get_asset_metadata(params)))
-        resultMappers.push((v) => client.decodeReturnValue('get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)', v))
+        resultMappers.push((v) => client.decodeReturnValue("get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)", v))
         return this
       },
       get update() {
@@ -2661,7 +2661,7 @@ export type ZeroCouponBondComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  asset_transfer(params?: CallParams<ZeroCouponBondArgs['obj']['asset_transfer(address,address,uint64)uint64'] | ZeroCouponBondArgs['tuple']['asset_transfer(address,address,uint64)uint64']>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns['asset_transfer(address,address,uint64)uint64'] | undefined]>
+  asset_transfer(params?: CallParams<ZeroCouponBondArgs['obj']["asset_transfer(address,address,uint64)uint64"] | ZeroCouponBondArgs['tuple']["asset_transfer(address,address,uint64)uint64"]>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns["asset_transfer(address,address,uint64)uint64"] | undefined]>
 
   /**
    * Calls the pay_principal(address,byte[])(uint64,uint64,byte[]) ABI method.
@@ -2672,7 +2672,7 @@ export type ZeroCouponBondComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  pay_principal(params?: CallParams<ZeroCouponBondArgs['obj']['pay_principal(address,byte[])(uint64,uint64,byte[])'] | ZeroCouponBondArgs['tuple']['pay_principal(address,byte[])(uint64,uint64,byte[])']>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns['pay_principal(address,byte[])(uint64,uint64,byte[])'] | undefined]>
+  pay_principal(params?: CallParams<ZeroCouponBondArgs['obj']["pay_principal(address,byte[])(uint64,uint64,byte[])"] | ZeroCouponBondArgs['tuple']["pay_principal(address,byte[])(uint64,uint64,byte[])"]>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns["pay_principal(address,byte[])(uint64,uint64,byte[])"] | undefined]>
 
   /**
    * Calls the get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64)) ABI method.
@@ -2683,7 +2683,7 @@ export type ZeroCouponBondComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  get_account_units_current_value(params?: CallParams<ZeroCouponBondArgs['obj']['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))'] | ZeroCouponBondArgs['tuple']['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))']>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns['get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))'] | undefined]>
+  get_account_units_current_value(params?: CallParams<ZeroCouponBondArgs['obj']["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"] | ZeroCouponBondArgs['tuple']["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"]>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns["get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))"] | undefined]>
 
   /**
    * Calls the get_payment_amount(address)(uint64,uint64) ABI method.
@@ -2694,7 +2694,7 @@ export type ZeroCouponBondComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  get_payment_amount(params?: CallParams<ZeroCouponBondArgs['obj']['get_payment_amount(address)(uint64,uint64)'] | ZeroCouponBondArgs['tuple']['get_payment_amount(address)(uint64,uint64)']>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns['get_payment_amount(address)(uint64,uint64)'] | undefined]>
+  get_payment_amount(params?: CallParams<ZeroCouponBondArgs['obj']["get_payment_amount(address)(uint64,uint64)"] | ZeroCouponBondArgs['tuple']["get_payment_amount(address)(uint64,uint64)"]>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns["get_payment_amount(address)(uint64,uint64)"] | undefined]>
 
   /**
    * Calls the asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void ABI method.
@@ -2705,7 +2705,7 @@ export type ZeroCouponBondComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  asset_config(params?: CallParams<ZeroCouponBondArgs['obj']['asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void'] | ZeroCouponBondArgs['tuple']['asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void']>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns['asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void'] | undefined]>
+  asset_config(params?: CallParams<ZeroCouponBondArgs['obj']["asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void"] | ZeroCouponBondArgs['tuple']["asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void"]>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns["asset_config(uint64,uint64,uint64,uint64,uint8,uint16,uint16[],uint64[],(uint64,uint64)[])void"] | undefined]>
 
   /**
    * Calls the set_secondary_time_events(uint64[])(uint64,uint64) ABI method.
@@ -2716,7 +2716,7 @@ export type ZeroCouponBondComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  set_secondary_time_events(params?: CallParams<ZeroCouponBondArgs['obj']['set_secondary_time_events(uint64[])(uint64,uint64)'] | ZeroCouponBondArgs['tuple']['set_secondary_time_events(uint64[])(uint64,uint64)']>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns['set_secondary_time_events(uint64[])(uint64,uint64)'] | undefined]>
+  set_secondary_time_events(params?: CallParams<ZeroCouponBondArgs['obj']["set_secondary_time_events(uint64[])(uint64,uint64)"] | ZeroCouponBondArgs['tuple']["set_secondary_time_events(uint64[])(uint64,uint64)"]>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns["set_secondary_time_events(uint64[])(uint64,uint64)"] | undefined]>
 
   /**
    * Calls the assign_role(address,uint8,byte[])uint64 ABI method.
@@ -2727,7 +2727,7 @@ export type ZeroCouponBondComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  assign_role(params?: CallParams<ZeroCouponBondArgs['obj']['assign_role(address,uint8,byte[])uint64'] | ZeroCouponBondArgs['tuple']['assign_role(address,uint8,byte[])uint64']>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns['assign_role(address,uint8,byte[])uint64'] | undefined]>
+  assign_role(params?: CallParams<ZeroCouponBondArgs['obj']["assign_role(address,uint8,byte[])uint64"] | ZeroCouponBondArgs['tuple']["assign_role(address,uint8,byte[])uint64"]>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns["assign_role(address,uint8,byte[])uint64"] | undefined]>
 
   /**
    * Calls the revoke_role(address,uint8)uint64 ABI method.
@@ -2738,7 +2738,7 @@ export type ZeroCouponBondComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  revoke_role(params?: CallParams<ZeroCouponBondArgs['obj']['revoke_role(address,uint8)uint64'] | ZeroCouponBondArgs['tuple']['revoke_role(address,uint8)uint64']>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns['revoke_role(address,uint8)uint64'] | undefined]>
+  revoke_role(params?: CallParams<ZeroCouponBondArgs['obj']["revoke_role(address,uint8)uint64"] | ZeroCouponBondArgs['tuple']["revoke_role(address,uint8)uint64"]>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns["revoke_role(address,uint8)uint64"] | undefined]>
 
   /**
    * Calls the open_account(address,address)uint64 ABI method.
@@ -2749,7 +2749,7 @@ export type ZeroCouponBondComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  open_account(params?: CallParams<ZeroCouponBondArgs['obj']['open_account(address,address)uint64'] | ZeroCouponBondArgs['tuple']['open_account(address,address)uint64']>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns['open_account(address,address)uint64'] | undefined]>
+  open_account(params?: CallParams<ZeroCouponBondArgs['obj']["open_account(address,address)uint64"] | ZeroCouponBondArgs['tuple']["open_account(address,address)uint64"]>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns["open_account(address,address)uint64"] | undefined]>
 
   /**
    * Calls the close_account(address)(uint64,uint64) ABI method.
@@ -2760,7 +2760,7 @@ export type ZeroCouponBondComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  close_account(params?: CallParams<ZeroCouponBondArgs['obj']['close_account(address)(uint64,uint64)'] | ZeroCouponBondArgs['tuple']['close_account(address)(uint64,uint64)']>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns['close_account(address)(uint64,uint64)'] | undefined]>
+  close_account(params?: CallParams<ZeroCouponBondArgs['obj']["close_account(address)(uint64,uint64)"] | ZeroCouponBondArgs['tuple']["close_account(address)(uint64,uint64)"]>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns["close_account(address)(uint64,uint64)"] | undefined]>
 
   /**
    * Calls the primary_distribution(address,uint64)uint64 ABI method.
@@ -2771,7 +2771,7 @@ export type ZeroCouponBondComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  primary_distribution(params?: CallParams<ZeroCouponBondArgs['obj']['primary_distribution(address,uint64)uint64'] | ZeroCouponBondArgs['tuple']['primary_distribution(address,uint64)uint64']>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns['primary_distribution(address,uint64)uint64'] | undefined]>
+  primary_distribution(params?: CallParams<ZeroCouponBondArgs['obj']["primary_distribution(address,uint64)uint64"] | ZeroCouponBondArgs['tuple']["primary_distribution(address,uint64)uint64"]>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns["primary_distribution(address,uint64)uint64"] | undefined]>
 
   /**
    * Calls the set_asset_suspension(bool)uint64 ABI method.
@@ -2782,7 +2782,7 @@ export type ZeroCouponBondComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  set_asset_suspension(params?: CallParams<ZeroCouponBondArgs['obj']['set_asset_suspension(bool)uint64'] | ZeroCouponBondArgs['tuple']['set_asset_suspension(bool)uint64']>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns['set_asset_suspension(bool)uint64'] | undefined]>
+  set_asset_suspension(params?: CallParams<ZeroCouponBondArgs['obj']["set_asset_suspension(bool)uint64"] | ZeroCouponBondArgs['tuple']["set_asset_suspension(bool)uint64"]>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns["set_asset_suspension(bool)uint64"] | undefined]>
 
   /**
    * Calls the set_account_suspension(address,bool)uint64 ABI method.
@@ -2793,7 +2793,7 @@ export type ZeroCouponBondComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  set_account_suspension(params?: CallParams<ZeroCouponBondArgs['obj']['set_account_suspension(address,bool)uint64'] | ZeroCouponBondArgs['tuple']['set_account_suspension(address,bool)uint64']>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns['set_account_suspension(address,bool)uint64'] | undefined]>
+  set_account_suspension(params?: CallParams<ZeroCouponBondArgs['obj']["set_account_suspension(address,bool)uint64"] | ZeroCouponBondArgs['tuple']["set_account_suspension(address,bool)uint64"]>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns["set_account_suspension(address,bool)uint64"] | undefined]>
 
   /**
    * Calls the set_default_status(bool)void ABI method.
@@ -2804,7 +2804,7 @@ export type ZeroCouponBondComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  set_default_status(params?: CallParams<ZeroCouponBondArgs['obj']['set_default_status(bool)void'] | ZeroCouponBondArgs['tuple']['set_default_status(bool)void']>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns['set_default_status(bool)void'] | undefined]>
+  set_default_status(params?: CallParams<ZeroCouponBondArgs['obj']["set_default_status(bool)void"] | ZeroCouponBondArgs['tuple']["set_default_status(bool)void"]>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns["set_default_status(bool)void"] | undefined]>
 
   /**
    * Calls the get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8) ABI method.
@@ -2815,7 +2815,7 @@ export type ZeroCouponBondComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  get_asset_info(params?: CallParams<ZeroCouponBondArgs['obj']['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)'] | ZeroCouponBondArgs['tuple']['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)']>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns['get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)'] | undefined]>
+  get_asset_info(params?: CallParams<ZeroCouponBondArgs['obj']["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"] | ZeroCouponBondArgs['tuple']["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"]>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns["get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)"] | undefined]>
 
   /**
    * Calls the get_account_info(address)(address,uint64,uint64,uint64,bool) ABI method.
@@ -2826,7 +2826,7 @@ export type ZeroCouponBondComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  get_account_info(params?: CallParams<ZeroCouponBondArgs['obj']['get_account_info(address)(address,uint64,uint64,uint64,bool)'] | ZeroCouponBondArgs['tuple']['get_account_info(address)(address,uint64,uint64,uint64,bool)']>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns['get_account_info(address)(address,uint64,uint64,uint64,bool)'] | undefined]>
+  get_account_info(params?: CallParams<ZeroCouponBondArgs['obj']["get_account_info(address)(address,uint64,uint64,uint64,bool)"] | ZeroCouponBondArgs['tuple']["get_account_info(address)(address,uint64,uint64,uint64,bool)"]>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns["get_account_info(address)(address,uint64,uint64,uint64,bool)"] | undefined]>
 
   /**
    * Calls the get_time_events()uint64[] ABI method.
@@ -2837,7 +2837,7 @@ export type ZeroCouponBondComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  get_time_events(params?: CallParams<ZeroCouponBondArgs['obj']['get_time_events()uint64[]'] | ZeroCouponBondArgs['tuple']['get_time_events()uint64[]']>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns['get_time_events()uint64[]'] | undefined]>
+  get_time_events(params?: CallParams<ZeroCouponBondArgs['obj']["get_time_events()uint64[]"] | ZeroCouponBondArgs['tuple']["get_time_events()uint64[]"]>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns["get_time_events()uint64[]"] | undefined]>
 
   /**
    * Calls the get_secondary_market_schedule()uint64[] ABI method.
@@ -2848,7 +2848,7 @@ export type ZeroCouponBondComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  get_secondary_market_schedule(params?: CallParams<ZeroCouponBondArgs['obj']['get_secondary_market_schedule()uint64[]'] | ZeroCouponBondArgs['tuple']['get_secondary_market_schedule()uint64[]']>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns['get_secondary_market_schedule()uint64[]'] | undefined]>
+  get_secondary_market_schedule(params?: CallParams<ZeroCouponBondArgs['obj']["get_secondary_market_schedule()uint64[]"] | ZeroCouponBondArgs['tuple']["get_secondary_market_schedule()uint64[]"]>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns["get_secondary_market_schedule()uint64[]"] | undefined]>
 
   /**
    * Calls the get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string) ABI method.
@@ -2859,7 +2859,7 @@ export type ZeroCouponBondComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  get_asset_metadata(params?: CallParams<ZeroCouponBondArgs['obj']['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)'] | ZeroCouponBondArgs['tuple']['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)']>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns['get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)'] | undefined]>
+  get_asset_metadata(params?: CallParams<ZeroCouponBondArgs['obj']["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"] | ZeroCouponBondArgs['tuple']["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"]>): ZeroCouponBondComposer<[...TReturns, ZeroCouponBondReturns["get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)"] | undefined]>
 
   /**
    * Gets available update methods

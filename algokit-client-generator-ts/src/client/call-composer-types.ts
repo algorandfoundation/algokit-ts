@@ -104,7 +104,7 @@ function* callComposerTypeNoops({ app, name, callConfig, methodSignatureToUnique
       },
       returns: `The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions`,
     })
-    yield `${methodName}(params?: CallParams<${name}Args['obj']['${methodSigSafe}'] | ${name}Args['tuple']['${methodSigSafe}']>): ${name}Composer<[...TReturns, ${name}Returns['${methodSigSafe}'] | undefined]>`
+    yield `${methodName}(params?: CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]>): ${name}Composer<[...TReturns, ${name}Returns[${methodSigSafe}] | undefined]>`
     yield NewLine
   }
 }
@@ -146,9 +146,9 @@ function* callComposerOperationMethodType(
         const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(methodSig)
         yield `${sanitizer.makeSafeMethodIdentifier(uniqueName)}(params${
           onComplete?.isOptional !== false ? '?' : ''
-        }: CallParams<${name}Args['obj']['${methodSigSafe}'] | ${name}Args['tuple']['${methodSigSafe}']>${includeCompilation ? ' & AppClientCompilationParams' : ''}${
+        }: CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]>${includeCompilation ? ' & AppClientCompilationParams' : ''}${
           onComplete?.type ? ` & ${onComplete.type}` : ''
-        }): ${name}Composer<[...TReturns, ${name}Returns['${methodSigSafe}'] | undefined]>`
+        }): ${name}Composer<[...TReturns, ${name}Returns[${methodSigSafe}] | undefined]>`
       }
     }
     yield DecIndentAndCloseBlock
