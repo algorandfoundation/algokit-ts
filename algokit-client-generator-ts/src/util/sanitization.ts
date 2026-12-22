@@ -10,6 +10,9 @@ const replaceInvalidWithUnderscore = (value: string) => value.replace(/[^a-z0-9_
 export const toLiteral = (value: unknown) =>
   JSON.stringify(value).replace(/[\u2028\u2029]/g, (char) => (char === '\u2028' ? '\\u2028' : '\\u2029'))
 
+/** Same as `toLiteral`, but for a string in single quotes */
+const toSingleQuotedLiteral = (value: string) => `'${toLiteral(value).slice(1, -1).replaceAll("'", "\\'")}'`
+
 /** Gets the name of the property defined by the result of `makeSafePropertyIdentifier` or `makeSafeMethodIdentifier`, which may be a quoted literal */
 export const getPropertyName = (identifier: string): string => (identifier.startsWith('"') ? JSON.parse(identifier) : identifier)
 
@@ -46,7 +49,7 @@ const defaultSanitiser: Sanitizer = {
     return camelCase(replaceInvalidWithUnderscore(value), options)
   },
   makeSafeStringTypeLiteral(value: string): string {
-    return toLiteral(value)
+    return toSingleQuotedLiteral(value)
   },
   getSafeMemberAccessor(value: string): string {
     return this.isSafeVariableIdentifier(value) ? `.${value}` : `[${this.makeSafeStringTypeLiteral(value)}]`
@@ -58,10 +61,10 @@ const preservingSanitiser: Sanitizer = {
     return /^[a-z$_][a-z0-9_$]*$/i.test(value)
   },
   makeSafeMethodIdentifier(value: string): string {
-    return this.isSafeVariableIdentifier(value) ? value : this.makeSafeStringTypeLiteral(value)
+    return this.isSafeVariableIdentifier(value) ? value : toLiteral(value)
   },
   makeSafePropertyIdentifier(value: string): string {
-    return this.isSafeVariableIdentifier(value) ? value : this.makeSafeStringTypeLiteral(value)
+    return this.isSafeVariableIdentifier(value) ? value : toLiteral(value)
   },
   makeSafeTypeIdentifier(value: string): string {
     return replaceInvalidWithUnderscore(value)
@@ -70,7 +73,7 @@ const preservingSanitiser: Sanitizer = {
     return replaceInvalidWithUnderscore(value)
   },
   makeSafeStringTypeLiteral(value: string): string {
-    return toLiteral(value)
+    return toSingleQuotedLiteral(value)
   },
   getSafeMemberAccessor(value: string): string {
     return this.isSafeVariableIdentifier(value) ? `.${value}` : `[${this.makeSafeStringTypeLiteral(value)}]`

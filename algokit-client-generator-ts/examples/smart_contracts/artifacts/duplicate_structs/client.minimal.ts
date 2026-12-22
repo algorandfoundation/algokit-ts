@@ -85,15 +85,15 @@ export type DuplicateStructsArgs = {
    * The object representation of the arguments for each method
    */
   obj: {
-    "method_a_that_uses_struct()(uint64,uint64)": Record<string, never>
-    "method_b_that_uses_same_struct()(uint64,uint64)": Record<string, never>
+    'method_a_that_uses_struct()(uint64,uint64)': Record<string, never>
+    'method_b_that_uses_same_struct()(uint64,uint64)': Record<string, never>
   }
   /**
    * The tuple representation of the arguments for each method
    */
   tuple: {
-    "method_a_that_uses_struct()(uint64,uint64)": []
-    "method_b_that_uses_same_struct()(uint64,uint64)": []
+    'method_a_that_uses_struct()(uint64,uint64)': []
+    'method_b_that_uses_same_struct()(uint64,uint64)': []
   }
 }
 
@@ -101,8 +101,8 @@ export type DuplicateStructsArgs = {
  * The return type for each method
  */
 export type DuplicateStructsReturns = {
-  "method_a_that_uses_struct()(uint64,uint64)": SomeStruct
-  "method_b_that_uses_same_struct()(uint64,uint64)": SomeStruct
+  'method_a_that_uses_struct()(uint64,uint64)': SomeStruct
+  'method_b_that_uses_same_struct()(uint64,uint64)': SomeStruct
 }
 
 /**
@@ -113,15 +113,15 @@ export type DuplicateStructsTypes = {
    * Maps method signatures / names to their argument and return types.
    */
   methods:
-    & Record<"method_a_that_uses_struct()(uint64,uint64)" | "method_a_that_uses_struct", {
-      argsObj: DuplicateStructsArgs['obj']["method_a_that_uses_struct()(uint64,uint64)"]
-      argsTuple: DuplicateStructsArgs['tuple']["method_a_that_uses_struct()(uint64,uint64)"]
-      returns: DuplicateStructsReturns["method_a_that_uses_struct()(uint64,uint64)"]
+    & Record<'method_a_that_uses_struct()(uint64,uint64)' | 'method_a_that_uses_struct', {
+      argsObj: DuplicateStructsArgs['obj']['method_a_that_uses_struct()(uint64,uint64)']
+      argsTuple: DuplicateStructsArgs['tuple']['method_a_that_uses_struct()(uint64,uint64)']
+      returns: DuplicateStructsReturns['method_a_that_uses_struct()(uint64,uint64)']
     }>
-    & Record<"method_b_that_uses_same_struct()(uint64,uint64)" | "method_b_that_uses_same_struct", {
-      argsObj: DuplicateStructsArgs['obj']["method_b_that_uses_same_struct()(uint64,uint64)"]
-      argsTuple: DuplicateStructsArgs['tuple']["method_b_that_uses_same_struct()(uint64,uint64)"]
-      returns: DuplicateStructsReturns["method_b_that_uses_same_struct()(uint64,uint64)"]
+    & Record<'method_b_that_uses_same_struct()(uint64,uint64)' | 'method_b_that_uses_same_struct', {
+      argsObj: DuplicateStructsArgs['obj']['method_b_that_uses_same_struct()(uint64,uint64)']
+      argsTuple: DuplicateStructsArgs['tuple']['method_b_that_uses_same_struct()(uint64,uint64)']
+      returns: DuplicateStructsReturns['method_b_that_uses_same_struct()(uint64,uint64)']
     }>
 }
 
@@ -164,10 +164,10 @@ export abstract class DuplicateStructsParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static methodAThatUsesStruct(params: CallParams<DuplicateStructsArgs['obj']["method_a_that_uses_struct()(uint64,uint64)"] | DuplicateStructsArgs['tuple']["method_a_that_uses_struct()(uint64,uint64)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static methodAThatUsesStruct(params: CallParams<DuplicateStructsArgs['obj']['method_a_that_uses_struct()(uint64,uint64)'] | DuplicateStructsArgs['tuple']['method_a_that_uses_struct()(uint64,uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "method_a_that_uses_struct()(uint64,uint64)" as const,
+      method: 'method_a_that_uses_struct()(uint64,uint64)' as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -177,10 +177,10 @@ export abstract class DuplicateStructsParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static methodBThatUsesSameStruct(params: CallParams<DuplicateStructsArgs['obj']["method_b_that_uses_same_struct()(uint64,uint64)"] | DuplicateStructsArgs['tuple']["method_b_that_uses_same_struct()(uint64,uint64)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static methodBThatUsesSameStruct(params: CallParams<DuplicateStructsArgs['obj']['method_b_that_uses_same_struct()(uint64,uint64)'] | DuplicateStructsArgs['tuple']['method_b_that_uses_same_struct()(uint64,uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "method_b_that_uses_same_struct()(uint64,uint64)" as const,
+      method: 'method_b_that_uses_same_struct()(uint64,uint64)' as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -289,7 +289,7 @@ export class DuplicateStructsClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    methodAThatUsesStruct: (params: CallParams<DuplicateStructsArgs['obj']["method_a_that_uses_struct()(uint64,uint64)"] | DuplicateStructsArgs['tuple']["method_a_that_uses_struct()(uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    methodAThatUsesStruct: (params: CallParams<DuplicateStructsArgs['obj']['method_a_that_uses_struct()(uint64,uint64)'] | DuplicateStructsArgs['tuple']['method_a_that_uses_struct()(uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.params.call(DuplicateStructsParamsFactory.methodAThatUsesStruct(params))
     },
 
@@ -299,7 +299,7 @@ export class DuplicateStructsClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    methodBThatUsesSameStruct: (params: CallParams<DuplicateStructsArgs['obj']["method_b_that_uses_same_struct()(uint64,uint64)"] | DuplicateStructsArgs['tuple']["method_b_that_uses_same_struct()(uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    methodBThatUsesSameStruct: (params: CallParams<DuplicateStructsArgs['obj']['method_b_that_uses_same_struct()(uint64,uint64)'] | DuplicateStructsArgs['tuple']['method_b_that_uses_same_struct()(uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.params.call(DuplicateStructsParamsFactory.methodBThatUsesSameStruct(params))
     },
 
@@ -325,7 +325,7 @@ export class DuplicateStructsClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    methodAThatUsesStruct: (params: CallParams<DuplicateStructsArgs['obj']["method_a_that_uses_struct()(uint64,uint64)"] | DuplicateStructsArgs['tuple']["method_a_that_uses_struct()(uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    methodAThatUsesStruct: (params: CallParams<DuplicateStructsArgs['obj']['method_a_that_uses_struct()(uint64,uint64)'] | DuplicateStructsArgs['tuple']['method_a_that_uses_struct()(uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.createTransaction.call(DuplicateStructsParamsFactory.methodAThatUsesStruct(params))
     },
 
@@ -335,7 +335,7 @@ export class DuplicateStructsClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    methodBThatUsesSameStruct: (params: CallParams<DuplicateStructsArgs['obj']["method_b_that_uses_same_struct()(uint64,uint64)"] | DuplicateStructsArgs['tuple']["method_b_that_uses_same_struct()(uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    methodBThatUsesSameStruct: (params: CallParams<DuplicateStructsArgs['obj']['method_b_that_uses_same_struct()(uint64,uint64)'] | DuplicateStructsArgs['tuple']['method_b_that_uses_same_struct()(uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.createTransaction.call(DuplicateStructsParamsFactory.methodBThatUsesSameStruct(params))
     },
 
@@ -361,9 +361,9 @@ export class DuplicateStructsClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    methodAThatUsesStruct: async (params: CallParams<DuplicateStructsArgs['obj']["method_a_that_uses_struct()(uint64,uint64)"] | DuplicateStructsArgs['tuple']["method_a_that_uses_struct()(uint64,uint64)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    methodAThatUsesStruct: async (params: CallParams<DuplicateStructsArgs['obj']['method_a_that_uses_struct()(uint64,uint64)'] | DuplicateStructsArgs['tuple']['method_a_that_uses_struct()(uint64,uint64)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       const result = await this.appClient.send.call(DuplicateStructsParamsFactory.methodAThatUsesStruct(params))
-      return {...result, return: result.return as unknown as (undefined | DuplicateStructsReturns["method_a_that_uses_struct()(uint64,uint64)"])}
+      return {...result, return: result.return as unknown as (undefined | DuplicateStructsReturns['method_a_that_uses_struct()(uint64,uint64)'])}
     },
 
     /**
@@ -372,9 +372,9 @@ export class DuplicateStructsClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    methodBThatUsesSameStruct: async (params: CallParams<DuplicateStructsArgs['obj']["method_b_that_uses_same_struct()(uint64,uint64)"] | DuplicateStructsArgs['tuple']["method_b_that_uses_same_struct()(uint64,uint64)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    methodBThatUsesSameStruct: async (params: CallParams<DuplicateStructsArgs['obj']['method_b_that_uses_same_struct()(uint64,uint64)'] | DuplicateStructsArgs['tuple']['method_b_that_uses_same_struct()(uint64,uint64)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       const result = await this.appClient.send.call(DuplicateStructsParamsFactory.methodBThatUsesSameStruct(params))
-      return {...result, return: result.return as unknown as (undefined | DuplicateStructsReturns["method_b_that_uses_same_struct()(uint64,uint64)"])}
+      return {...result, return: result.return as unknown as (undefined | DuplicateStructsReturns['method_b_that_uses_same_struct()(uint64,uint64)'])}
     },
 
   }
@@ -404,17 +404,17 @@ export class DuplicateStructsClient {
       /**
        * Add a method_a_that_uses_struct()(uint64,uint64) method call against the DuplicateStructs contract
        */
-      methodAThatUsesStruct(params: CallParams<DuplicateStructsArgs['obj']["method_a_that_uses_struct()(uint64,uint64)"] | DuplicateStructsArgs['tuple']["method_a_that_uses_struct()(uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      methodAThatUsesStruct(params: CallParams<DuplicateStructsArgs['obj']['method_a_that_uses_struct()(uint64,uint64)'] | DuplicateStructsArgs['tuple']['method_a_that_uses_struct()(uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.methodAThatUsesStruct(params)))
-        resultMappers.push((v) => client.decodeReturnValue("method_a_that_uses_struct()(uint64,uint64)", v))
+        resultMappers.push((v) => client.decodeReturnValue('method_a_that_uses_struct()(uint64,uint64)', v))
         return this
       },
       /**
        * Add a method_b_that_uses_same_struct()(uint64,uint64) method call against the DuplicateStructs contract
        */
-      methodBThatUsesSameStruct(params: CallParams<DuplicateStructsArgs['obj']["method_b_that_uses_same_struct()(uint64,uint64)"] | DuplicateStructsArgs['tuple']["method_b_that_uses_same_struct()(uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      methodBThatUsesSameStruct(params: CallParams<DuplicateStructsArgs['obj']['method_b_that_uses_same_struct()(uint64,uint64)'] | DuplicateStructsArgs['tuple']['method_b_that_uses_same_struct()(uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.methodBThatUsesSameStruct(params)))
-        resultMappers.push((v) => client.decodeReturnValue("method_b_that_uses_same_struct()(uint64,uint64)", v))
+        resultMappers.push((v) => client.decodeReturnValue('method_b_that_uses_same_struct()(uint64,uint64)', v))
         return this
       },
       /**
@@ -459,7 +459,7 @@ export type DuplicateStructsComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  methodAThatUsesStruct(params?: CallParams<DuplicateStructsArgs['obj']["method_a_that_uses_struct()(uint64,uint64)"] | DuplicateStructsArgs['tuple']["method_a_that_uses_struct()(uint64,uint64)"]>): DuplicateStructsComposer<[...TReturns, DuplicateStructsReturns["method_a_that_uses_struct()(uint64,uint64)"] | undefined]>
+  methodAThatUsesStruct(params?: CallParams<DuplicateStructsArgs['obj']['method_a_that_uses_struct()(uint64,uint64)'] | DuplicateStructsArgs['tuple']['method_a_that_uses_struct()(uint64,uint64)']>): DuplicateStructsComposer<[...TReturns, DuplicateStructsReturns['method_a_that_uses_struct()(uint64,uint64)'] | undefined]>
 
   /**
    * Calls the method_b_that_uses_same_struct()(uint64,uint64) ABI method.
@@ -468,7 +468,7 @@ export type DuplicateStructsComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  methodBThatUsesSameStruct(params?: CallParams<DuplicateStructsArgs['obj']["method_b_that_uses_same_struct()(uint64,uint64)"] | DuplicateStructsArgs['tuple']["method_b_that_uses_same_struct()(uint64,uint64)"]>): DuplicateStructsComposer<[...TReturns, DuplicateStructsReturns["method_b_that_uses_same_struct()(uint64,uint64)"] | undefined]>
+  methodBThatUsesSameStruct(params?: CallParams<DuplicateStructsArgs['obj']['method_b_that_uses_same_struct()(uint64,uint64)'] | DuplicateStructsArgs['tuple']['method_b_that_uses_same_struct()(uint64,uint64)']>): DuplicateStructsComposer<[...TReturns, DuplicateStructsReturns['method_b_that_uses_same_struct()(uint64,uint64)'] | undefined]>
 
   /**
    * Makes a clear_state call to an existing instance of the DuplicateStructs smart contract.

@@ -70,14 +70,14 @@ export type NestedArgs = {
    * The object representation of the arguments for each method
    */
   obj: {
-    "add(uint64,uint64)uint64": {
+    'add(uint64,uint64)uint64': {
       a: bigint | number
       b: bigint | number
     }
-    "get_pay_txn_amount(pay)uint64": {
+    'get_pay_txn_amount(pay)uint64': {
       pay_txn: AppMethodCallTransactionArgument
     }
-    "nested_method_call(string,pay,appl)byte[]": {
+    'nested_method_call(string,pay,appl)byte[]': {
       _: string
       _pay_txn?: AppMethodCallTransactionArgument
       method_call: AppMethodCallTransactionArgument
@@ -87,9 +87,9 @@ export type NestedArgs = {
    * The tuple representation of the arguments for each method
    */
   tuple: {
-    "add(uint64,uint64)uint64": [a: bigint | number, b: bigint | number]
-    "get_pay_txn_amount(pay)uint64": [pay_txn: AppMethodCallTransactionArgument]
-    "nested_method_call(string,pay,appl)byte[]": [_: string, _pay_txn: AppMethodCallTransactionArgument | undefined, method_call: AppMethodCallTransactionArgument]
+    'add(uint64,uint64)uint64': [a: bigint | number, b: bigint | number]
+    'get_pay_txn_amount(pay)uint64': [pay_txn: AppMethodCallTransactionArgument]
+    'nested_method_call(string,pay,appl)byte[]': [_: string, _pay_txn: AppMethodCallTransactionArgument | undefined, method_call: AppMethodCallTransactionArgument]
   }
 }
 
@@ -97,9 +97,9 @@ export type NestedArgs = {
  * The return type for each method
  */
 export type NestedReturns = {
-  "add(uint64,uint64)uint64": bigint
-  "get_pay_txn_amount(pay)uint64": bigint
-  "nested_method_call(string,pay,appl)byte[]": Uint8Array
+  'add(uint64,uint64)uint64': bigint
+  'get_pay_txn_amount(pay)uint64': bigint
+  'nested_method_call(string,pay,appl)byte[]': Uint8Array
 }
 
 /**
@@ -110,20 +110,20 @@ export type NestedTypes = {
    * Maps method signatures / names to their argument and return types.
    */
   methods:
-    & Record<"add(uint64,uint64)uint64" | "add", {
-      argsObj: NestedArgs['obj']["add(uint64,uint64)uint64"]
-      argsTuple: NestedArgs['tuple']["add(uint64,uint64)uint64"]
-      returns: NestedReturns["add(uint64,uint64)uint64"]
+    & Record<'add(uint64,uint64)uint64' | 'add', {
+      argsObj: NestedArgs['obj']['add(uint64,uint64)uint64']
+      argsTuple: NestedArgs['tuple']['add(uint64,uint64)uint64']
+      returns: NestedReturns['add(uint64,uint64)uint64']
     }>
-    & Record<"get_pay_txn_amount(pay)uint64" | "get_pay_txn_amount", {
-      argsObj: NestedArgs['obj']["get_pay_txn_amount(pay)uint64"]
-      argsTuple: NestedArgs['tuple']["get_pay_txn_amount(pay)uint64"]
-      returns: NestedReturns["get_pay_txn_amount(pay)uint64"]
+    & Record<'get_pay_txn_amount(pay)uint64' | 'get_pay_txn_amount', {
+      argsObj: NestedArgs['obj']['get_pay_txn_amount(pay)uint64']
+      argsTuple: NestedArgs['tuple']['get_pay_txn_amount(pay)uint64']
+      returns: NestedReturns['get_pay_txn_amount(pay)uint64']
     }>
-    & Record<"nested_method_call(string,pay,appl)byte[]" | "nested_method_call", {
-      argsObj: NestedArgs['obj']["nested_method_call(string,pay,appl)byte[]"]
-      argsTuple: NestedArgs['tuple']["nested_method_call(string,pay,appl)byte[]"]
-      returns: NestedReturns["nested_method_call(string,pay,appl)byte[]"]
+    & Record<'nested_method_call(string,pay,appl)byte[]' | 'nested_method_call', {
+      argsObj: NestedArgs['obj']['nested_method_call(string,pay,appl)byte[]']
+      argsTuple: NestedArgs['tuple']['nested_method_call(string,pay,appl)byte[]']
+      returns: NestedReturns['nested_method_call(string,pay,appl)byte[]']
     }>
 }
 
@@ -181,10 +181,10 @@ export abstract class NestedParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static add(params: CallParams<NestedArgs['obj']["add(uint64,uint64)uint64"] | NestedArgs['tuple']["add(uint64,uint64)uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static add(params: CallParams<NestedArgs['obj']['add(uint64,uint64)uint64'] | NestedArgs['tuple']['add(uint64,uint64)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "add(uint64,uint64)uint64" as const,
+      method: 'add(uint64,uint64)uint64' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.a, params.args.b],
     }
   }
@@ -194,10 +194,10 @@ export abstract class NestedParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static get_pay_txn_amount(params: CallParams<NestedArgs['obj']["get_pay_txn_amount(pay)uint64"] | NestedArgs['tuple']["get_pay_txn_amount(pay)uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static get_pay_txn_amount(params: CallParams<NestedArgs['obj']['get_pay_txn_amount(pay)uint64'] | NestedArgs['tuple']['get_pay_txn_amount(pay)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "get_pay_txn_amount(pay)uint64" as const,
+      method: 'get_pay_txn_amount(pay)uint64' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.pay_txn],
     }
   }
@@ -207,10 +207,10 @@ export abstract class NestedParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static nested_method_call(params: CallParams<NestedArgs['obj']["nested_method_call(string,pay,appl)byte[]"] | NestedArgs['tuple']["nested_method_call(string,pay,appl)byte[]"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static nested_method_call(params: CallParams<NestedArgs['obj']['nested_method_call(string,pay,appl)byte[]'] | NestedArgs['tuple']['nested_method_call(string,pay,appl)byte[]']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "nested_method_call(string,pay,appl)byte[]" as const,
+      method: 'nested_method_call(string,pay,appl)byte[]' as const,
       args: Array.isArray(params.args) ? params.args : [params.args._, params.args._pay_txn, params.args.method_call],
     }
   }
@@ -460,7 +460,7 @@ export class NestedClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    add: (params: CallParams<NestedArgs['obj']["add(uint64,uint64)uint64"] | NestedArgs['tuple']["add(uint64,uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    add: (params: CallParams<NestedArgs['obj']['add(uint64,uint64)uint64'] | NestedArgs['tuple']['add(uint64,uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NestedParamsFactory.add(params))
     },
 
@@ -470,7 +470,7 @@ export class NestedClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    get_pay_txn_amount: (params: CallParams<NestedArgs['obj']["get_pay_txn_amount(pay)uint64"] | NestedArgs['tuple']["get_pay_txn_amount(pay)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    get_pay_txn_amount: (params: CallParams<NestedArgs['obj']['get_pay_txn_amount(pay)uint64'] | NestedArgs['tuple']['get_pay_txn_amount(pay)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NestedParamsFactory.get_pay_txn_amount(params))
     },
 
@@ -480,7 +480,7 @@ export class NestedClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    nested_method_call: (params: CallParams<NestedArgs['obj']["nested_method_call(string,pay,appl)byte[]"] | NestedArgs['tuple']["nested_method_call(string,pay,appl)byte[]"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    nested_method_call: (params: CallParams<NestedArgs['obj']['nested_method_call(string,pay,appl)byte[]'] | NestedArgs['tuple']['nested_method_call(string,pay,appl)byte[]']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(NestedParamsFactory.nested_method_call(params))
     },
 
@@ -506,7 +506,7 @@ export class NestedClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    add: (params: CallParams<NestedArgs['obj']["add(uint64,uint64)uint64"] | NestedArgs['tuple']["add(uint64,uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    add: (params: CallParams<NestedArgs['obj']['add(uint64,uint64)uint64'] | NestedArgs['tuple']['add(uint64,uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NestedParamsFactory.add(params))
     },
 
@@ -516,7 +516,7 @@ export class NestedClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    get_pay_txn_amount: (params: CallParams<NestedArgs['obj']["get_pay_txn_amount(pay)uint64"] | NestedArgs['tuple']["get_pay_txn_amount(pay)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    get_pay_txn_amount: (params: CallParams<NestedArgs['obj']['get_pay_txn_amount(pay)uint64'] | NestedArgs['tuple']['get_pay_txn_amount(pay)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NestedParamsFactory.get_pay_txn_amount(params))
     },
 
@@ -526,7 +526,7 @@ export class NestedClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    nested_method_call: (params: CallParams<NestedArgs['obj']["nested_method_call(string,pay,appl)byte[]"] | NestedArgs['tuple']["nested_method_call(string,pay,appl)byte[]"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    nested_method_call: (params: CallParams<NestedArgs['obj']['nested_method_call(string,pay,appl)byte[]'] | NestedArgs['tuple']['nested_method_call(string,pay,appl)byte[]']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(NestedParamsFactory.nested_method_call(params))
     },
 
@@ -552,9 +552,9 @@ export class NestedClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    add: async (params: CallParams<NestedArgs['obj']["add(uint64,uint64)uint64"] | NestedArgs['tuple']["add(uint64,uint64)uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    add: async (params: CallParams<NestedArgs['obj']['add(uint64,uint64)uint64'] | NestedArgs['tuple']['add(uint64,uint64)uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NestedParamsFactory.add(params))
-      return {...result, return: result.return as unknown as (undefined | NestedReturns["add(uint64,uint64)uint64"])}
+      return {...result, return: result.return as unknown as (undefined | NestedReturns['add(uint64,uint64)uint64'])}
     },
 
     /**
@@ -563,9 +563,9 @@ export class NestedClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    get_pay_txn_amount: async (params: CallParams<NestedArgs['obj']["get_pay_txn_amount(pay)uint64"] | NestedArgs['tuple']["get_pay_txn_amount(pay)uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    get_pay_txn_amount: async (params: CallParams<NestedArgs['obj']['get_pay_txn_amount(pay)uint64'] | NestedArgs['tuple']['get_pay_txn_amount(pay)uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NestedParamsFactory.get_pay_txn_amount(params))
-      return {...result, return: result.return as unknown as (undefined | NestedReturns["get_pay_txn_amount(pay)uint64"])}
+      return {...result, return: result.return as unknown as (undefined | NestedReturns['get_pay_txn_amount(pay)uint64'])}
     },
 
     /**
@@ -574,9 +574,9 @@ export class NestedClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    nested_method_call: async (params: CallParams<NestedArgs['obj']["nested_method_call(string,pay,appl)byte[]"] | NestedArgs['tuple']["nested_method_call(string,pay,appl)byte[]"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    nested_method_call: async (params: CallParams<NestedArgs['obj']['nested_method_call(string,pay,appl)byte[]'] | NestedArgs['tuple']['nested_method_call(string,pay,appl)byte[]']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(NestedParamsFactory.nested_method_call(params))
-      return {...result, return: result.return as unknown as (undefined | NestedReturns["nested_method_call(string,pay,appl)byte[]"])}
+      return {...result, return: result.return as unknown as (undefined | NestedReturns['nested_method_call(string,pay,appl)byte[]'])}
     },
 
   }
@@ -606,25 +606,25 @@ export class NestedClient {
       /**
        * Add a add(uint64,uint64)uint64 method call against the Nested contract
        */
-      add(params: CallParams<NestedArgs['obj']["add(uint64,uint64)uint64"] | NestedArgs['tuple']["add(uint64,uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      add(params: CallParams<NestedArgs['obj']['add(uint64,uint64)uint64'] | NestedArgs['tuple']['add(uint64,uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.add(params)))
-        resultMappers.push((v) => client.decodeReturnValue("add(uint64,uint64)uint64", v))
+        resultMappers.push((v) => client.decodeReturnValue('add(uint64,uint64)uint64', v))
         return this
       },
       /**
        * Add a get_pay_txn_amount(pay)uint64 method call against the Nested contract
        */
-      get_pay_txn_amount(params: CallParams<NestedArgs['obj']["get_pay_txn_amount(pay)uint64"] | NestedArgs['tuple']["get_pay_txn_amount(pay)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      get_pay_txn_amount(params: CallParams<NestedArgs['obj']['get_pay_txn_amount(pay)uint64'] | NestedArgs['tuple']['get_pay_txn_amount(pay)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.get_pay_txn_amount(params)))
-        resultMappers.push((v) => client.decodeReturnValue("get_pay_txn_amount(pay)uint64", v))
+        resultMappers.push((v) => client.decodeReturnValue('get_pay_txn_amount(pay)uint64', v))
         return this
       },
       /**
        * Add a nested_method_call(string,pay,appl)byte[] method call against the Nested contract
        */
-      nested_method_call(params: CallParams<NestedArgs['obj']["nested_method_call(string,pay,appl)byte[]"] | NestedArgs['tuple']["nested_method_call(string,pay,appl)byte[]"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      nested_method_call(params: CallParams<NestedArgs['obj']['nested_method_call(string,pay,appl)byte[]'] | NestedArgs['tuple']['nested_method_call(string,pay,appl)byte[]']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.nested_method_call(params)))
-        resultMappers.push((v) => client.decodeReturnValue("nested_method_call(string,pay,appl)byte[]", v))
+        resultMappers.push((v) => client.decodeReturnValue('nested_method_call(string,pay,appl)byte[]', v))
         return this
       },
       /**
@@ -669,7 +669,7 @@ export type NestedComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  add(params?: CallParams<NestedArgs['obj']["add(uint64,uint64)uint64"] | NestedArgs['tuple']["add(uint64,uint64)uint64"]>): NestedComposer<[...TReturns, NestedReturns["add(uint64,uint64)uint64"] | undefined]>
+  add(params?: CallParams<NestedArgs['obj']['add(uint64,uint64)uint64'] | NestedArgs['tuple']['add(uint64,uint64)uint64']>): NestedComposer<[...TReturns, NestedReturns['add(uint64,uint64)uint64'] | undefined]>
 
   /**
    * Calls the get_pay_txn_amount(pay)uint64 ABI method.
@@ -678,7 +678,7 @@ export type NestedComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  get_pay_txn_amount(params?: CallParams<NestedArgs['obj']["get_pay_txn_amount(pay)uint64"] | NestedArgs['tuple']["get_pay_txn_amount(pay)uint64"]>): NestedComposer<[...TReturns, NestedReturns["get_pay_txn_amount(pay)uint64"] | undefined]>
+  get_pay_txn_amount(params?: CallParams<NestedArgs['obj']['get_pay_txn_amount(pay)uint64'] | NestedArgs['tuple']['get_pay_txn_amount(pay)uint64']>): NestedComposer<[...TReturns, NestedReturns['get_pay_txn_amount(pay)uint64'] | undefined]>
 
   /**
    * Calls the nested_method_call(string,pay,appl)byte[] ABI method.
@@ -687,7 +687,7 @@ export type NestedComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  nested_method_call(params?: CallParams<NestedArgs['obj']["nested_method_call(string,pay,appl)byte[]"] | NestedArgs['tuple']["nested_method_call(string,pay,appl)byte[]"]>): NestedComposer<[...TReturns, NestedReturns["nested_method_call(string,pay,appl)byte[]"] | undefined]>
+  nested_method_call(params?: CallParams<NestedArgs['obj']['nested_method_call(string,pay,appl)byte[]'] | NestedArgs['tuple']['nested_method_call(string,pay,appl)byte[]']>): NestedComposer<[...TReturns, NestedReturns['nested_method_call(string,pay,appl)byte[]'] | undefined]>
 
   /**
    * Makes a clear_state call to an existing instance of the Nested smart contract.

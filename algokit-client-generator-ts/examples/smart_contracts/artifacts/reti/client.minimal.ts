@@ -251,70 +251,70 @@ export type ValidatorRegistryArgs = {
    * The object representation of the arguments for each method
    */
   obj: {
-    "createApplication()void": Record<string, never>
-    "initStakingContract(uint64)void": {
+    'createApplication()void': Record<string, never>
+    'initStakingContract(uint64)void': {
       approvalProgramSize: bigint | number
     }
-    "loadStakingContractData(uint64,byte[])void": {
+    'loadStakingContractData(uint64,byte[])void': {
       offset: bigint | number
       data: Uint8Array
     }
-    "finalizeStakingContract()void": Record<string, never>
-    "gas()void": Record<string, never>
-    "getMbrAmounts()(uint64,uint64,uint64,uint64)": Record<string, never>
-    "getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)": Record<string, never>
-    "getNumValidators()uint64": Record<string, never>
-    "getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)": {
+    'finalizeStakingContract()void': Record<string, never>
+    'gas()void': Record<string, never>
+    'getMbrAmounts()(uint64,uint64,uint64,uint64)': Record<string, never>
+    'getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)': Record<string, never>
+    'getNumValidators()uint64': Record<string, never>
+    'getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)': {
       validatorId: bigint | number
     }
-    "getValidatorState(uint64)(uint16,uint64,uint64,uint64)": {
+    'getValidatorState(uint64)(uint16,uint64,uint64,uint64)': {
       validatorId: bigint | number
     }
-    "getValidatorOwnerAndManager(uint64)(address,address)": {
+    'getValidatorOwnerAndManager(uint64)(address,address)': {
       validatorId: bigint | number
     }
-    "getPools(uint64)(uint64,uint16,uint64)[]": {
+    'getPools(uint64)(uint64,uint16,uint64)[]': {
       /**
        * PoolInfo[] - array of pools
        * Not callable from other contracts because 1K return but can be called w/ simulate which bumps log returns
        */
       validatorId: bigint | number
     }
-    "getPoolAppId(uint64,uint64)uint64": {
+    'getPoolAppId(uint64,uint64)uint64': {
       validatorId: bigint | number
       poolId: bigint | number
     }
-    "getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)": {
+    'getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)': {
       poolKey: ValidatorPoolKey
     }
-    "getCurMaxStakePerPool(uint64)uint64": {
+    'getCurMaxStakePerPool(uint64)uint64': {
       /**
        * The id of the validator.
        */
       validatorId: bigint | number
     }
-    "doesStakerNeedToPayMBR(address)bool": {
+    'doesStakerNeedToPayMBR(address)bool': {
       staker: string
     }
-    "getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]": {
+    'getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]': {
       /**
        * The account to retrieve staked pools for.
        *  ValidatorPoolKey[] - The array of staked pools for the account.
        */
       staker: string
     }
-    "getTokenPayoutRatio(uint64)(uint64[24],uint64)": {
+    'getTokenPayoutRatio(uint64)(uint64[24],uint64)': {
       /**
        * The id of the validator.
        *  PoolTokenPayoutRatio - The token payout ratio for the validator.
        */
       validatorId: bigint | number
     }
-    "getNodePoolAssignments(uint64)((uint64[3])[8])": {
+    'getNodePoolAssignments(uint64)((uint64[3])[8])': {
       validatorId: bigint | number
     }
-    "getNFDRegistryID()uint64": Record<string, never>
-    "addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64": {
+    'getNFDRegistryID()uint64': Record<string, never>
+    'addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64': {
       /**
        * payment from caller which covers mbr increase of new validator storage
        */
@@ -328,7 +328,7 @@ export type ValidatorRegistryArgs = {
        */
       config: ValidatorConfig
     }
-    "changeValidatorManager(uint64,address)void": {
+    'changeValidatorManager(uint64,address)void': {
       /**
        * The id of the validator to change the manager for.
        */
@@ -338,7 +338,7 @@ export type ValidatorRegistryArgs = {
        */
       manager: string
     }
-    "changeValidatorSunsetInfo(uint64,uint64,uint64)void": {
+    'changeValidatorSunsetInfo(uint64,uint64,uint64)void': {
       /**
        * The id of the validator to update.
        */
@@ -352,7 +352,7 @@ export type ValidatorRegistryArgs = {
        */
       sunsettingTo: bigint | number
     }
-    "changeValidatorNFD(uint64,uint64,string)void": {
+    'changeValidatorNFD(uint64,uint64,string)void': {
       /**
        * The id of the validator to update.
        */
@@ -366,11 +366,11 @@ export type ValidatorRegistryArgs = {
        */
       nfdName: string
     }
-    "changeValidatorCommissionAddress(uint64,address)void": {
+    'changeValidatorCommissionAddress(uint64,address)void': {
       validatorId: bigint | number
       commissionAddress: string
     }
-    "changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void": {
+    'changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void': {
       validatorId: bigint | number
       entryGatingType: bigint | number
       entryGatingAddress: string
@@ -378,7 +378,7 @@ export type ValidatorRegistryArgs = {
       gatingAssetMinBalance: bigint | number
       rewardPerPayout: bigint | number
     }
-    "addPool(pay,uint64,uint64)(uint64,uint64,uint64)": {
+    'addPool(pay,uint64,uint64)(uint64,uint64,uint64)': {
       /**
        * payment from caller which covers mbr increase of adding a new pool
        */
@@ -392,7 +392,7 @@ export type ValidatorRegistryArgs = {
        */
       nodeNum: bigint | number
     }
-    "addStake(pay,uint64,uint64)(uint64,uint64,uint64)": {
+    'addStake(pay,uint64,uint64)(uint64,uint64,uint64)': {
       /**
        * payment coming from staker to place into a pool
        */
@@ -408,13 +408,13 @@ export type ValidatorRegistryArgs = {
        */
       valueToVerify: bigint | number
     }
-    "setTokenPayoutRatio(uint64)(uint64[24],uint64)": {
+    'setTokenPayoutRatio(uint64)(uint64[24],uint64)': {
       /**
        * validator id (and thus pool) calling us.  Verified so that sender MUST be pool 1 of this validator.
        */
       validatorId: bigint | number
     }
-    "stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void": {
+    'stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void': {
       /**
        * ValidatorPoolKey type
        */
@@ -437,7 +437,7 @@ export type ValidatorRegistryArgs = {
        */
       saturatedBurnToFeeSink: bigint | number
     }
-    "stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void": {
+    'stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void': {
       /**
        * calling us from which stake was removed
        */
@@ -453,7 +453,7 @@ export type ValidatorRegistryArgs = {
       rewardRemoved: bigint | number
       stakerRemoved: boolean
     }
-    "findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)": {
+    'findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)': {
       /**
        * The id of the validator.
        */
@@ -467,7 +467,7 @@ export type ValidatorRegistryArgs = {
        */
       amountToStake: bigint | number
     }
-    "movePoolToNode(uint64,uint64,uint64)void": {
+    'movePoolToNode(uint64,uint64,uint64)void': {
       /**
        * The id of the validator.
        */
@@ -475,7 +475,7 @@ export type ValidatorRegistryArgs = {
       poolAppId: bigint | number
       nodeNum: bigint | number
     }
-    "emptyTokenRewards(uint64,address)uint64": {
+    'emptyTokenRewards(uint64,address)uint64': {
       /**
        * The id of the validator.
        */
@@ -490,40 +490,40 @@ export type ValidatorRegistryArgs = {
    * The tuple representation of the arguments for each method
    */
   tuple: {
-    "createApplication()void": []
-    "initStakingContract(uint64)void": [approvalProgramSize: bigint | number]
-    "loadStakingContractData(uint64,byte[])void": [offset: bigint | number, data: Uint8Array]
-    "finalizeStakingContract()void": []
-    "gas()void": []
-    "getMbrAmounts()(uint64,uint64,uint64,uint64)": []
-    "getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)": []
-    "getNumValidators()uint64": []
-    "getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)": [validatorId: bigint | number]
-    "getValidatorState(uint64)(uint16,uint64,uint64,uint64)": [validatorId: bigint | number]
-    "getValidatorOwnerAndManager(uint64)(address,address)": [validatorId: bigint | number]
-    "getPools(uint64)(uint64,uint16,uint64)[]": [validatorId: bigint | number]
-    "getPoolAppId(uint64,uint64)uint64": [validatorId: bigint | number, poolId: bigint | number]
-    "getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)": [poolKey: ValidatorPoolKey]
-    "getCurMaxStakePerPool(uint64)uint64": [validatorId: bigint | number]
-    "doesStakerNeedToPayMBR(address)bool": [staker: string]
-    "getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]": [staker: string]
-    "getTokenPayoutRatio(uint64)(uint64[24],uint64)": [validatorId: bigint | number]
-    "getNodePoolAssignments(uint64)((uint64[3])[8])": [validatorId: bigint | number]
-    "getNFDRegistryID()uint64": []
-    "addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64": [mbrPayment: AppMethodCallTransactionArgument, nfdName: string, config: ValidatorConfig]
-    "changeValidatorManager(uint64,address)void": [validatorId: bigint | number, manager: string]
-    "changeValidatorSunsetInfo(uint64,uint64,uint64)void": [validatorId: bigint | number, sunsettingOn: bigint | number, sunsettingTo: bigint | number]
-    "changeValidatorNFD(uint64,uint64,string)void": [validatorId: bigint | number, nfdAppId: bigint | number, nfdName: string]
-    "changeValidatorCommissionAddress(uint64,address)void": [validatorId: bigint | number, commissionAddress: string]
-    "changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void": [validatorId: bigint | number, entryGatingType: bigint | number, entryGatingAddress: string, entryGatingAssets: [bigint | number, bigint | number, bigint | number, bigint | number], gatingAssetMinBalance: bigint | number, rewardPerPayout: bigint | number]
-    "addPool(pay,uint64,uint64)(uint64,uint64,uint64)": [mbrPayment: AppMethodCallTransactionArgument, validatorId: bigint | number, nodeNum: bigint | number]
-    "addStake(pay,uint64,uint64)(uint64,uint64,uint64)": [stakedAmountPayment: AppMethodCallTransactionArgument, validatorId: bigint | number, valueToVerify: bigint | number]
-    "setTokenPayoutRatio(uint64)(uint64[24],uint64)": [validatorId: bigint | number]
-    "stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void": [poolKey: ValidatorPoolKey, algoToAdd: bigint | number, rewardTokenAmountReserved: bigint | number, validatorCommission: bigint | number, saturatedBurnToFeeSink: bigint | number]
-    "stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void": [poolKey: ValidatorPoolKey, staker: string, amountRemoved: bigint | number, rewardRemoved: bigint | number, stakerRemoved: boolean]
-    "findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)": [validatorId: bigint | number, staker: string, amountToStake: bigint | number]
-    "movePoolToNode(uint64,uint64,uint64)void": [validatorId: bigint | number, poolAppId: bigint | number, nodeNum: bigint | number]
-    "emptyTokenRewards(uint64,address)uint64": [validatorId: bigint | number, receiver: string]
+    'createApplication()void': []
+    'initStakingContract(uint64)void': [approvalProgramSize: bigint | number]
+    'loadStakingContractData(uint64,byte[])void': [offset: bigint | number, data: Uint8Array]
+    'finalizeStakingContract()void': []
+    'gas()void': []
+    'getMbrAmounts()(uint64,uint64,uint64,uint64)': []
+    'getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)': []
+    'getNumValidators()uint64': []
+    'getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)': [validatorId: bigint | number]
+    'getValidatorState(uint64)(uint16,uint64,uint64,uint64)': [validatorId: bigint | number]
+    'getValidatorOwnerAndManager(uint64)(address,address)': [validatorId: bigint | number]
+    'getPools(uint64)(uint64,uint16,uint64)[]': [validatorId: bigint | number]
+    'getPoolAppId(uint64,uint64)uint64': [validatorId: bigint | number, poolId: bigint | number]
+    'getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)': [poolKey: ValidatorPoolKey]
+    'getCurMaxStakePerPool(uint64)uint64': [validatorId: bigint | number]
+    'doesStakerNeedToPayMBR(address)bool': [staker: string]
+    'getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]': [staker: string]
+    'getTokenPayoutRatio(uint64)(uint64[24],uint64)': [validatorId: bigint | number]
+    'getNodePoolAssignments(uint64)((uint64[3])[8])': [validatorId: bigint | number]
+    'getNFDRegistryID()uint64': []
+    'addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64': [mbrPayment: AppMethodCallTransactionArgument, nfdName: string, config: ValidatorConfig]
+    'changeValidatorManager(uint64,address)void': [validatorId: bigint | number, manager: string]
+    'changeValidatorSunsetInfo(uint64,uint64,uint64)void': [validatorId: bigint | number, sunsettingOn: bigint | number, sunsettingTo: bigint | number]
+    'changeValidatorNFD(uint64,uint64,string)void': [validatorId: bigint | number, nfdAppId: bigint | number, nfdName: string]
+    'changeValidatorCommissionAddress(uint64,address)void': [validatorId: bigint | number, commissionAddress: string]
+    'changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void': [validatorId: bigint | number, entryGatingType: bigint | number, entryGatingAddress: string, entryGatingAssets: [bigint | number, bigint | number, bigint | number, bigint | number], gatingAssetMinBalance: bigint | number, rewardPerPayout: bigint | number]
+    'addPool(pay,uint64,uint64)(uint64,uint64,uint64)': [mbrPayment: AppMethodCallTransactionArgument, validatorId: bigint | number, nodeNum: bigint | number]
+    'addStake(pay,uint64,uint64)(uint64,uint64,uint64)': [stakedAmountPayment: AppMethodCallTransactionArgument, validatorId: bigint | number, valueToVerify: bigint | number]
+    'setTokenPayoutRatio(uint64)(uint64[24],uint64)': [validatorId: bigint | number]
+    'stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void': [poolKey: ValidatorPoolKey, algoToAdd: bigint | number, rewardTokenAmountReserved: bigint | number, validatorCommission: bigint | number, saturatedBurnToFeeSink: bigint | number]
+    'stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void': [poolKey: ValidatorPoolKey, staker: string, amountRemoved: bigint | number, rewardRemoved: bigint | number, stakerRemoved: boolean]
+    'findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)': [validatorId: bigint | number, staker: string, amountToStake: bigint | number]
+    'movePoolToNode(uint64,uint64,uint64)void': [validatorId: bigint | number, poolAppId: bigint | number, nodeNum: bigint | number]
+    'emptyTokenRewards(uint64,address)uint64': [validatorId: bigint | number, receiver: string]
   }
 }
 
@@ -531,40 +531,40 @@ export type ValidatorRegistryArgs = {
  * The return type for each method
  */
 export type ValidatorRegistryReturns = {
-  "createApplication()void": void
-  "initStakingContract(uint64)void": void
-  "loadStakingContractData(uint64,byte[])void": void
-  "finalizeStakingContract()void": void
-  "gas()void": void
-  "getMbrAmounts()(uint64,uint64,uint64,uint64)": MbrAmounts
-  "getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)": Constraints
-  "getNumValidators()uint64": bigint
-  "getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)": ValidatorConfig
-  "getValidatorState(uint64)(uint16,uint64,uint64,uint64)": ValidatorCurState
-  "getValidatorOwnerAndManager(uint64)(address,address)": [string, string]
-  "getPools(uint64)(uint64,uint16,uint64)[]": [bigint, number, bigint][]
-  "getPoolAppId(uint64,uint64)uint64": bigint
-  "getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)": PoolInfo
-  "getCurMaxStakePerPool(uint64)uint64": bigint
-  "doesStakerNeedToPayMBR(address)bool": boolean
-  "getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]": [bigint, bigint, bigint][]
-  "getTokenPayoutRatio(uint64)(uint64[24],uint64)": PoolTokenPayoutRatio
-  "getNodePoolAssignments(uint64)((uint64[3])[8])": NodePoolAssignmentConfig
-  "getNFDRegistryID()uint64": bigint
-  "addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64": bigint
-  "changeValidatorManager(uint64,address)void": void
-  "changeValidatorSunsetInfo(uint64,uint64,uint64)void": void
-  "changeValidatorNFD(uint64,uint64,string)void": void
-  "changeValidatorCommissionAddress(uint64,address)void": void
-  "changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void": void
-  "addPool(pay,uint64,uint64)(uint64,uint64,uint64)": ValidatorPoolKey
-  "addStake(pay,uint64,uint64)(uint64,uint64,uint64)": ValidatorPoolKey
-  "setTokenPayoutRatio(uint64)(uint64[24],uint64)": PoolTokenPayoutRatio
-  "stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void": void
-  "stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void": void
-  "findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)": [[bigint, bigint, bigint], boolean, boolean]
-  "movePoolToNode(uint64,uint64,uint64)void": void
-  "emptyTokenRewards(uint64,address)uint64": bigint
+  'createApplication()void': void
+  'initStakingContract(uint64)void': void
+  'loadStakingContractData(uint64,byte[])void': void
+  'finalizeStakingContract()void': void
+  'gas()void': void
+  'getMbrAmounts()(uint64,uint64,uint64,uint64)': MbrAmounts
+  'getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)': Constraints
+  'getNumValidators()uint64': bigint
+  'getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)': ValidatorConfig
+  'getValidatorState(uint64)(uint16,uint64,uint64,uint64)': ValidatorCurState
+  'getValidatorOwnerAndManager(uint64)(address,address)': [string, string]
+  'getPools(uint64)(uint64,uint16,uint64)[]': [bigint, number, bigint][]
+  'getPoolAppId(uint64,uint64)uint64': bigint
+  'getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)': PoolInfo
+  'getCurMaxStakePerPool(uint64)uint64': bigint
+  'doesStakerNeedToPayMBR(address)bool': boolean
+  'getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]': [bigint, bigint, bigint][]
+  'getTokenPayoutRatio(uint64)(uint64[24],uint64)': PoolTokenPayoutRatio
+  'getNodePoolAssignments(uint64)((uint64[3])[8])': NodePoolAssignmentConfig
+  'getNFDRegistryID()uint64': bigint
+  'addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64': bigint
+  'changeValidatorManager(uint64,address)void': void
+  'changeValidatorSunsetInfo(uint64,uint64,uint64)void': void
+  'changeValidatorNFD(uint64,uint64,string)void': void
+  'changeValidatorCommissionAddress(uint64,address)void': void
+  'changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void': void
+  'addPool(pay,uint64,uint64)(uint64,uint64,uint64)': ValidatorPoolKey
+  'addStake(pay,uint64,uint64)(uint64,uint64,uint64)': ValidatorPoolKey
+  'setTokenPayoutRatio(uint64)(uint64[24],uint64)': PoolTokenPayoutRatio
+  'stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void': void
+  'stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void': void
+  'findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)': [[bigint, bigint, bigint], boolean, boolean]
+  'movePoolToNode(uint64,uint64,uint64)void': void
+  'emptyTokenRewards(uint64,address)uint64': bigint
 }
 
 /**
@@ -575,194 +575,194 @@ export type ValidatorRegistryTypes = {
    * Maps method signatures / names to their argument and return types.
    */
   methods:
-    & Record<"createApplication()void" | "createApplication", {
-      argsObj: ValidatorRegistryArgs['obj']["createApplication()void"]
-      argsTuple: ValidatorRegistryArgs['tuple']["createApplication()void"]
-      returns: ValidatorRegistryReturns["createApplication()void"]
+    & Record<'createApplication()void' | 'createApplication', {
+      argsObj: ValidatorRegistryArgs['obj']['createApplication()void']
+      argsTuple: ValidatorRegistryArgs['tuple']['createApplication()void']
+      returns: ValidatorRegistryReturns['createApplication()void']
     }>
-    & Record<"initStakingContract(uint64)void" | "initStakingContract", {
-      argsObj: ValidatorRegistryArgs['obj']["initStakingContract(uint64)void"]
-      argsTuple: ValidatorRegistryArgs['tuple']["initStakingContract(uint64)void"]
-      returns: ValidatorRegistryReturns["initStakingContract(uint64)void"]
+    & Record<'initStakingContract(uint64)void' | 'initStakingContract', {
+      argsObj: ValidatorRegistryArgs['obj']['initStakingContract(uint64)void']
+      argsTuple: ValidatorRegistryArgs['tuple']['initStakingContract(uint64)void']
+      returns: ValidatorRegistryReturns['initStakingContract(uint64)void']
     }>
-    & Record<"loadStakingContractData(uint64,byte[])void" | "loadStakingContractData", {
-      argsObj: ValidatorRegistryArgs['obj']["loadStakingContractData(uint64,byte[])void"]
-      argsTuple: ValidatorRegistryArgs['tuple']["loadStakingContractData(uint64,byte[])void"]
-      returns: ValidatorRegistryReturns["loadStakingContractData(uint64,byte[])void"]
+    & Record<'loadStakingContractData(uint64,byte[])void' | 'loadStakingContractData', {
+      argsObj: ValidatorRegistryArgs['obj']['loadStakingContractData(uint64,byte[])void']
+      argsTuple: ValidatorRegistryArgs['tuple']['loadStakingContractData(uint64,byte[])void']
+      returns: ValidatorRegistryReturns['loadStakingContractData(uint64,byte[])void']
     }>
-    & Record<"finalizeStakingContract()void" | "finalizeStakingContract", {
-      argsObj: ValidatorRegistryArgs['obj']["finalizeStakingContract()void"]
-      argsTuple: ValidatorRegistryArgs['tuple']["finalizeStakingContract()void"]
-      returns: ValidatorRegistryReturns["finalizeStakingContract()void"]
+    & Record<'finalizeStakingContract()void' | 'finalizeStakingContract', {
+      argsObj: ValidatorRegistryArgs['obj']['finalizeStakingContract()void']
+      argsTuple: ValidatorRegistryArgs['tuple']['finalizeStakingContract()void']
+      returns: ValidatorRegistryReturns['finalizeStakingContract()void']
     }>
-    & Record<"gas()void" | "gas", {
-      argsObj: ValidatorRegistryArgs['obj']["gas()void"]
-      argsTuple: ValidatorRegistryArgs['tuple']["gas()void"]
-      returns: ValidatorRegistryReturns["gas()void"]
+    & Record<'gas()void' | 'gas', {
+      argsObj: ValidatorRegistryArgs['obj']['gas()void']
+      argsTuple: ValidatorRegistryArgs['tuple']['gas()void']
+      returns: ValidatorRegistryReturns['gas()void']
     }>
-    & Record<"getMbrAmounts()(uint64,uint64,uint64,uint64)" | "getMbrAmounts", {
-      argsObj: ValidatorRegistryArgs['obj']["getMbrAmounts()(uint64,uint64,uint64,uint64)"]
-      argsTuple: ValidatorRegistryArgs['tuple']["getMbrAmounts()(uint64,uint64,uint64,uint64)"]
-      returns: ValidatorRegistryReturns["getMbrAmounts()(uint64,uint64,uint64,uint64)"]
+    & Record<'getMbrAmounts()(uint64,uint64,uint64,uint64)' | 'getMbrAmounts', {
+      argsObj: ValidatorRegistryArgs['obj']['getMbrAmounts()(uint64,uint64,uint64,uint64)']
+      argsTuple: ValidatorRegistryArgs['tuple']['getMbrAmounts()(uint64,uint64,uint64,uint64)']
+      returns: ValidatorRegistryReturns['getMbrAmounts()(uint64,uint64,uint64,uint64)']
     }>
-    & Record<"getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)" | "getProtocolConstraints", {
-      argsObj: ValidatorRegistryArgs['obj']["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"]
-      argsTuple: ValidatorRegistryArgs['tuple']["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"]
-      returns: ValidatorRegistryReturns["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"]
+    & Record<'getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)' | 'getProtocolConstraints', {
+      argsObj: ValidatorRegistryArgs['obj']['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)']
+      argsTuple: ValidatorRegistryArgs['tuple']['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)']
+      returns: ValidatorRegistryReturns['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)']
     }>
-    & Record<"getNumValidators()uint64" | "getNumValidators", {
-      argsObj: ValidatorRegistryArgs['obj']["getNumValidators()uint64"]
-      argsTuple: ValidatorRegistryArgs['tuple']["getNumValidators()uint64"]
-      returns: ValidatorRegistryReturns["getNumValidators()uint64"]
+    & Record<'getNumValidators()uint64' | 'getNumValidators', {
+      argsObj: ValidatorRegistryArgs['obj']['getNumValidators()uint64']
+      argsTuple: ValidatorRegistryArgs['tuple']['getNumValidators()uint64']
+      returns: ValidatorRegistryReturns['getNumValidators()uint64']
     }>
-    & Record<"getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)" | "getValidatorConfig", {
-      argsObj: ValidatorRegistryArgs['obj']["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"]
-      argsTuple: ValidatorRegistryArgs['tuple']["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"]
-      returns: ValidatorRegistryReturns["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"]
+    & Record<'getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)' | 'getValidatorConfig', {
+      argsObj: ValidatorRegistryArgs['obj']['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)']
+      argsTuple: ValidatorRegistryArgs['tuple']['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)']
+      returns: ValidatorRegistryReturns['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)']
     }>
-    & Record<"getValidatorState(uint64)(uint16,uint64,uint64,uint64)" | "getValidatorState", {
-      argsObj: ValidatorRegistryArgs['obj']["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"]
-      argsTuple: ValidatorRegistryArgs['tuple']["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"]
-      returns: ValidatorRegistryReturns["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"]
+    & Record<'getValidatorState(uint64)(uint16,uint64,uint64,uint64)' | 'getValidatorState', {
+      argsObj: ValidatorRegistryArgs['obj']['getValidatorState(uint64)(uint16,uint64,uint64,uint64)']
+      argsTuple: ValidatorRegistryArgs['tuple']['getValidatorState(uint64)(uint16,uint64,uint64,uint64)']
+      returns: ValidatorRegistryReturns['getValidatorState(uint64)(uint16,uint64,uint64,uint64)']
     }>
-    & Record<"getValidatorOwnerAndManager(uint64)(address,address)" | "getValidatorOwnerAndManager", {
-      argsObj: ValidatorRegistryArgs['obj']["getValidatorOwnerAndManager(uint64)(address,address)"]
-      argsTuple: ValidatorRegistryArgs['tuple']["getValidatorOwnerAndManager(uint64)(address,address)"]
-      returns: ValidatorRegistryReturns["getValidatorOwnerAndManager(uint64)(address,address)"]
+    & Record<'getValidatorOwnerAndManager(uint64)(address,address)' | 'getValidatorOwnerAndManager', {
+      argsObj: ValidatorRegistryArgs['obj']['getValidatorOwnerAndManager(uint64)(address,address)']
+      argsTuple: ValidatorRegistryArgs['tuple']['getValidatorOwnerAndManager(uint64)(address,address)']
+      returns: ValidatorRegistryReturns['getValidatorOwnerAndManager(uint64)(address,address)']
     }>
-    & Record<"getPools(uint64)(uint64,uint16,uint64)[]" | "getPools", {
-      argsObj: ValidatorRegistryArgs['obj']["getPools(uint64)(uint64,uint16,uint64)[]"]
-      argsTuple: ValidatorRegistryArgs['tuple']["getPools(uint64)(uint64,uint16,uint64)[]"]
-      returns: ValidatorRegistryReturns["getPools(uint64)(uint64,uint16,uint64)[]"]
+    & Record<'getPools(uint64)(uint64,uint16,uint64)[]' | 'getPools', {
+      argsObj: ValidatorRegistryArgs['obj']['getPools(uint64)(uint64,uint16,uint64)[]']
+      argsTuple: ValidatorRegistryArgs['tuple']['getPools(uint64)(uint64,uint16,uint64)[]']
+      returns: ValidatorRegistryReturns['getPools(uint64)(uint64,uint16,uint64)[]']
     }>
-    & Record<"getPoolAppId(uint64,uint64)uint64" | "getPoolAppId", {
-      argsObj: ValidatorRegistryArgs['obj']["getPoolAppId(uint64,uint64)uint64"]
-      argsTuple: ValidatorRegistryArgs['tuple']["getPoolAppId(uint64,uint64)uint64"]
-      returns: ValidatorRegistryReturns["getPoolAppId(uint64,uint64)uint64"]
+    & Record<'getPoolAppId(uint64,uint64)uint64' | 'getPoolAppId', {
+      argsObj: ValidatorRegistryArgs['obj']['getPoolAppId(uint64,uint64)uint64']
+      argsTuple: ValidatorRegistryArgs['tuple']['getPoolAppId(uint64,uint64)uint64']
+      returns: ValidatorRegistryReturns['getPoolAppId(uint64,uint64)uint64']
     }>
-    & Record<"getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)" | "getPoolInfo", {
-      argsObj: ValidatorRegistryArgs['obj']["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"]
-      argsTuple: ValidatorRegistryArgs['tuple']["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"]
-      returns: ValidatorRegistryReturns["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"]
+    & Record<'getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)' | 'getPoolInfo', {
+      argsObj: ValidatorRegistryArgs['obj']['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)']
+      argsTuple: ValidatorRegistryArgs['tuple']['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)']
+      returns: ValidatorRegistryReturns['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)']
     }>
-    & Record<"getCurMaxStakePerPool(uint64)uint64" | "getCurMaxStakePerPool", {
-      argsObj: ValidatorRegistryArgs['obj']["getCurMaxStakePerPool(uint64)uint64"]
-      argsTuple: ValidatorRegistryArgs['tuple']["getCurMaxStakePerPool(uint64)uint64"]
-      returns: ValidatorRegistryReturns["getCurMaxStakePerPool(uint64)uint64"]
+    & Record<'getCurMaxStakePerPool(uint64)uint64' | 'getCurMaxStakePerPool', {
+      argsObj: ValidatorRegistryArgs['obj']['getCurMaxStakePerPool(uint64)uint64']
+      argsTuple: ValidatorRegistryArgs['tuple']['getCurMaxStakePerPool(uint64)uint64']
+      returns: ValidatorRegistryReturns['getCurMaxStakePerPool(uint64)uint64']
     }>
-    & Record<"doesStakerNeedToPayMBR(address)bool" | "doesStakerNeedToPayMBR", {
-      argsObj: ValidatorRegistryArgs['obj']["doesStakerNeedToPayMBR(address)bool"]
-      argsTuple: ValidatorRegistryArgs['tuple']["doesStakerNeedToPayMBR(address)bool"]
-      returns: ValidatorRegistryReturns["doesStakerNeedToPayMBR(address)bool"]
+    & Record<'doesStakerNeedToPayMBR(address)bool' | 'doesStakerNeedToPayMBR', {
+      argsObj: ValidatorRegistryArgs['obj']['doesStakerNeedToPayMBR(address)bool']
+      argsTuple: ValidatorRegistryArgs['tuple']['doesStakerNeedToPayMBR(address)bool']
+      returns: ValidatorRegistryReturns['doesStakerNeedToPayMBR(address)bool']
     }>
-    & Record<"getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]" | "getStakedPoolsForAccount", {
-      argsObj: ValidatorRegistryArgs['obj']["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"]
-      argsTuple: ValidatorRegistryArgs['tuple']["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"]
-      returns: ValidatorRegistryReturns["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"]
+    & Record<'getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]' | 'getStakedPoolsForAccount', {
+      argsObj: ValidatorRegistryArgs['obj']['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]']
+      argsTuple: ValidatorRegistryArgs['tuple']['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]']
+      returns: ValidatorRegistryReturns['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]']
     }>
-    & Record<"getTokenPayoutRatio(uint64)(uint64[24],uint64)" | "getTokenPayoutRatio", {
-      argsObj: ValidatorRegistryArgs['obj']["getTokenPayoutRatio(uint64)(uint64[24],uint64)"]
-      argsTuple: ValidatorRegistryArgs['tuple']["getTokenPayoutRatio(uint64)(uint64[24],uint64)"]
-      returns: ValidatorRegistryReturns["getTokenPayoutRatio(uint64)(uint64[24],uint64)"]
+    & Record<'getTokenPayoutRatio(uint64)(uint64[24],uint64)' | 'getTokenPayoutRatio', {
+      argsObj: ValidatorRegistryArgs['obj']['getTokenPayoutRatio(uint64)(uint64[24],uint64)']
+      argsTuple: ValidatorRegistryArgs['tuple']['getTokenPayoutRatio(uint64)(uint64[24],uint64)']
+      returns: ValidatorRegistryReturns['getTokenPayoutRatio(uint64)(uint64[24],uint64)']
     }>
-    & Record<"getNodePoolAssignments(uint64)((uint64[3])[8])" | "getNodePoolAssignments", {
-      argsObj: ValidatorRegistryArgs['obj']["getNodePoolAssignments(uint64)((uint64[3])[8])"]
-      argsTuple: ValidatorRegistryArgs['tuple']["getNodePoolAssignments(uint64)((uint64[3])[8])"]
-      returns: ValidatorRegistryReturns["getNodePoolAssignments(uint64)((uint64[3])[8])"]
+    & Record<'getNodePoolAssignments(uint64)((uint64[3])[8])' | 'getNodePoolAssignments', {
+      argsObj: ValidatorRegistryArgs['obj']['getNodePoolAssignments(uint64)((uint64[3])[8])']
+      argsTuple: ValidatorRegistryArgs['tuple']['getNodePoolAssignments(uint64)((uint64[3])[8])']
+      returns: ValidatorRegistryReturns['getNodePoolAssignments(uint64)((uint64[3])[8])']
     }>
-    & Record<"getNFDRegistryID()uint64" | "getNFDRegistryID", {
-      argsObj: ValidatorRegistryArgs['obj']["getNFDRegistryID()uint64"]
-      argsTuple: ValidatorRegistryArgs['tuple']["getNFDRegistryID()uint64"]
-      returns: ValidatorRegistryReturns["getNFDRegistryID()uint64"]
+    & Record<'getNFDRegistryID()uint64' | 'getNFDRegistryID', {
+      argsObj: ValidatorRegistryArgs['obj']['getNFDRegistryID()uint64']
+      argsTuple: ValidatorRegistryArgs['tuple']['getNFDRegistryID()uint64']
+      returns: ValidatorRegistryReturns['getNFDRegistryID()uint64']
     }>
-    & Record<"addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64" | "addValidator", {
-      argsObj: ValidatorRegistryArgs['obj']["addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64"]
-      argsTuple: ValidatorRegistryArgs['tuple']["addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64"]
+    & Record<'addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64' | 'addValidator', {
+      argsObj: ValidatorRegistryArgs['obj']['addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64']
+      argsTuple: ValidatorRegistryArgs['tuple']['addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64']
       /**
        * uint64 validator id
        */
-      returns: ValidatorRegistryReturns["addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64"]
+      returns: ValidatorRegistryReturns['addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64']
     }>
-    & Record<"changeValidatorManager(uint64,address)void" | "changeValidatorManager", {
-      argsObj: ValidatorRegistryArgs['obj']["changeValidatorManager(uint64,address)void"]
-      argsTuple: ValidatorRegistryArgs['tuple']["changeValidatorManager(uint64,address)void"]
-      returns: ValidatorRegistryReturns["changeValidatorManager(uint64,address)void"]
+    & Record<'changeValidatorManager(uint64,address)void' | 'changeValidatorManager', {
+      argsObj: ValidatorRegistryArgs['obj']['changeValidatorManager(uint64,address)void']
+      argsTuple: ValidatorRegistryArgs['tuple']['changeValidatorManager(uint64,address)void']
+      returns: ValidatorRegistryReturns['changeValidatorManager(uint64,address)void']
     }>
-    & Record<"changeValidatorSunsetInfo(uint64,uint64,uint64)void" | "changeValidatorSunsetInfo", {
-      argsObj: ValidatorRegistryArgs['obj']["changeValidatorSunsetInfo(uint64,uint64,uint64)void"]
-      argsTuple: ValidatorRegistryArgs['tuple']["changeValidatorSunsetInfo(uint64,uint64,uint64)void"]
-      returns: ValidatorRegistryReturns["changeValidatorSunsetInfo(uint64,uint64,uint64)void"]
+    & Record<'changeValidatorSunsetInfo(uint64,uint64,uint64)void' | 'changeValidatorSunsetInfo', {
+      argsObj: ValidatorRegistryArgs['obj']['changeValidatorSunsetInfo(uint64,uint64,uint64)void']
+      argsTuple: ValidatorRegistryArgs['tuple']['changeValidatorSunsetInfo(uint64,uint64,uint64)void']
+      returns: ValidatorRegistryReturns['changeValidatorSunsetInfo(uint64,uint64,uint64)void']
     }>
-    & Record<"changeValidatorNFD(uint64,uint64,string)void" | "changeValidatorNFD", {
-      argsObj: ValidatorRegistryArgs['obj']["changeValidatorNFD(uint64,uint64,string)void"]
-      argsTuple: ValidatorRegistryArgs['tuple']["changeValidatorNFD(uint64,uint64,string)void"]
-      returns: ValidatorRegistryReturns["changeValidatorNFD(uint64,uint64,string)void"]
+    & Record<'changeValidatorNFD(uint64,uint64,string)void' | 'changeValidatorNFD', {
+      argsObj: ValidatorRegistryArgs['obj']['changeValidatorNFD(uint64,uint64,string)void']
+      argsTuple: ValidatorRegistryArgs['tuple']['changeValidatorNFD(uint64,uint64,string)void']
+      returns: ValidatorRegistryReturns['changeValidatorNFD(uint64,uint64,string)void']
     }>
-    & Record<"changeValidatorCommissionAddress(uint64,address)void" | "changeValidatorCommissionAddress", {
-      argsObj: ValidatorRegistryArgs['obj']["changeValidatorCommissionAddress(uint64,address)void"]
-      argsTuple: ValidatorRegistryArgs['tuple']["changeValidatorCommissionAddress(uint64,address)void"]
-      returns: ValidatorRegistryReturns["changeValidatorCommissionAddress(uint64,address)void"]
+    & Record<'changeValidatorCommissionAddress(uint64,address)void' | 'changeValidatorCommissionAddress', {
+      argsObj: ValidatorRegistryArgs['obj']['changeValidatorCommissionAddress(uint64,address)void']
+      argsTuple: ValidatorRegistryArgs['tuple']['changeValidatorCommissionAddress(uint64,address)void']
+      returns: ValidatorRegistryReturns['changeValidatorCommissionAddress(uint64,address)void']
     }>
-    & Record<"changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void" | "changeValidatorRewardInfo", {
-      argsObj: ValidatorRegistryArgs['obj']["changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void"]
-      argsTuple: ValidatorRegistryArgs['tuple']["changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void"]
-      returns: ValidatorRegistryReturns["changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void"]
+    & Record<'changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void' | 'changeValidatorRewardInfo', {
+      argsObj: ValidatorRegistryArgs['obj']['changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void']
+      argsTuple: ValidatorRegistryArgs['tuple']['changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void']
+      returns: ValidatorRegistryReturns['changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void']
     }>
-    & Record<"addPool(pay,uint64,uint64)(uint64,uint64,uint64)" | "addPool", {
-      argsObj: ValidatorRegistryArgs['obj']["addPool(pay,uint64,uint64)(uint64,uint64,uint64)"]
-      argsTuple: ValidatorRegistryArgs['tuple']["addPool(pay,uint64,uint64)(uint64,uint64,uint64)"]
+    & Record<'addPool(pay,uint64,uint64)(uint64,uint64,uint64)' | 'addPool', {
+      argsObj: ValidatorRegistryArgs['obj']['addPool(pay,uint64,uint64)(uint64,uint64,uint64)']
+      argsTuple: ValidatorRegistryArgs['tuple']['addPool(pay,uint64,uint64)(uint64,uint64,uint64)']
       /**
        * ValidatorPoolKey pool key to created pool
        */
-      returns: ValidatorRegistryReturns["addPool(pay,uint64,uint64)(uint64,uint64,uint64)"]
+      returns: ValidatorRegistryReturns['addPool(pay,uint64,uint64)(uint64,uint64,uint64)']
     }>
-    & Record<"addStake(pay,uint64,uint64)(uint64,uint64,uint64)" | "addStake", {
-      argsObj: ValidatorRegistryArgs['obj']["addStake(pay,uint64,uint64)(uint64,uint64,uint64)"]
-      argsTuple: ValidatorRegistryArgs['tuple']["addStake(pay,uint64,uint64)(uint64,uint64,uint64)"]
+    & Record<'addStake(pay,uint64,uint64)(uint64,uint64,uint64)' | 'addStake', {
+      argsObj: ValidatorRegistryArgs['obj']['addStake(pay,uint64,uint64)(uint64,uint64,uint64)']
+      argsTuple: ValidatorRegistryArgs['tuple']['addStake(pay,uint64,uint64)(uint64,uint64,uint64)']
       /**
        * ValidatorPoolKey - The key of the validator pool.
        */
-      returns: ValidatorRegistryReturns["addStake(pay,uint64,uint64)(uint64,uint64,uint64)"]
+      returns: ValidatorRegistryReturns['addStake(pay,uint64,uint64)(uint64,uint64,uint64)']
     }>
-    & Record<"setTokenPayoutRatio(uint64)(uint64[24],uint64)" | "setTokenPayoutRatio", {
-      argsObj: ValidatorRegistryArgs['obj']["setTokenPayoutRatio(uint64)(uint64[24],uint64)"]
-      argsTuple: ValidatorRegistryArgs['tuple']["setTokenPayoutRatio(uint64)(uint64[24],uint64)"]
+    & Record<'setTokenPayoutRatio(uint64)(uint64[24],uint64)' | 'setTokenPayoutRatio', {
+      argsObj: ValidatorRegistryArgs['obj']['setTokenPayoutRatio(uint64)(uint64[24],uint64)']
+      argsTuple: ValidatorRegistryArgs['tuple']['setTokenPayoutRatio(uint64)(uint64[24],uint64)']
       /**
        * PoolTokenPayoutRatio - the finished ratio data
        */
-      returns: ValidatorRegistryReturns["setTokenPayoutRatio(uint64)(uint64[24],uint64)"]
+      returns: ValidatorRegistryReturns['setTokenPayoutRatio(uint64)(uint64[24],uint64)']
     }>
-    & Record<"stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void" | "stakeUpdatedViaRewards", {
-      argsObj: ValidatorRegistryArgs['obj']["stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void"]
-      argsTuple: ValidatorRegistryArgs['tuple']["stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void"]
-      returns: ValidatorRegistryReturns["stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void"]
+    & Record<'stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void' | 'stakeUpdatedViaRewards', {
+      argsObj: ValidatorRegistryArgs['obj']['stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void']
+      argsTuple: ValidatorRegistryArgs['tuple']['stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void']
+      returns: ValidatorRegistryReturns['stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void']
     }>
-    & Record<"stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void" | "stakeRemoved", {
-      argsObj: ValidatorRegistryArgs['obj']["stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void"]
-      argsTuple: ValidatorRegistryArgs['tuple']["stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void"]
-      returns: ValidatorRegistryReturns["stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void"]
+    & Record<'stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void' | 'stakeRemoved', {
+      argsObj: ValidatorRegistryArgs['obj']['stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void']
+      argsTuple: ValidatorRegistryArgs['tuple']['stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void']
+      returns: ValidatorRegistryReturns['stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void']
     }>
-    & Record<"findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)" | "findPoolForStaker", {
-      argsObj: ValidatorRegistryArgs['obj']["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"]
-      argsTuple: ValidatorRegistryArgs['tuple']["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"]
+    & Record<'findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)' | 'findPoolForStaker', {
+      argsObj: ValidatorRegistryArgs['obj']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)']
+      argsTuple: ValidatorRegistryArgs['tuple']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)']
       /**
        * ValidatorPoolKey, boolean, boolean - The pool for the staker, true/false on whether the staker is 'new'
        * to this VALIDATOR, and true/false if staker is new to the protocol.
        */
-      returns: ValidatorRegistryReturns["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"]
+      returns: ValidatorRegistryReturns['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)']
     }>
-    & Record<"movePoolToNode(uint64,uint64,uint64)void" | "movePoolToNode", {
-      argsObj: ValidatorRegistryArgs['obj']["movePoolToNode(uint64,uint64,uint64)void"]
-      argsTuple: ValidatorRegistryArgs['tuple']["movePoolToNode(uint64,uint64,uint64)void"]
-      returns: ValidatorRegistryReturns["movePoolToNode(uint64,uint64,uint64)void"]
+    & Record<'movePoolToNode(uint64,uint64,uint64)void' | 'movePoolToNode', {
+      argsObj: ValidatorRegistryArgs['obj']['movePoolToNode(uint64,uint64,uint64)void']
+      argsTuple: ValidatorRegistryArgs['tuple']['movePoolToNode(uint64,uint64,uint64)void']
+      returns: ValidatorRegistryReturns['movePoolToNode(uint64,uint64,uint64)void']
     }>
-    & Record<"emptyTokenRewards(uint64,address)uint64" | "emptyTokenRewards", {
-      argsObj: ValidatorRegistryArgs['obj']["emptyTokenRewards(uint64,address)uint64"]
-      argsTuple: ValidatorRegistryArgs['tuple']["emptyTokenRewards(uint64,address)uint64"]
+    & Record<'emptyTokenRewards(uint64,address)uint64' | 'emptyTokenRewards', {
+      argsObj: ValidatorRegistryArgs['obj']['emptyTokenRewards(uint64,address)uint64']
+      argsTuple: ValidatorRegistryArgs['tuple']['emptyTokenRewards(uint64,address)uint64']
       /**
        * uint64 the amount of reward token sent
        */
-      returns: ValidatorRegistryReturns["emptyTokenRewards(uint64,address)uint64"]
+      returns: ValidatorRegistryReturns['emptyTokenRewards(uint64,address)uint64']
     }>
   /**
    * Defines the shape of the state of the application.
@@ -838,10 +838,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static initStakingContract(params: CallParams<ValidatorRegistryArgs['obj']["initStakingContract(uint64)void"] | ValidatorRegistryArgs['tuple']["initStakingContract(uint64)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static initStakingContract(params: CallParams<ValidatorRegistryArgs['obj']['initStakingContract(uint64)void'] | ValidatorRegistryArgs['tuple']['initStakingContract(uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "initStakingContract(uint64)void" as const,
+      method: 'initStakingContract(uint64)void' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.approvalProgramSize],
     }
   }
@@ -851,10 +851,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static loadStakingContractData(params: CallParams<ValidatorRegistryArgs['obj']["loadStakingContractData(uint64,byte[])void"] | ValidatorRegistryArgs['tuple']["loadStakingContractData(uint64,byte[])void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static loadStakingContractData(params: CallParams<ValidatorRegistryArgs['obj']['loadStakingContractData(uint64,byte[])void'] | ValidatorRegistryArgs['tuple']['loadStakingContractData(uint64,byte[])void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "loadStakingContractData(uint64,byte[])void" as const,
+      method: 'loadStakingContractData(uint64,byte[])void' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.offset, params.args.data],
     }
   }
@@ -864,10 +864,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static finalizeStakingContract(params: CallParams<ValidatorRegistryArgs['obj']["finalizeStakingContract()void"] | ValidatorRegistryArgs['tuple']["finalizeStakingContract()void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static finalizeStakingContract(params: CallParams<ValidatorRegistryArgs['obj']['finalizeStakingContract()void'] | ValidatorRegistryArgs['tuple']['finalizeStakingContract()void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "finalizeStakingContract()void" as const,
+      method: 'finalizeStakingContract()void' as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -879,10 +879,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static gas(params: CallParams<ValidatorRegistryArgs['obj']["gas()void"] | ValidatorRegistryArgs['tuple']["gas()void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static gas(params: CallParams<ValidatorRegistryArgs['obj']['gas()void'] | ValidatorRegistryArgs['tuple']['gas()void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "gas()void" as const,
+      method: 'gas()void' as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -900,10 +900,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static getMbrAmounts(params: CallParams<ValidatorRegistryArgs['obj']["getMbrAmounts()(uint64,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getMbrAmounts()(uint64,uint64,uint64,uint64)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static getMbrAmounts(params: CallParams<ValidatorRegistryArgs['obj']['getMbrAmounts()(uint64,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getMbrAmounts()(uint64,uint64,uint64,uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "getMbrAmounts()(uint64,uint64,uint64,uint64)" as const,
+      method: 'getMbrAmounts()(uint64,uint64,uint64,uint64)' as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -915,10 +915,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static getProtocolConstraints(params: CallParams<ValidatorRegistryArgs['obj']["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static getProtocolConstraints(params: CallParams<ValidatorRegistryArgs['obj']['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)" as const,
+      method: 'getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)' as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -930,10 +930,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static getNumValidators(params: CallParams<ValidatorRegistryArgs['obj']["getNumValidators()uint64"] | ValidatorRegistryArgs['tuple']["getNumValidators()uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static getNumValidators(params: CallParams<ValidatorRegistryArgs['obj']['getNumValidators()uint64'] | ValidatorRegistryArgs['tuple']['getNumValidators()uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "getNumValidators()uint64" as const,
+      method: 'getNumValidators()uint64' as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -943,10 +943,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static getValidatorConfig(params: CallParams<ValidatorRegistryArgs['obj']["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static getValidatorConfig(params: CallParams<ValidatorRegistryArgs['obj']['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)" as const,
+      method: 'getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.validatorId],
     }
   }
@@ -956,10 +956,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static getValidatorState(params: CallParams<ValidatorRegistryArgs['obj']["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static getValidatorState(params: CallParams<ValidatorRegistryArgs['obj']['getValidatorState(uint64)(uint16,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getValidatorState(uint64)(uint16,uint64,uint64,uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "getValidatorState(uint64)(uint16,uint64,uint64,uint64)" as const,
+      method: 'getValidatorState(uint64)(uint16,uint64,uint64,uint64)' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.validatorId],
     }
   }
@@ -969,10 +969,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static getValidatorOwnerAndManager(params: CallParams<ValidatorRegistryArgs['obj']["getValidatorOwnerAndManager(uint64)(address,address)"] | ValidatorRegistryArgs['tuple']["getValidatorOwnerAndManager(uint64)(address,address)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static getValidatorOwnerAndManager(params: CallParams<ValidatorRegistryArgs['obj']['getValidatorOwnerAndManager(uint64)(address,address)'] | ValidatorRegistryArgs['tuple']['getValidatorOwnerAndManager(uint64)(address,address)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "getValidatorOwnerAndManager(uint64)(address,address)" as const,
+      method: 'getValidatorOwnerAndManager(uint64)(address,address)' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.validatorId],
     }
   }
@@ -984,10 +984,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static getPools(params: CallParams<ValidatorRegistryArgs['obj']["getPools(uint64)(uint64,uint16,uint64)[]"] | ValidatorRegistryArgs['tuple']["getPools(uint64)(uint64,uint16,uint64)[]"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static getPools(params: CallParams<ValidatorRegistryArgs['obj']['getPools(uint64)(uint64,uint16,uint64)[]'] | ValidatorRegistryArgs['tuple']['getPools(uint64)(uint64,uint16,uint64)[]']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "getPools(uint64)(uint64,uint16,uint64)[]" as const,
+      method: 'getPools(uint64)(uint64,uint16,uint64)[]' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.validatorId],
     }
   }
@@ -1001,10 +1001,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static getPoolAppId(params: CallParams<ValidatorRegistryArgs['obj']["getPoolAppId(uint64,uint64)uint64"] | ValidatorRegistryArgs['tuple']["getPoolAppId(uint64,uint64)uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static getPoolAppId(params: CallParams<ValidatorRegistryArgs['obj']['getPoolAppId(uint64,uint64)uint64'] | ValidatorRegistryArgs['tuple']['getPoolAppId(uint64,uint64)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "getPoolAppId(uint64,uint64)uint64" as const,
+      method: 'getPoolAppId(uint64,uint64)uint64' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.validatorId, params.args.poolId],
     }
   }
@@ -1014,10 +1014,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static getPoolInfo(params: CallParams<ValidatorRegistryArgs['obj']["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"] | ValidatorRegistryArgs['tuple']["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static getPoolInfo(params: CallParams<ValidatorRegistryArgs['obj']['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)'] | ValidatorRegistryArgs['tuple']['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)" as const,
+      method: 'getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.poolKey],
     }
   }
@@ -1031,10 +1031,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static getCurMaxStakePerPool(params: CallParams<ValidatorRegistryArgs['obj']["getCurMaxStakePerPool(uint64)uint64"] | ValidatorRegistryArgs['tuple']["getCurMaxStakePerPool(uint64)uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static getCurMaxStakePerPool(params: CallParams<ValidatorRegistryArgs['obj']['getCurMaxStakePerPool(uint64)uint64'] | ValidatorRegistryArgs['tuple']['getCurMaxStakePerPool(uint64)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "getCurMaxStakePerPool(uint64)uint64" as const,
+      method: 'getCurMaxStakePerPool(uint64)uint64' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.validatorId],
     }
   }
@@ -1046,10 +1046,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static doesStakerNeedToPayMbr(params: CallParams<ValidatorRegistryArgs['obj']["doesStakerNeedToPayMBR(address)bool"] | ValidatorRegistryArgs['tuple']["doesStakerNeedToPayMBR(address)bool"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static doesStakerNeedToPayMbr(params: CallParams<ValidatorRegistryArgs['obj']['doesStakerNeedToPayMBR(address)bool'] | ValidatorRegistryArgs['tuple']['doesStakerNeedToPayMBR(address)bool']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "doesStakerNeedToPayMBR(address)bool" as const,
+      method: 'doesStakerNeedToPayMBR(address)bool' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.staker],
     }
   }
@@ -1061,10 +1061,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static getStakedPoolsForAccount(params: CallParams<ValidatorRegistryArgs['obj']["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"] | ValidatorRegistryArgs['tuple']["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static getStakedPoolsForAccount(params: CallParams<ValidatorRegistryArgs['obj']['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]'] | ValidatorRegistryArgs['tuple']['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]" as const,
+      method: 'getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.staker],
     }
   }
@@ -1077,10 +1077,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static getTokenPayoutRatio(params: CallParams<ValidatorRegistryArgs['obj']["getTokenPayoutRatio(uint64)(uint64[24],uint64)"] | ValidatorRegistryArgs['tuple']["getTokenPayoutRatio(uint64)(uint64[24],uint64)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static getTokenPayoutRatio(params: CallParams<ValidatorRegistryArgs['obj']['getTokenPayoutRatio(uint64)(uint64[24],uint64)'] | ValidatorRegistryArgs['tuple']['getTokenPayoutRatio(uint64)(uint64[24],uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "getTokenPayoutRatio(uint64)(uint64[24],uint64)" as const,
+      method: 'getTokenPayoutRatio(uint64)(uint64[24],uint64)' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.validatorId],
     }
   }
@@ -1090,10 +1090,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static getNodePoolAssignments(params: CallParams<ValidatorRegistryArgs['obj']["getNodePoolAssignments(uint64)((uint64[3])[8])"] | ValidatorRegistryArgs['tuple']["getNodePoolAssignments(uint64)((uint64[3])[8])"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static getNodePoolAssignments(params: CallParams<ValidatorRegistryArgs['obj']['getNodePoolAssignments(uint64)((uint64[3])[8])'] | ValidatorRegistryArgs['tuple']['getNodePoolAssignments(uint64)((uint64[3])[8])']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "getNodePoolAssignments(uint64)((uint64[3])[8])" as const,
+      method: 'getNodePoolAssignments(uint64)((uint64[3])[8])' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.validatorId],
     }
   }
@@ -1103,10 +1103,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static getNfdRegistryId(params: CallParams<ValidatorRegistryArgs['obj']["getNFDRegistryID()uint64"] | ValidatorRegistryArgs['tuple']["getNFDRegistryID()uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static getNfdRegistryId(params: CallParams<ValidatorRegistryArgs['obj']['getNFDRegistryID()uint64'] | ValidatorRegistryArgs['tuple']['getNFDRegistryID()uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "getNFDRegistryID()uint64" as const,
+      method: 'getNFDRegistryID()uint64' as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -1119,10 +1119,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static addValidator(params: CallParams<ValidatorRegistryArgs['obj']["addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64"] | ValidatorRegistryArgs['tuple']["addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static addValidator(params: CallParams<ValidatorRegistryArgs['obj']['addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64'] | ValidatorRegistryArgs['tuple']['addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64" as const,
+      method: 'addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.mbrPayment, params.args.nfdName, params.args.config],
     }
   }
@@ -1135,10 +1135,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static changeValidatorManager(params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorManager(uint64,address)void"] | ValidatorRegistryArgs['tuple']["changeValidatorManager(uint64,address)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static changeValidatorManager(params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorManager(uint64,address)void'] | ValidatorRegistryArgs['tuple']['changeValidatorManager(uint64,address)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "changeValidatorManager(uint64,address)void" as const,
+      method: 'changeValidatorManager(uint64,address)void' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.validatorId, params.args.manager],
     }
   }
@@ -1151,10 +1151,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static changeValidatorSunsetInfo(params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorSunsetInfo(uint64,uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["changeValidatorSunsetInfo(uint64,uint64,uint64)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static changeValidatorSunsetInfo(params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorSunsetInfo(uint64,uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['changeValidatorSunsetInfo(uint64,uint64,uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "changeValidatorSunsetInfo(uint64,uint64,uint64)void" as const,
+      method: 'changeValidatorSunsetInfo(uint64,uint64,uint64)void' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.validatorId, params.args.sunsettingOn, params.args.sunsettingTo],
     }
   }
@@ -1167,10 +1167,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static changeValidatorNfd(params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorNFD(uint64,uint64,string)void"] | ValidatorRegistryArgs['tuple']["changeValidatorNFD(uint64,uint64,string)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static changeValidatorNfd(params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorNFD(uint64,uint64,string)void'] | ValidatorRegistryArgs['tuple']['changeValidatorNFD(uint64,uint64,string)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "changeValidatorNFD(uint64,uint64,string)void" as const,
+      method: 'changeValidatorNFD(uint64,uint64,string)void' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.validatorId, params.args.nfdAppId, params.args.nfdName],
     }
   }
@@ -1183,10 +1183,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static changeValidatorCommissionAddress(params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorCommissionAddress(uint64,address)void"] | ValidatorRegistryArgs['tuple']["changeValidatorCommissionAddress(uint64,address)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static changeValidatorCommissionAddress(params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorCommissionAddress(uint64,address)void'] | ValidatorRegistryArgs['tuple']['changeValidatorCommissionAddress(uint64,address)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "changeValidatorCommissionAddress(uint64,address)void" as const,
+      method: 'changeValidatorCommissionAddress(uint64,address)void' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.validatorId, params.args.commissionAddress],
     }
   }
@@ -1199,10 +1199,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static changeValidatorRewardInfo(params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static changeValidatorRewardInfo(params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void" as const,
+      method: 'changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.validatorId, params.args.entryGatingType, params.args.entryGatingAddress, params.args.entryGatingAssets, params.args.gatingAssetMinBalance, params.args.rewardPerPayout],
     }
   }
@@ -1218,10 +1218,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static addPool(params: CallParams<ValidatorRegistryArgs['obj']["addPool(pay,uint64,uint64)(uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["addPool(pay,uint64,uint64)(uint64,uint64,uint64)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static addPool(params: CallParams<ValidatorRegistryArgs['obj']['addPool(pay,uint64,uint64)(uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['addPool(pay,uint64,uint64)(uint64,uint64,uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "addPool(pay,uint64,uint64)(uint64,uint64,uint64)" as const,
+      method: 'addPool(pay,uint64,uint64)(uint64,uint64,uint64)' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.mbrPayment, params.args.validatorId, params.args.nodeNum],
     }
   }
@@ -1233,10 +1233,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static addStake(params: CallParams<ValidatorRegistryArgs['obj']["addStake(pay,uint64,uint64)(uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["addStake(pay,uint64,uint64)(uint64,uint64,uint64)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static addStake(params: CallParams<ValidatorRegistryArgs['obj']['addStake(pay,uint64,uint64)(uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['addStake(pay,uint64,uint64)(uint64,uint64,uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "addStake(pay,uint64,uint64)(uint64,uint64,uint64)" as const,
+      method: 'addStake(pay,uint64,uint64)(uint64,uint64,uint64)' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.stakedAmountPayment, params.args.validatorId, params.args.valueToVerify],
     }
   }
@@ -1258,10 +1258,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static setTokenPayoutRatio(params: CallParams<ValidatorRegistryArgs['obj']["setTokenPayoutRatio(uint64)(uint64[24],uint64)"] | ValidatorRegistryArgs['tuple']["setTokenPayoutRatio(uint64)(uint64[24],uint64)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static setTokenPayoutRatio(params: CallParams<ValidatorRegistryArgs['obj']['setTokenPayoutRatio(uint64)(uint64[24],uint64)'] | ValidatorRegistryArgs['tuple']['setTokenPayoutRatio(uint64)(uint64[24],uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "setTokenPayoutRatio(uint64)(uint64[24],uint64)" as const,
+      method: 'setTokenPayoutRatio(uint64)(uint64[24],uint64)' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.validatorId],
     }
   }
@@ -1275,10 +1275,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static stakeUpdatedViaRewards(params: CallParams<ValidatorRegistryArgs['obj']["stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static stakeUpdatedViaRewards(params: CallParams<ValidatorRegistryArgs['obj']['stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void" as const,
+      method: 'stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.poolKey, params.args.algoToAdd, params.args.rewardTokenAmountReserved, params.args.validatorCommission, params.args.saturatedBurnToFeeSink],
     }
   }
@@ -1293,10 +1293,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static stakeRemoved(params: CallParams<ValidatorRegistryArgs['obj']["stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void"] | ValidatorRegistryArgs['tuple']["stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static stakeRemoved(params: CallParams<ValidatorRegistryArgs['obj']['stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void'] | ValidatorRegistryArgs['tuple']['stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void" as const,
+      method: 'stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.poolKey, params.args.staker, params.args.amountRemoved, params.args.rewardRemoved, params.args.stakerRemoved],
     }
   }
@@ -1310,10 +1310,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static findPoolForStaker(params: CallParams<ValidatorRegistryArgs['obj']["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"] | ValidatorRegistryArgs['tuple']["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static findPoolForStaker(params: CallParams<ValidatorRegistryArgs['obj']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)'] | ValidatorRegistryArgs['tuple']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)" as const,
+      method: 'findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.validatorId, params.args.staker, params.args.amountToStake],
     }
   }
@@ -1329,10 +1329,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static movePoolToNode(params: CallParams<ValidatorRegistryArgs['obj']["movePoolToNode(uint64,uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["movePoolToNode(uint64,uint64,uint64)void"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static movePoolToNode(params: CallParams<ValidatorRegistryArgs['obj']['movePoolToNode(uint64,uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['movePoolToNode(uint64,uint64,uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "movePoolToNode(uint64,uint64,uint64)void" as const,
+      method: 'movePoolToNode(uint64,uint64,uint64)void' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.validatorId, params.args.poolAppId, params.args.nodeNum],
     }
   }
@@ -1348,10 +1348,10 @@ export abstract class ValidatorRegistryParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static emptyTokenRewards(params: CallParams<ValidatorRegistryArgs['obj']["emptyTokenRewards(uint64,address)uint64"] | ValidatorRegistryArgs['tuple']["emptyTokenRewards(uint64,address)uint64"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static emptyTokenRewards(params: CallParams<ValidatorRegistryArgs['obj']['emptyTokenRewards(uint64,address)uint64'] | ValidatorRegistryArgs['tuple']['emptyTokenRewards(uint64,address)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "emptyTokenRewards(uint64,address)uint64" as const,
+      method: 'emptyTokenRewards(uint64,address)uint64' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.validatorId, params.args.receiver],
     }
   }
@@ -1460,7 +1460,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    initStakingContract: (params: CallParams<ValidatorRegistryArgs['obj']["initStakingContract(uint64)void"] | ValidatorRegistryArgs['tuple']["initStakingContract(uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    initStakingContract: (params: CallParams<ValidatorRegistryArgs['obj']['initStakingContract(uint64)void'] | ValidatorRegistryArgs['tuple']['initStakingContract(uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.initStakingContract(params))
     },
 
@@ -1470,7 +1470,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    loadStakingContractData: (params: CallParams<ValidatorRegistryArgs['obj']["loadStakingContractData(uint64,byte[])void"] | ValidatorRegistryArgs['tuple']["loadStakingContractData(uint64,byte[])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    loadStakingContractData: (params: CallParams<ValidatorRegistryArgs['obj']['loadStakingContractData(uint64,byte[])void'] | ValidatorRegistryArgs['tuple']['loadStakingContractData(uint64,byte[])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.loadStakingContractData(params))
     },
 
@@ -1480,7 +1480,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    finalizeStakingContract: (params: CallParams<ValidatorRegistryArgs['obj']["finalizeStakingContract()void"] | ValidatorRegistryArgs['tuple']["finalizeStakingContract()void"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    finalizeStakingContract: (params: CallParams<ValidatorRegistryArgs['obj']['finalizeStakingContract()void'] | ValidatorRegistryArgs['tuple']['finalizeStakingContract()void']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.finalizeStakingContract(params))
     },
 
@@ -1492,7 +1492,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    gas: (params: CallParams<ValidatorRegistryArgs['obj']["gas()void"] | ValidatorRegistryArgs['tuple']["gas()void"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    gas: (params: CallParams<ValidatorRegistryArgs['obj']['gas()void'] | ValidatorRegistryArgs['tuple']['gas()void']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.gas(params))
     },
 
@@ -1512,7 +1512,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    getMbrAmounts: (params: CallParams<ValidatorRegistryArgs['obj']["getMbrAmounts()(uint64,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getMbrAmounts()(uint64,uint64,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    getMbrAmounts: (params: CallParams<ValidatorRegistryArgs['obj']['getMbrAmounts()(uint64,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getMbrAmounts()(uint64,uint64,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.getMbrAmounts(params))
     },
 
@@ -1526,7 +1526,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    getProtocolConstraints: (params: CallParams<ValidatorRegistryArgs['obj']["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    getProtocolConstraints: (params: CallParams<ValidatorRegistryArgs['obj']['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.getProtocolConstraints(params))
     },
 
@@ -1540,7 +1540,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    getNumValidators: (params: CallParams<ValidatorRegistryArgs['obj']["getNumValidators()uint64"] | ValidatorRegistryArgs['tuple']["getNumValidators()uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    getNumValidators: (params: CallParams<ValidatorRegistryArgs['obj']['getNumValidators()uint64'] | ValidatorRegistryArgs['tuple']['getNumValidators()uint64']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.getNumValidators(params))
     },
 
@@ -1552,7 +1552,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    getValidatorConfig: (params: CallParams<ValidatorRegistryArgs['obj']["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getValidatorConfig: (params: CallParams<ValidatorRegistryArgs['obj']['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.getValidatorConfig(params))
     },
 
@@ -1564,7 +1564,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    getValidatorState: (params: CallParams<ValidatorRegistryArgs['obj']["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getValidatorState: (params: CallParams<ValidatorRegistryArgs['obj']['getValidatorState(uint64)(uint16,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getValidatorState(uint64)(uint16,uint64,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.getValidatorState(params))
     },
 
@@ -1576,7 +1576,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    getValidatorOwnerAndManager: (params: CallParams<ValidatorRegistryArgs['obj']["getValidatorOwnerAndManager(uint64)(address,address)"] | ValidatorRegistryArgs['tuple']["getValidatorOwnerAndManager(uint64)(address,address)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getValidatorOwnerAndManager: (params: CallParams<ValidatorRegistryArgs['obj']['getValidatorOwnerAndManager(uint64)(address,address)'] | ValidatorRegistryArgs['tuple']['getValidatorOwnerAndManager(uint64)(address,address)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.getValidatorOwnerAndManager(params))
     },
 
@@ -1590,7 +1590,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    getPools: (params: CallParams<ValidatorRegistryArgs['obj']["getPools(uint64)(uint64,uint16,uint64)[]"] | ValidatorRegistryArgs['tuple']["getPools(uint64)(uint64,uint16,uint64)[]"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getPools: (params: CallParams<ValidatorRegistryArgs['obj']['getPools(uint64)(uint64,uint16,uint64)[]'] | ValidatorRegistryArgs['tuple']['getPools(uint64)(uint64,uint16,uint64)[]']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.getPools(params))
     },
 
@@ -1606,7 +1606,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    getPoolAppId: (params: CallParams<ValidatorRegistryArgs['obj']["getPoolAppId(uint64,uint64)uint64"] | ValidatorRegistryArgs['tuple']["getPoolAppId(uint64,uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getPoolAppId: (params: CallParams<ValidatorRegistryArgs['obj']['getPoolAppId(uint64,uint64)uint64'] | ValidatorRegistryArgs['tuple']['getPoolAppId(uint64,uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.getPoolAppId(params))
     },
 
@@ -1618,7 +1618,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    getPoolInfo: (params: CallParams<ValidatorRegistryArgs['obj']["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"] | ValidatorRegistryArgs['tuple']["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getPoolInfo: (params: CallParams<ValidatorRegistryArgs['obj']['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)'] | ValidatorRegistryArgs['tuple']['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.getPoolInfo(params))
     },
 
@@ -1634,7 +1634,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    getCurMaxStakePerPool: (params: CallParams<ValidatorRegistryArgs['obj']["getCurMaxStakePerPool(uint64)uint64"] | ValidatorRegistryArgs['tuple']["getCurMaxStakePerPool(uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getCurMaxStakePerPool: (params: CallParams<ValidatorRegistryArgs['obj']['getCurMaxStakePerPool(uint64)uint64'] | ValidatorRegistryArgs['tuple']['getCurMaxStakePerPool(uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.getCurMaxStakePerPool(params))
     },
 
@@ -1648,7 +1648,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    doesStakerNeedToPayMbr: (params: CallParams<ValidatorRegistryArgs['obj']["doesStakerNeedToPayMBR(address)bool"] | ValidatorRegistryArgs['tuple']["doesStakerNeedToPayMBR(address)bool"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    doesStakerNeedToPayMbr: (params: CallParams<ValidatorRegistryArgs['obj']['doesStakerNeedToPayMBR(address)bool'] | ValidatorRegistryArgs['tuple']['doesStakerNeedToPayMBR(address)bool']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.doesStakerNeedToPayMbr(params))
     },
 
@@ -1662,7 +1662,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    getStakedPoolsForAccount: (params: CallParams<ValidatorRegistryArgs['obj']["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"] | ValidatorRegistryArgs['tuple']["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getStakedPoolsForAccount: (params: CallParams<ValidatorRegistryArgs['obj']['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]'] | ValidatorRegistryArgs['tuple']['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.getStakedPoolsForAccount(params))
     },
 
@@ -1677,7 +1677,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    getTokenPayoutRatio: (params: CallParams<ValidatorRegistryArgs['obj']["getTokenPayoutRatio(uint64)(uint64[24],uint64)"] | ValidatorRegistryArgs['tuple']["getTokenPayoutRatio(uint64)(uint64[24],uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getTokenPayoutRatio: (params: CallParams<ValidatorRegistryArgs['obj']['getTokenPayoutRatio(uint64)(uint64[24],uint64)'] | ValidatorRegistryArgs['tuple']['getTokenPayoutRatio(uint64)(uint64[24],uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.getTokenPayoutRatio(params))
     },
 
@@ -1689,7 +1689,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    getNodePoolAssignments: (params: CallParams<ValidatorRegistryArgs['obj']["getNodePoolAssignments(uint64)((uint64[3])[8])"] | ValidatorRegistryArgs['tuple']["getNodePoolAssignments(uint64)((uint64[3])[8])"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getNodePoolAssignments: (params: CallParams<ValidatorRegistryArgs['obj']['getNodePoolAssignments(uint64)((uint64[3])[8])'] | ValidatorRegistryArgs['tuple']['getNodePoolAssignments(uint64)((uint64[3])[8])']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.getNodePoolAssignments(params))
     },
 
@@ -1701,7 +1701,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    getNfdRegistryId: (params: CallParams<ValidatorRegistryArgs['obj']["getNFDRegistryID()uint64"] | ValidatorRegistryArgs['tuple']["getNFDRegistryID()uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    getNfdRegistryId: (params: CallParams<ValidatorRegistryArgs['obj']['getNFDRegistryID()uint64'] | ValidatorRegistryArgs['tuple']['getNFDRegistryID()uint64']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.getNfdRegistryId(params))
     },
 
@@ -1714,7 +1714,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params: uint64 validator id
      */
-    addValidator: (params: CallParams<ValidatorRegistryArgs['obj']["addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64"] | ValidatorRegistryArgs['tuple']["addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    addValidator: (params: CallParams<ValidatorRegistryArgs['obj']['addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64'] | ValidatorRegistryArgs['tuple']['addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.addValidator(params))
     },
 
@@ -1727,7 +1727,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    changeValidatorManager: (params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorManager(uint64,address)void"] | ValidatorRegistryArgs['tuple']["changeValidatorManager(uint64,address)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    changeValidatorManager: (params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorManager(uint64,address)void'] | ValidatorRegistryArgs['tuple']['changeValidatorManager(uint64,address)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.changeValidatorManager(params))
     },
 
@@ -1740,7 +1740,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    changeValidatorSunsetInfo: (params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorSunsetInfo(uint64,uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["changeValidatorSunsetInfo(uint64,uint64,uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    changeValidatorSunsetInfo: (params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorSunsetInfo(uint64,uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['changeValidatorSunsetInfo(uint64,uint64,uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.changeValidatorSunsetInfo(params))
     },
 
@@ -1753,7 +1753,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    changeValidatorNfd: (params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorNFD(uint64,uint64,string)void"] | ValidatorRegistryArgs['tuple']["changeValidatorNFD(uint64,uint64,string)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    changeValidatorNfd: (params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorNFD(uint64,uint64,string)void'] | ValidatorRegistryArgs['tuple']['changeValidatorNFD(uint64,uint64,string)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.changeValidatorNfd(params))
     },
 
@@ -1766,7 +1766,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    changeValidatorCommissionAddress: (params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorCommissionAddress(uint64,address)void"] | ValidatorRegistryArgs['tuple']["changeValidatorCommissionAddress(uint64,address)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    changeValidatorCommissionAddress: (params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorCommissionAddress(uint64,address)void'] | ValidatorRegistryArgs['tuple']['changeValidatorCommissionAddress(uint64,address)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.changeValidatorCommissionAddress(params))
     },
 
@@ -1779,7 +1779,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    changeValidatorRewardInfo: (params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    changeValidatorRewardInfo: (params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.changeValidatorRewardInfo(params))
     },
 
@@ -1795,7 +1795,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params: ValidatorPoolKey pool key to created pool
      */
-    addPool: (params: CallParams<ValidatorRegistryArgs['obj']["addPool(pay,uint64,uint64)(uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["addPool(pay,uint64,uint64)(uint64,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    addPool: (params: CallParams<ValidatorRegistryArgs['obj']['addPool(pay,uint64,uint64)(uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['addPool(pay,uint64,uint64)(uint64,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.addPool(params))
     },
 
@@ -1807,7 +1807,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params: ValidatorPoolKey - The key of the validator pool.
      */
-    addStake: (params: CallParams<ValidatorRegistryArgs['obj']["addStake(pay,uint64,uint64)(uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["addStake(pay,uint64,uint64)(uint64,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    addStake: (params: CallParams<ValidatorRegistryArgs['obj']['addStake(pay,uint64,uint64)(uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['addStake(pay,uint64,uint64)(uint64,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.addStake(params))
     },
 
@@ -1829,7 +1829,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params: PoolTokenPayoutRatio - the finished ratio data
      */
-    setTokenPayoutRatio: (params: CallParams<ValidatorRegistryArgs['obj']["setTokenPayoutRatio(uint64)(uint64[24],uint64)"] | ValidatorRegistryArgs['tuple']["setTokenPayoutRatio(uint64)(uint64[24],uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    setTokenPayoutRatio: (params: CallParams<ValidatorRegistryArgs['obj']['setTokenPayoutRatio(uint64)(uint64[24],uint64)'] | ValidatorRegistryArgs['tuple']['setTokenPayoutRatio(uint64)(uint64[24],uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.setTokenPayoutRatio(params))
     },
 
@@ -1843,7 +1843,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    stakeUpdatedViaRewards: (params: CallParams<ValidatorRegistryArgs['obj']["stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    stakeUpdatedViaRewards: (params: CallParams<ValidatorRegistryArgs['obj']['stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.stakeUpdatedViaRewards(params))
     },
 
@@ -1858,7 +1858,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    stakeRemoved: (params: CallParams<ValidatorRegistryArgs['obj']["stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void"] | ValidatorRegistryArgs['tuple']["stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    stakeRemoved: (params: CallParams<ValidatorRegistryArgs['obj']['stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void'] | ValidatorRegistryArgs['tuple']['stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.stakeRemoved(params))
     },
 
@@ -1875,7 +1875,7 @@ export class ValidatorRegistryClient {
      * @returns The call params: ValidatorPoolKey, boolean, boolean - The pool for the staker, true/false on whether the staker is 'new'
      * to this VALIDATOR, and true/false if staker is new to the protocol.
      */
-    findPoolForStaker: (params: CallParams<ValidatorRegistryArgs['obj']["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"] | ValidatorRegistryArgs['tuple']["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    findPoolForStaker: (params: CallParams<ValidatorRegistryArgs['obj']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)'] | ValidatorRegistryArgs['tuple']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.findPoolForStaker(params))
     },
 
@@ -1891,7 +1891,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    movePoolToNode: (params: CallParams<ValidatorRegistryArgs['obj']["movePoolToNode(uint64,uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["movePoolToNode(uint64,uint64,uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    movePoolToNode: (params: CallParams<ValidatorRegistryArgs['obj']['movePoolToNode(uint64,uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['movePoolToNode(uint64,uint64,uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.movePoolToNode(params))
     },
 
@@ -1907,7 +1907,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call params: uint64 the amount of reward token sent
      */
-    emptyTokenRewards: (params: CallParams<ValidatorRegistryArgs['obj']["emptyTokenRewards(uint64,address)uint64"] | ValidatorRegistryArgs['tuple']["emptyTokenRewards(uint64,address)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    emptyTokenRewards: (params: CallParams<ValidatorRegistryArgs['obj']['emptyTokenRewards(uint64,address)uint64'] | ValidatorRegistryArgs['tuple']['emptyTokenRewards(uint64,address)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.emptyTokenRewards(params))
     },
 
@@ -1933,7 +1933,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    initStakingContract: (params: CallParams<ValidatorRegistryArgs['obj']["initStakingContract(uint64)void"] | ValidatorRegistryArgs['tuple']["initStakingContract(uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    initStakingContract: (params: CallParams<ValidatorRegistryArgs['obj']['initStakingContract(uint64)void'] | ValidatorRegistryArgs['tuple']['initStakingContract(uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.initStakingContract(params))
     },
 
@@ -1943,7 +1943,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    loadStakingContractData: (params: CallParams<ValidatorRegistryArgs['obj']["loadStakingContractData(uint64,byte[])void"] | ValidatorRegistryArgs['tuple']["loadStakingContractData(uint64,byte[])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    loadStakingContractData: (params: CallParams<ValidatorRegistryArgs['obj']['loadStakingContractData(uint64,byte[])void'] | ValidatorRegistryArgs['tuple']['loadStakingContractData(uint64,byte[])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.loadStakingContractData(params))
     },
 
@@ -1953,7 +1953,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    finalizeStakingContract: (params: CallParams<ValidatorRegistryArgs['obj']["finalizeStakingContract()void"] | ValidatorRegistryArgs['tuple']["finalizeStakingContract()void"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    finalizeStakingContract: (params: CallParams<ValidatorRegistryArgs['obj']['finalizeStakingContract()void'] | ValidatorRegistryArgs['tuple']['finalizeStakingContract()void']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.finalizeStakingContract(params))
     },
 
@@ -1965,7 +1965,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    gas: (params: CallParams<ValidatorRegistryArgs['obj']["gas()void"] | ValidatorRegistryArgs['tuple']["gas()void"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    gas: (params: CallParams<ValidatorRegistryArgs['obj']['gas()void'] | ValidatorRegistryArgs['tuple']['gas()void']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.gas(params))
     },
 
@@ -1985,7 +1985,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    getMbrAmounts: (params: CallParams<ValidatorRegistryArgs['obj']["getMbrAmounts()(uint64,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getMbrAmounts()(uint64,uint64,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    getMbrAmounts: (params: CallParams<ValidatorRegistryArgs['obj']['getMbrAmounts()(uint64,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getMbrAmounts()(uint64,uint64,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.getMbrAmounts(params))
     },
 
@@ -1999,7 +1999,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    getProtocolConstraints: (params: CallParams<ValidatorRegistryArgs['obj']["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    getProtocolConstraints: (params: CallParams<ValidatorRegistryArgs['obj']['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.getProtocolConstraints(params))
     },
 
@@ -2013,7 +2013,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    getNumValidators: (params: CallParams<ValidatorRegistryArgs['obj']["getNumValidators()uint64"] | ValidatorRegistryArgs['tuple']["getNumValidators()uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    getNumValidators: (params: CallParams<ValidatorRegistryArgs['obj']['getNumValidators()uint64'] | ValidatorRegistryArgs['tuple']['getNumValidators()uint64']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.getNumValidators(params))
     },
 
@@ -2025,7 +2025,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    getValidatorConfig: (params: CallParams<ValidatorRegistryArgs['obj']["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getValidatorConfig: (params: CallParams<ValidatorRegistryArgs['obj']['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.getValidatorConfig(params))
     },
 
@@ -2037,7 +2037,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    getValidatorState: (params: CallParams<ValidatorRegistryArgs['obj']["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getValidatorState: (params: CallParams<ValidatorRegistryArgs['obj']['getValidatorState(uint64)(uint16,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getValidatorState(uint64)(uint16,uint64,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.getValidatorState(params))
     },
 
@@ -2049,7 +2049,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    getValidatorOwnerAndManager: (params: CallParams<ValidatorRegistryArgs['obj']["getValidatorOwnerAndManager(uint64)(address,address)"] | ValidatorRegistryArgs['tuple']["getValidatorOwnerAndManager(uint64)(address,address)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getValidatorOwnerAndManager: (params: CallParams<ValidatorRegistryArgs['obj']['getValidatorOwnerAndManager(uint64)(address,address)'] | ValidatorRegistryArgs['tuple']['getValidatorOwnerAndManager(uint64)(address,address)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.getValidatorOwnerAndManager(params))
     },
 
@@ -2063,7 +2063,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    getPools: (params: CallParams<ValidatorRegistryArgs['obj']["getPools(uint64)(uint64,uint16,uint64)[]"] | ValidatorRegistryArgs['tuple']["getPools(uint64)(uint64,uint16,uint64)[]"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getPools: (params: CallParams<ValidatorRegistryArgs['obj']['getPools(uint64)(uint64,uint16,uint64)[]'] | ValidatorRegistryArgs['tuple']['getPools(uint64)(uint64,uint16,uint64)[]']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.getPools(params))
     },
 
@@ -2079,7 +2079,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    getPoolAppId: (params: CallParams<ValidatorRegistryArgs['obj']["getPoolAppId(uint64,uint64)uint64"] | ValidatorRegistryArgs['tuple']["getPoolAppId(uint64,uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getPoolAppId: (params: CallParams<ValidatorRegistryArgs['obj']['getPoolAppId(uint64,uint64)uint64'] | ValidatorRegistryArgs['tuple']['getPoolAppId(uint64,uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.getPoolAppId(params))
     },
 
@@ -2091,7 +2091,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    getPoolInfo: (params: CallParams<ValidatorRegistryArgs['obj']["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"] | ValidatorRegistryArgs['tuple']["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getPoolInfo: (params: CallParams<ValidatorRegistryArgs['obj']['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)'] | ValidatorRegistryArgs['tuple']['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.getPoolInfo(params))
     },
 
@@ -2107,7 +2107,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    getCurMaxStakePerPool: (params: CallParams<ValidatorRegistryArgs['obj']["getCurMaxStakePerPool(uint64)uint64"] | ValidatorRegistryArgs['tuple']["getCurMaxStakePerPool(uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getCurMaxStakePerPool: (params: CallParams<ValidatorRegistryArgs['obj']['getCurMaxStakePerPool(uint64)uint64'] | ValidatorRegistryArgs['tuple']['getCurMaxStakePerPool(uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.getCurMaxStakePerPool(params))
     },
 
@@ -2121,7 +2121,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    doesStakerNeedToPayMbr: (params: CallParams<ValidatorRegistryArgs['obj']["doesStakerNeedToPayMBR(address)bool"] | ValidatorRegistryArgs['tuple']["doesStakerNeedToPayMBR(address)bool"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    doesStakerNeedToPayMbr: (params: CallParams<ValidatorRegistryArgs['obj']['doesStakerNeedToPayMBR(address)bool'] | ValidatorRegistryArgs['tuple']['doesStakerNeedToPayMBR(address)bool']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.doesStakerNeedToPayMbr(params))
     },
 
@@ -2135,7 +2135,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    getStakedPoolsForAccount: (params: CallParams<ValidatorRegistryArgs['obj']["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"] | ValidatorRegistryArgs['tuple']["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getStakedPoolsForAccount: (params: CallParams<ValidatorRegistryArgs['obj']['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]'] | ValidatorRegistryArgs['tuple']['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.getStakedPoolsForAccount(params))
     },
 
@@ -2150,7 +2150,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    getTokenPayoutRatio: (params: CallParams<ValidatorRegistryArgs['obj']["getTokenPayoutRatio(uint64)(uint64[24],uint64)"] | ValidatorRegistryArgs['tuple']["getTokenPayoutRatio(uint64)(uint64[24],uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getTokenPayoutRatio: (params: CallParams<ValidatorRegistryArgs['obj']['getTokenPayoutRatio(uint64)(uint64[24],uint64)'] | ValidatorRegistryArgs['tuple']['getTokenPayoutRatio(uint64)(uint64[24],uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.getTokenPayoutRatio(params))
     },
 
@@ -2162,7 +2162,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    getNodePoolAssignments: (params: CallParams<ValidatorRegistryArgs['obj']["getNodePoolAssignments(uint64)((uint64[3])[8])"] | ValidatorRegistryArgs['tuple']["getNodePoolAssignments(uint64)((uint64[3])[8])"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getNodePoolAssignments: (params: CallParams<ValidatorRegistryArgs['obj']['getNodePoolAssignments(uint64)((uint64[3])[8])'] | ValidatorRegistryArgs['tuple']['getNodePoolAssignments(uint64)((uint64[3])[8])']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.getNodePoolAssignments(params))
     },
 
@@ -2174,7 +2174,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    getNfdRegistryId: (params: CallParams<ValidatorRegistryArgs['obj']["getNFDRegistryID()uint64"] | ValidatorRegistryArgs['tuple']["getNFDRegistryID()uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    getNfdRegistryId: (params: CallParams<ValidatorRegistryArgs['obj']['getNFDRegistryID()uint64'] | ValidatorRegistryArgs['tuple']['getNFDRegistryID()uint64']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.getNfdRegistryId(params))
     },
 
@@ -2187,7 +2187,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: uint64 validator id
      */
-    addValidator: (params: CallParams<ValidatorRegistryArgs['obj']["addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64"] | ValidatorRegistryArgs['tuple']["addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    addValidator: (params: CallParams<ValidatorRegistryArgs['obj']['addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64'] | ValidatorRegistryArgs['tuple']['addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.addValidator(params))
     },
 
@@ -2200,7 +2200,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    changeValidatorManager: (params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorManager(uint64,address)void"] | ValidatorRegistryArgs['tuple']["changeValidatorManager(uint64,address)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    changeValidatorManager: (params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorManager(uint64,address)void'] | ValidatorRegistryArgs['tuple']['changeValidatorManager(uint64,address)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.changeValidatorManager(params))
     },
 
@@ -2213,7 +2213,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    changeValidatorSunsetInfo: (params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorSunsetInfo(uint64,uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["changeValidatorSunsetInfo(uint64,uint64,uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    changeValidatorSunsetInfo: (params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorSunsetInfo(uint64,uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['changeValidatorSunsetInfo(uint64,uint64,uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.changeValidatorSunsetInfo(params))
     },
 
@@ -2226,7 +2226,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    changeValidatorNfd: (params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorNFD(uint64,uint64,string)void"] | ValidatorRegistryArgs['tuple']["changeValidatorNFD(uint64,uint64,string)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    changeValidatorNfd: (params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorNFD(uint64,uint64,string)void'] | ValidatorRegistryArgs['tuple']['changeValidatorNFD(uint64,uint64,string)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.changeValidatorNfd(params))
     },
 
@@ -2239,7 +2239,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    changeValidatorCommissionAddress: (params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorCommissionAddress(uint64,address)void"] | ValidatorRegistryArgs['tuple']["changeValidatorCommissionAddress(uint64,address)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    changeValidatorCommissionAddress: (params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorCommissionAddress(uint64,address)void'] | ValidatorRegistryArgs['tuple']['changeValidatorCommissionAddress(uint64,address)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.changeValidatorCommissionAddress(params))
     },
 
@@ -2252,7 +2252,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    changeValidatorRewardInfo: (params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    changeValidatorRewardInfo: (params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.changeValidatorRewardInfo(params))
     },
 
@@ -2268,7 +2268,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: ValidatorPoolKey pool key to created pool
      */
-    addPool: (params: CallParams<ValidatorRegistryArgs['obj']["addPool(pay,uint64,uint64)(uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["addPool(pay,uint64,uint64)(uint64,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    addPool: (params: CallParams<ValidatorRegistryArgs['obj']['addPool(pay,uint64,uint64)(uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['addPool(pay,uint64,uint64)(uint64,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.addPool(params))
     },
 
@@ -2280,7 +2280,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: ValidatorPoolKey - The key of the validator pool.
      */
-    addStake: (params: CallParams<ValidatorRegistryArgs['obj']["addStake(pay,uint64,uint64)(uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["addStake(pay,uint64,uint64)(uint64,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    addStake: (params: CallParams<ValidatorRegistryArgs['obj']['addStake(pay,uint64,uint64)(uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['addStake(pay,uint64,uint64)(uint64,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.addStake(params))
     },
 
@@ -2302,7 +2302,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: PoolTokenPayoutRatio - the finished ratio data
      */
-    setTokenPayoutRatio: (params: CallParams<ValidatorRegistryArgs['obj']["setTokenPayoutRatio(uint64)(uint64[24],uint64)"] | ValidatorRegistryArgs['tuple']["setTokenPayoutRatio(uint64)(uint64[24],uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    setTokenPayoutRatio: (params: CallParams<ValidatorRegistryArgs['obj']['setTokenPayoutRatio(uint64)(uint64[24],uint64)'] | ValidatorRegistryArgs['tuple']['setTokenPayoutRatio(uint64)(uint64[24],uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.setTokenPayoutRatio(params))
     },
 
@@ -2316,7 +2316,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    stakeUpdatedViaRewards: (params: CallParams<ValidatorRegistryArgs['obj']["stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    stakeUpdatedViaRewards: (params: CallParams<ValidatorRegistryArgs['obj']['stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.stakeUpdatedViaRewards(params))
     },
 
@@ -2331,7 +2331,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    stakeRemoved: (params: CallParams<ValidatorRegistryArgs['obj']["stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void"] | ValidatorRegistryArgs['tuple']["stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    stakeRemoved: (params: CallParams<ValidatorRegistryArgs['obj']['stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void'] | ValidatorRegistryArgs['tuple']['stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.stakeRemoved(params))
     },
 
@@ -2348,7 +2348,7 @@ export class ValidatorRegistryClient {
      * @returns The call transaction: ValidatorPoolKey, boolean, boolean - The pool for the staker, true/false on whether the staker is 'new'
      * to this VALIDATOR, and true/false if staker is new to the protocol.
      */
-    findPoolForStaker: (params: CallParams<ValidatorRegistryArgs['obj']["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"] | ValidatorRegistryArgs['tuple']["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    findPoolForStaker: (params: CallParams<ValidatorRegistryArgs['obj']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)'] | ValidatorRegistryArgs['tuple']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.findPoolForStaker(params))
     },
 
@@ -2364,7 +2364,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    movePoolToNode: (params: CallParams<ValidatorRegistryArgs['obj']["movePoolToNode(uint64,uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["movePoolToNode(uint64,uint64,uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    movePoolToNode: (params: CallParams<ValidatorRegistryArgs['obj']['movePoolToNode(uint64,uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['movePoolToNode(uint64,uint64,uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.movePoolToNode(params))
     },
 
@@ -2380,7 +2380,7 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call transaction: uint64 the amount of reward token sent
      */
-    emptyTokenRewards: (params: CallParams<ValidatorRegistryArgs['obj']["emptyTokenRewards(uint64,address)uint64"] | ValidatorRegistryArgs['tuple']["emptyTokenRewards(uint64,address)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    emptyTokenRewards: (params: CallParams<ValidatorRegistryArgs['obj']['emptyTokenRewards(uint64,address)uint64'] | ValidatorRegistryArgs['tuple']['emptyTokenRewards(uint64,address)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.emptyTokenRewards(params))
     },
 
@@ -2406,9 +2406,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    initStakingContract: async (params: CallParams<ValidatorRegistryArgs['obj']["initStakingContract(uint64)void"] | ValidatorRegistryArgs['tuple']["initStakingContract(uint64)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    initStakingContract: async (params: CallParams<ValidatorRegistryArgs['obj']['initStakingContract(uint64)void'] | ValidatorRegistryArgs['tuple']['initStakingContract(uint64)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.initStakingContract(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["initStakingContract(uint64)void"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['initStakingContract(uint64)void'])}
     },
 
     /**
@@ -2417,9 +2417,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    loadStakingContractData: async (params: CallParams<ValidatorRegistryArgs['obj']["loadStakingContractData(uint64,byte[])void"] | ValidatorRegistryArgs['tuple']["loadStakingContractData(uint64,byte[])void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    loadStakingContractData: async (params: CallParams<ValidatorRegistryArgs['obj']['loadStakingContractData(uint64,byte[])void'] | ValidatorRegistryArgs['tuple']['loadStakingContractData(uint64,byte[])void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.loadStakingContractData(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["loadStakingContractData(uint64,byte[])void"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['loadStakingContractData(uint64,byte[])void'])}
     },
 
     /**
@@ -2428,9 +2428,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    finalizeStakingContract: async (params: CallParams<ValidatorRegistryArgs['obj']["finalizeStakingContract()void"] | ValidatorRegistryArgs['tuple']["finalizeStakingContract()void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    finalizeStakingContract: async (params: CallParams<ValidatorRegistryArgs['obj']['finalizeStakingContract()void'] | ValidatorRegistryArgs['tuple']['finalizeStakingContract()void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.finalizeStakingContract(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["finalizeStakingContract()void"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['finalizeStakingContract()void'])}
     },
 
     /**
@@ -2441,9 +2441,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    gas: async (params: CallParams<ValidatorRegistryArgs['obj']["gas()void"] | ValidatorRegistryArgs['tuple']["gas()void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    gas: async (params: CallParams<ValidatorRegistryArgs['obj']['gas()void'] | ValidatorRegistryArgs['tuple']['gas()void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.gas(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["gas()void"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['gas()void'])}
     },
 
     /**
@@ -2462,9 +2462,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    getMbrAmounts: async (params: CallParams<ValidatorRegistryArgs['obj']["getMbrAmounts()(uint64,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getMbrAmounts()(uint64,uint64,uint64,uint64)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    getMbrAmounts: async (params: CallParams<ValidatorRegistryArgs['obj']['getMbrAmounts()(uint64,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getMbrAmounts()(uint64,uint64,uint64,uint64)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getMbrAmounts(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["getMbrAmounts()(uint64,uint64,uint64,uint64)"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['getMbrAmounts()(uint64,uint64,uint64,uint64)'])}
     },
 
     /**
@@ -2477,9 +2477,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    getProtocolConstraints: async (params: CallParams<ValidatorRegistryArgs['obj']["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    getProtocolConstraints: async (params: CallParams<ValidatorRegistryArgs['obj']['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getProtocolConstraints(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)'])}
     },
 
     /**
@@ -2492,9 +2492,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    getNumValidators: async (params: CallParams<ValidatorRegistryArgs['obj']["getNumValidators()uint64"] | ValidatorRegistryArgs['tuple']["getNumValidators()uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    getNumValidators: async (params: CallParams<ValidatorRegistryArgs['obj']['getNumValidators()uint64'] | ValidatorRegistryArgs['tuple']['getNumValidators()uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getNumValidators(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["getNumValidators()uint64"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['getNumValidators()uint64'])}
     },
 
     /**
@@ -2505,9 +2505,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    getValidatorConfig: async (params: CallParams<ValidatorRegistryArgs['obj']["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getValidatorConfig: async (params: CallParams<ValidatorRegistryArgs['obj']['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getValidatorConfig(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)'])}
     },
 
     /**
@@ -2518,9 +2518,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    getValidatorState: async (params: CallParams<ValidatorRegistryArgs['obj']["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getValidatorState: async (params: CallParams<ValidatorRegistryArgs['obj']['getValidatorState(uint64)(uint16,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getValidatorState(uint64)(uint16,uint64,uint64,uint64)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getValidatorState(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['getValidatorState(uint64)(uint16,uint64,uint64,uint64)'])}
     },
 
     /**
@@ -2531,9 +2531,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    getValidatorOwnerAndManager: async (params: CallParams<ValidatorRegistryArgs['obj']["getValidatorOwnerAndManager(uint64)(address,address)"] | ValidatorRegistryArgs['tuple']["getValidatorOwnerAndManager(uint64)(address,address)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getValidatorOwnerAndManager: async (params: CallParams<ValidatorRegistryArgs['obj']['getValidatorOwnerAndManager(uint64)(address,address)'] | ValidatorRegistryArgs['tuple']['getValidatorOwnerAndManager(uint64)(address,address)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getValidatorOwnerAndManager(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["getValidatorOwnerAndManager(uint64)(address,address)"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['getValidatorOwnerAndManager(uint64)(address,address)'])}
     },
 
     /**
@@ -2546,9 +2546,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    getPools: async (params: CallParams<ValidatorRegistryArgs['obj']["getPools(uint64)(uint64,uint16,uint64)[]"] | ValidatorRegistryArgs['tuple']["getPools(uint64)(uint64,uint16,uint64)[]"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getPools: async (params: CallParams<ValidatorRegistryArgs['obj']['getPools(uint64)(uint64,uint16,uint64)[]'] | ValidatorRegistryArgs['tuple']['getPools(uint64)(uint64,uint16,uint64)[]']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getPools(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["getPools(uint64)(uint64,uint16,uint64)[]"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['getPools(uint64)(uint64,uint16,uint64)[]'])}
     },
 
     /**
@@ -2563,9 +2563,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    getPoolAppId: async (params: CallParams<ValidatorRegistryArgs['obj']["getPoolAppId(uint64,uint64)uint64"] | ValidatorRegistryArgs['tuple']["getPoolAppId(uint64,uint64)uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getPoolAppId: async (params: CallParams<ValidatorRegistryArgs['obj']['getPoolAppId(uint64,uint64)uint64'] | ValidatorRegistryArgs['tuple']['getPoolAppId(uint64,uint64)uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getPoolAppId(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["getPoolAppId(uint64,uint64)uint64"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['getPoolAppId(uint64,uint64)uint64'])}
     },
 
     /**
@@ -2576,9 +2576,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    getPoolInfo: async (params: CallParams<ValidatorRegistryArgs['obj']["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"] | ValidatorRegistryArgs['tuple']["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getPoolInfo: async (params: CallParams<ValidatorRegistryArgs['obj']['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)'] | ValidatorRegistryArgs['tuple']['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getPoolInfo(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)'])}
     },
 
     /**
@@ -2593,9 +2593,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    getCurMaxStakePerPool: async (params: CallParams<ValidatorRegistryArgs['obj']["getCurMaxStakePerPool(uint64)uint64"] | ValidatorRegistryArgs['tuple']["getCurMaxStakePerPool(uint64)uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getCurMaxStakePerPool: async (params: CallParams<ValidatorRegistryArgs['obj']['getCurMaxStakePerPool(uint64)uint64'] | ValidatorRegistryArgs['tuple']['getCurMaxStakePerPool(uint64)uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getCurMaxStakePerPool(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["getCurMaxStakePerPool(uint64)uint64"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['getCurMaxStakePerPool(uint64)uint64'])}
     },
 
     /**
@@ -2608,9 +2608,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    doesStakerNeedToPayMbr: async (params: CallParams<ValidatorRegistryArgs['obj']["doesStakerNeedToPayMBR(address)bool"] | ValidatorRegistryArgs['tuple']["doesStakerNeedToPayMBR(address)bool"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    doesStakerNeedToPayMbr: async (params: CallParams<ValidatorRegistryArgs['obj']['doesStakerNeedToPayMBR(address)bool'] | ValidatorRegistryArgs['tuple']['doesStakerNeedToPayMBR(address)bool']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.doesStakerNeedToPayMbr(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["doesStakerNeedToPayMBR(address)bool"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['doesStakerNeedToPayMBR(address)bool'])}
     },
 
     /**
@@ -2623,9 +2623,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    getStakedPoolsForAccount: async (params: CallParams<ValidatorRegistryArgs['obj']["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"] | ValidatorRegistryArgs['tuple']["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getStakedPoolsForAccount: async (params: CallParams<ValidatorRegistryArgs['obj']['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]'] | ValidatorRegistryArgs['tuple']['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getStakedPoolsForAccount(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]'])}
     },
 
     /**
@@ -2639,9 +2639,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    getTokenPayoutRatio: async (params: CallParams<ValidatorRegistryArgs['obj']["getTokenPayoutRatio(uint64)(uint64[24],uint64)"] | ValidatorRegistryArgs['tuple']["getTokenPayoutRatio(uint64)(uint64[24],uint64)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getTokenPayoutRatio: async (params: CallParams<ValidatorRegistryArgs['obj']['getTokenPayoutRatio(uint64)(uint64[24],uint64)'] | ValidatorRegistryArgs['tuple']['getTokenPayoutRatio(uint64)(uint64[24],uint64)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getTokenPayoutRatio(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["getTokenPayoutRatio(uint64)(uint64[24],uint64)"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['getTokenPayoutRatio(uint64)(uint64[24],uint64)'])}
     },
 
     /**
@@ -2652,9 +2652,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    getNodePoolAssignments: async (params: CallParams<ValidatorRegistryArgs['obj']["getNodePoolAssignments(uint64)((uint64[3])[8])"] | ValidatorRegistryArgs['tuple']["getNodePoolAssignments(uint64)((uint64[3])[8])"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    getNodePoolAssignments: async (params: CallParams<ValidatorRegistryArgs['obj']['getNodePoolAssignments(uint64)((uint64[3])[8])'] | ValidatorRegistryArgs['tuple']['getNodePoolAssignments(uint64)((uint64[3])[8])']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getNodePoolAssignments(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["getNodePoolAssignments(uint64)((uint64[3])[8])"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['getNodePoolAssignments(uint64)((uint64[3])[8])'])}
     },
 
     /**
@@ -2665,9 +2665,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    getNfdRegistryId: async (params: CallParams<ValidatorRegistryArgs['obj']["getNFDRegistryID()uint64"] | ValidatorRegistryArgs['tuple']["getNFDRegistryID()uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    getNfdRegistryId: async (params: CallParams<ValidatorRegistryArgs['obj']['getNFDRegistryID()uint64'] | ValidatorRegistryArgs['tuple']['getNFDRegistryID()uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getNfdRegistryId(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["getNFDRegistryID()uint64"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['getNFDRegistryID()uint64'])}
     },
 
     /**
@@ -2679,9 +2679,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result: uint64 validator id
      */
-    addValidator: async (params: CallParams<ValidatorRegistryArgs['obj']["addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64"] | ValidatorRegistryArgs['tuple']["addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    addValidator: async (params: CallParams<ValidatorRegistryArgs['obj']['addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64'] | ValidatorRegistryArgs['tuple']['addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.addValidator(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64'])}
     },
 
     /**
@@ -2693,9 +2693,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    changeValidatorManager: async (params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorManager(uint64,address)void"] | ValidatorRegistryArgs['tuple']["changeValidatorManager(uint64,address)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    changeValidatorManager: async (params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorManager(uint64,address)void'] | ValidatorRegistryArgs['tuple']['changeValidatorManager(uint64,address)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.changeValidatorManager(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["changeValidatorManager(uint64,address)void"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['changeValidatorManager(uint64,address)void'])}
     },
 
     /**
@@ -2707,9 +2707,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    changeValidatorSunsetInfo: async (params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorSunsetInfo(uint64,uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["changeValidatorSunsetInfo(uint64,uint64,uint64)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    changeValidatorSunsetInfo: async (params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorSunsetInfo(uint64,uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['changeValidatorSunsetInfo(uint64,uint64,uint64)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.changeValidatorSunsetInfo(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["changeValidatorSunsetInfo(uint64,uint64,uint64)void"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['changeValidatorSunsetInfo(uint64,uint64,uint64)void'])}
     },
 
     /**
@@ -2721,9 +2721,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    changeValidatorNfd: async (params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorNFD(uint64,uint64,string)void"] | ValidatorRegistryArgs['tuple']["changeValidatorNFD(uint64,uint64,string)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    changeValidatorNfd: async (params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorNFD(uint64,uint64,string)void'] | ValidatorRegistryArgs['tuple']['changeValidatorNFD(uint64,uint64,string)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.changeValidatorNfd(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["changeValidatorNFD(uint64,uint64,string)void"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['changeValidatorNFD(uint64,uint64,string)void'])}
     },
 
     /**
@@ -2735,9 +2735,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    changeValidatorCommissionAddress: async (params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorCommissionAddress(uint64,address)void"] | ValidatorRegistryArgs['tuple']["changeValidatorCommissionAddress(uint64,address)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    changeValidatorCommissionAddress: async (params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorCommissionAddress(uint64,address)void'] | ValidatorRegistryArgs['tuple']['changeValidatorCommissionAddress(uint64,address)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.changeValidatorCommissionAddress(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["changeValidatorCommissionAddress(uint64,address)void"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['changeValidatorCommissionAddress(uint64,address)void'])}
     },
 
     /**
@@ -2749,9 +2749,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    changeValidatorRewardInfo: async (params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    changeValidatorRewardInfo: async (params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.changeValidatorRewardInfo(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void'])}
     },
 
     /**
@@ -2766,9 +2766,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result: ValidatorPoolKey pool key to created pool
      */
-    addPool: async (params: CallParams<ValidatorRegistryArgs['obj']["addPool(pay,uint64,uint64)(uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["addPool(pay,uint64,uint64)(uint64,uint64,uint64)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    addPool: async (params: CallParams<ValidatorRegistryArgs['obj']['addPool(pay,uint64,uint64)(uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['addPool(pay,uint64,uint64)(uint64,uint64,uint64)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.addPool(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["addPool(pay,uint64,uint64)(uint64,uint64,uint64)"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['addPool(pay,uint64,uint64)(uint64,uint64,uint64)'])}
     },
 
     /**
@@ -2779,9 +2779,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result: ValidatorPoolKey - The key of the validator pool.
      */
-    addStake: async (params: CallParams<ValidatorRegistryArgs['obj']["addStake(pay,uint64,uint64)(uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["addStake(pay,uint64,uint64)(uint64,uint64,uint64)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    addStake: async (params: CallParams<ValidatorRegistryArgs['obj']['addStake(pay,uint64,uint64)(uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['addStake(pay,uint64,uint64)(uint64,uint64,uint64)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.addStake(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["addStake(pay,uint64,uint64)(uint64,uint64,uint64)"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['addStake(pay,uint64,uint64)(uint64,uint64,uint64)'])}
     },
 
     /**
@@ -2802,9 +2802,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result: PoolTokenPayoutRatio - the finished ratio data
      */
-    setTokenPayoutRatio: async (params: CallParams<ValidatorRegistryArgs['obj']["setTokenPayoutRatio(uint64)(uint64[24],uint64)"] | ValidatorRegistryArgs['tuple']["setTokenPayoutRatio(uint64)(uint64[24],uint64)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    setTokenPayoutRatio: async (params: CallParams<ValidatorRegistryArgs['obj']['setTokenPayoutRatio(uint64)(uint64[24],uint64)'] | ValidatorRegistryArgs['tuple']['setTokenPayoutRatio(uint64)(uint64[24],uint64)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.setTokenPayoutRatio(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["setTokenPayoutRatio(uint64)(uint64[24],uint64)"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['setTokenPayoutRatio(uint64)(uint64[24],uint64)'])}
     },
 
     /**
@@ -2817,9 +2817,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    stakeUpdatedViaRewards: async (params: CallParams<ValidatorRegistryArgs['obj']["stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    stakeUpdatedViaRewards: async (params: CallParams<ValidatorRegistryArgs['obj']['stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.stakeUpdatedViaRewards(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void'])}
     },
 
     /**
@@ -2833,9 +2833,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    stakeRemoved: async (params: CallParams<ValidatorRegistryArgs['obj']["stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void"] | ValidatorRegistryArgs['tuple']["stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    stakeRemoved: async (params: CallParams<ValidatorRegistryArgs['obj']['stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void'] | ValidatorRegistryArgs['tuple']['stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.stakeRemoved(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void'])}
     },
 
     /**
@@ -2851,9 +2851,9 @@ export class ValidatorRegistryClient {
      * @returns The call result: ValidatorPoolKey, boolean, boolean - The pool for the staker, true/false on whether the staker is 'new'
      * to this VALIDATOR, and true/false if staker is new to the protocol.
      */
-    findPoolForStaker: async (params: CallParams<ValidatorRegistryArgs['obj']["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"] | ValidatorRegistryArgs['tuple']["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    findPoolForStaker: async (params: CallParams<ValidatorRegistryArgs['obj']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)'] | ValidatorRegistryArgs['tuple']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.findPoolForStaker(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)'])}
     },
 
     /**
@@ -2868,9 +2868,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    movePoolToNode: async (params: CallParams<ValidatorRegistryArgs['obj']["movePoolToNode(uint64,uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["movePoolToNode(uint64,uint64,uint64)void"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    movePoolToNode: async (params: CallParams<ValidatorRegistryArgs['obj']['movePoolToNode(uint64,uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['movePoolToNode(uint64,uint64,uint64)void']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.movePoolToNode(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["movePoolToNode(uint64,uint64,uint64)void"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['movePoolToNode(uint64,uint64,uint64)void'])}
     },
 
     /**
@@ -2885,9 +2885,9 @@ export class ValidatorRegistryClient {
      * @param params The params for the smart contract call
      * @returns The call result: uint64 the amount of reward token sent
      */
-    emptyTokenRewards: async (params: CallParams<ValidatorRegistryArgs['obj']["emptyTokenRewards(uint64,address)uint64"] | ValidatorRegistryArgs['tuple']["emptyTokenRewards(uint64,address)uint64"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    emptyTokenRewards: async (params: CallParams<ValidatorRegistryArgs['obj']['emptyTokenRewards(uint64,address)uint64'] | ValidatorRegistryArgs['tuple']['emptyTokenRewards(uint64,address)uint64']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.emptyTokenRewards(params))
-      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns["emptyTokenRewards(uint64,address)uint64"])}
+      return {...result, return: result.return as unknown as (undefined | ValidatorRegistryReturns['emptyTokenRewards(uint64,address)uint64'])}
     },
 
   }
@@ -2918,9 +2918,9 @@ export class ValidatorRegistryClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async getMbrAmounts(params: CallParams<ValidatorRegistryArgs['obj']["getMbrAmounts()(uint64,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getMbrAmounts()(uint64,uint64,uint64,uint64)"]> = {args: []}) {
+  async getMbrAmounts(params: CallParams<ValidatorRegistryArgs['obj']['getMbrAmounts()(uint64,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getMbrAmounts()(uint64,uint64,uint64,uint64)']> = {args: []}) {
     const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getMbrAmounts(params))
-    return result.return as unknown as ValidatorRegistryReturns["getMbrAmounts()(uint64,uint64,uint64,uint64)"]
+    return result.return as unknown as ValidatorRegistryReturns['getMbrAmounts()(uint64,uint64,uint64,uint64)']
   }
 
   /**
@@ -2933,9 +2933,9 @@ export class ValidatorRegistryClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async getProtocolConstraints(params: CallParams<ValidatorRegistryArgs['obj']["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"]> = {args: []}) {
+  async getProtocolConstraints(params: CallParams<ValidatorRegistryArgs['obj']['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)']> = {args: []}) {
     const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getProtocolConstraints(params))
-    return result.return as unknown as ValidatorRegistryReturns["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"]
+    return result.return as unknown as ValidatorRegistryReturns['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)']
   }
 
   /**
@@ -2948,9 +2948,9 @@ export class ValidatorRegistryClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async getNumValidators(params: CallParams<ValidatorRegistryArgs['obj']["getNumValidators()uint64"] | ValidatorRegistryArgs['tuple']["getNumValidators()uint64"]> = {args: []}) {
+  async getNumValidators(params: CallParams<ValidatorRegistryArgs['obj']['getNumValidators()uint64'] | ValidatorRegistryArgs['tuple']['getNumValidators()uint64']> = {args: []}) {
     const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getNumValidators(params))
-    return result.return as unknown as ValidatorRegistryReturns["getNumValidators()uint64"]
+    return result.return as unknown as ValidatorRegistryReturns['getNumValidators()uint64']
   }
 
   /**
@@ -2961,9 +2961,9 @@ export class ValidatorRegistryClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async getValidatorConfig(params: CallParams<ValidatorRegistryArgs['obj']["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"]>) {
+  async getValidatorConfig(params: CallParams<ValidatorRegistryArgs['obj']['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)']>) {
     const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getValidatorConfig(params))
-    return result.return as unknown as ValidatorRegistryReturns["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"]
+    return result.return as unknown as ValidatorRegistryReturns['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)']
   }
 
   /**
@@ -2974,9 +2974,9 @@ export class ValidatorRegistryClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async getValidatorState(params: CallParams<ValidatorRegistryArgs['obj']["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"]>) {
+  async getValidatorState(params: CallParams<ValidatorRegistryArgs['obj']['getValidatorState(uint64)(uint16,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getValidatorState(uint64)(uint16,uint64,uint64,uint64)']>) {
     const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getValidatorState(params))
-    return result.return as unknown as ValidatorRegistryReturns["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"]
+    return result.return as unknown as ValidatorRegistryReturns['getValidatorState(uint64)(uint16,uint64,uint64,uint64)']
   }
 
   /**
@@ -2987,9 +2987,9 @@ export class ValidatorRegistryClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async getValidatorOwnerAndManager(params: CallParams<ValidatorRegistryArgs['obj']["getValidatorOwnerAndManager(uint64)(address,address)"] | ValidatorRegistryArgs['tuple']["getValidatorOwnerAndManager(uint64)(address,address)"]>) {
+  async getValidatorOwnerAndManager(params: CallParams<ValidatorRegistryArgs['obj']['getValidatorOwnerAndManager(uint64)(address,address)'] | ValidatorRegistryArgs['tuple']['getValidatorOwnerAndManager(uint64)(address,address)']>) {
     const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getValidatorOwnerAndManager(params))
-    return result.return as unknown as ValidatorRegistryReturns["getValidatorOwnerAndManager(uint64)(address,address)"]
+    return result.return as unknown as ValidatorRegistryReturns['getValidatorOwnerAndManager(uint64)(address,address)']
   }
 
   /**
@@ -3002,9 +3002,9 @@ export class ValidatorRegistryClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async getPools(params: CallParams<ValidatorRegistryArgs['obj']["getPools(uint64)(uint64,uint16,uint64)[]"] | ValidatorRegistryArgs['tuple']["getPools(uint64)(uint64,uint16,uint64)[]"]>) {
+  async getPools(params: CallParams<ValidatorRegistryArgs['obj']['getPools(uint64)(uint64,uint16,uint64)[]'] | ValidatorRegistryArgs['tuple']['getPools(uint64)(uint64,uint16,uint64)[]']>) {
     const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getPools(params))
-    return result.return as unknown as ValidatorRegistryReturns["getPools(uint64)(uint64,uint16,uint64)[]"]
+    return result.return as unknown as ValidatorRegistryReturns['getPools(uint64)(uint64,uint16,uint64)[]']
   }
 
   /**
@@ -3019,9 +3019,9 @@ export class ValidatorRegistryClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async getPoolAppId(params: CallParams<ValidatorRegistryArgs['obj']["getPoolAppId(uint64,uint64)uint64"] | ValidatorRegistryArgs['tuple']["getPoolAppId(uint64,uint64)uint64"]>) {
+  async getPoolAppId(params: CallParams<ValidatorRegistryArgs['obj']['getPoolAppId(uint64,uint64)uint64'] | ValidatorRegistryArgs['tuple']['getPoolAppId(uint64,uint64)uint64']>) {
     const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getPoolAppId(params))
-    return result.return as unknown as ValidatorRegistryReturns["getPoolAppId(uint64,uint64)uint64"]
+    return result.return as unknown as ValidatorRegistryReturns['getPoolAppId(uint64,uint64)uint64']
   }
 
   /**
@@ -3032,9 +3032,9 @@ export class ValidatorRegistryClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async getPoolInfo(params: CallParams<ValidatorRegistryArgs['obj']["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"] | ValidatorRegistryArgs['tuple']["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"]>) {
+  async getPoolInfo(params: CallParams<ValidatorRegistryArgs['obj']['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)'] | ValidatorRegistryArgs['tuple']['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)']>) {
     const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getPoolInfo(params))
-    return result.return as unknown as ValidatorRegistryReturns["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"]
+    return result.return as unknown as ValidatorRegistryReturns['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)']
   }
 
   /**
@@ -3049,9 +3049,9 @@ export class ValidatorRegistryClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async getCurMaxStakePerPool(params: CallParams<ValidatorRegistryArgs['obj']["getCurMaxStakePerPool(uint64)uint64"] | ValidatorRegistryArgs['tuple']["getCurMaxStakePerPool(uint64)uint64"]>) {
+  async getCurMaxStakePerPool(params: CallParams<ValidatorRegistryArgs['obj']['getCurMaxStakePerPool(uint64)uint64'] | ValidatorRegistryArgs['tuple']['getCurMaxStakePerPool(uint64)uint64']>) {
     const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getCurMaxStakePerPool(params))
-    return result.return as unknown as ValidatorRegistryReturns["getCurMaxStakePerPool(uint64)uint64"]
+    return result.return as unknown as ValidatorRegistryReturns['getCurMaxStakePerPool(uint64)uint64']
   }
 
   /**
@@ -3064,9 +3064,9 @@ export class ValidatorRegistryClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async doesStakerNeedToPayMbr(params: CallParams<ValidatorRegistryArgs['obj']["doesStakerNeedToPayMBR(address)bool"] | ValidatorRegistryArgs['tuple']["doesStakerNeedToPayMBR(address)bool"]>) {
+  async doesStakerNeedToPayMbr(params: CallParams<ValidatorRegistryArgs['obj']['doesStakerNeedToPayMBR(address)bool'] | ValidatorRegistryArgs['tuple']['doesStakerNeedToPayMBR(address)bool']>) {
     const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.doesStakerNeedToPayMbr(params))
-    return result.return as unknown as ValidatorRegistryReturns["doesStakerNeedToPayMBR(address)bool"]
+    return result.return as unknown as ValidatorRegistryReturns['doesStakerNeedToPayMBR(address)bool']
   }
 
   /**
@@ -3079,9 +3079,9 @@ export class ValidatorRegistryClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async getStakedPoolsForAccount(params: CallParams<ValidatorRegistryArgs['obj']["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"] | ValidatorRegistryArgs['tuple']["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"]>) {
+  async getStakedPoolsForAccount(params: CallParams<ValidatorRegistryArgs['obj']['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]'] | ValidatorRegistryArgs['tuple']['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]']>) {
     const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getStakedPoolsForAccount(params))
-    return result.return as unknown as ValidatorRegistryReturns["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"]
+    return result.return as unknown as ValidatorRegistryReturns['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]']
   }
 
   /**
@@ -3095,9 +3095,9 @@ export class ValidatorRegistryClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async getTokenPayoutRatio(params: CallParams<ValidatorRegistryArgs['obj']["getTokenPayoutRatio(uint64)(uint64[24],uint64)"] | ValidatorRegistryArgs['tuple']["getTokenPayoutRatio(uint64)(uint64[24],uint64)"]>) {
+  async getTokenPayoutRatio(params: CallParams<ValidatorRegistryArgs['obj']['getTokenPayoutRatio(uint64)(uint64[24],uint64)'] | ValidatorRegistryArgs['tuple']['getTokenPayoutRatio(uint64)(uint64[24],uint64)']>) {
     const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getTokenPayoutRatio(params))
-    return result.return as unknown as ValidatorRegistryReturns["getTokenPayoutRatio(uint64)(uint64[24],uint64)"]
+    return result.return as unknown as ValidatorRegistryReturns['getTokenPayoutRatio(uint64)(uint64[24],uint64)']
   }
 
   /**
@@ -3108,9 +3108,9 @@ export class ValidatorRegistryClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async getNodePoolAssignments(params: CallParams<ValidatorRegistryArgs['obj']["getNodePoolAssignments(uint64)((uint64[3])[8])"] | ValidatorRegistryArgs['tuple']["getNodePoolAssignments(uint64)((uint64[3])[8])"]>) {
+  async getNodePoolAssignments(params: CallParams<ValidatorRegistryArgs['obj']['getNodePoolAssignments(uint64)((uint64[3])[8])'] | ValidatorRegistryArgs['tuple']['getNodePoolAssignments(uint64)((uint64[3])[8])']>) {
     const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getNodePoolAssignments(params))
-    return result.return as unknown as ValidatorRegistryReturns["getNodePoolAssignments(uint64)((uint64[3])[8])"]
+    return result.return as unknown as ValidatorRegistryReturns['getNodePoolAssignments(uint64)((uint64[3])[8])']
   }
 
   /**
@@ -3121,9 +3121,9 @@ export class ValidatorRegistryClient {
    * @param params The params for the smart contract call
    * @returns The call result
    */
-  async getNfdRegistryId(params: CallParams<ValidatorRegistryArgs['obj']["getNFDRegistryID()uint64"] | ValidatorRegistryArgs['tuple']["getNFDRegistryID()uint64"]> = {args: []}) {
+  async getNfdRegistryId(params: CallParams<ValidatorRegistryArgs['obj']['getNFDRegistryID()uint64'] | ValidatorRegistryArgs['tuple']['getNFDRegistryID()uint64']> = {args: []}) {
     const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.getNfdRegistryId(params))
-    return result.return as unknown as ValidatorRegistryReturns["getNFDRegistryID()uint64"]
+    return result.return as unknown as ValidatorRegistryReturns['getNFDRegistryID()uint64']
   }
 
   /**
@@ -3139,9 +3139,9 @@ export class ValidatorRegistryClient {
    * @returns The call result: ValidatorPoolKey, boolean, boolean - The pool for the staker, true/false on whether the staker is 'new'
    * to this VALIDATOR, and true/false if staker is new to the protocol.
    */
-  async findPoolForStaker(params: CallParams<ValidatorRegistryArgs['obj']["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"] | ValidatorRegistryArgs['tuple']["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"]>) {
+  async findPoolForStaker(params: CallParams<ValidatorRegistryArgs['obj']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)'] | ValidatorRegistryArgs['tuple']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)']>) {
     const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.findPoolForStaker(params))
-    return result.return as unknown as ValidatorRegistryReturns["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"]
+    return result.return as unknown as ValidatorRegistryReturns['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)']
   }
 
   /**
@@ -3236,7 +3236,7 @@ export class ValidatorRegistryClient {
       /**
        * Add a initStakingContract(uint64)void method call against the ValidatorRegistry contract
        */
-      initStakingContract(params: CallParams<ValidatorRegistryArgs['obj']["initStakingContract(uint64)void"] | ValidatorRegistryArgs['tuple']["initStakingContract(uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      initStakingContract(params: CallParams<ValidatorRegistryArgs['obj']['initStakingContract(uint64)void'] | ValidatorRegistryArgs['tuple']['initStakingContract(uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.initStakingContract(params)))
         resultMappers.push(undefined)
         return this
@@ -3244,7 +3244,7 @@ export class ValidatorRegistryClient {
       /**
        * Add a loadStakingContractData(uint64,byte[])void method call against the ValidatorRegistry contract
        */
-      loadStakingContractData(params: CallParams<ValidatorRegistryArgs['obj']["loadStakingContractData(uint64,byte[])void"] | ValidatorRegistryArgs['tuple']["loadStakingContractData(uint64,byte[])void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      loadStakingContractData(params: CallParams<ValidatorRegistryArgs['obj']['loadStakingContractData(uint64,byte[])void'] | ValidatorRegistryArgs['tuple']['loadStakingContractData(uint64,byte[])void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.loadStakingContractData(params)))
         resultMappers.push(undefined)
         return this
@@ -3252,7 +3252,7 @@ export class ValidatorRegistryClient {
       /**
        * Add a finalizeStakingContract()void method call against the ValidatorRegistry contract
        */
-      finalizeStakingContract(params: CallParams<ValidatorRegistryArgs['obj']["finalizeStakingContract()void"] | ValidatorRegistryArgs['tuple']["finalizeStakingContract()void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      finalizeStakingContract(params: CallParams<ValidatorRegistryArgs['obj']['finalizeStakingContract()void'] | ValidatorRegistryArgs['tuple']['finalizeStakingContract()void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.finalizeStakingContract(params)))
         resultMappers.push(undefined)
         return this
@@ -3260,7 +3260,7 @@ export class ValidatorRegistryClient {
       /**
        * Add a gas()void method call against the ValidatorRegistry contract
        */
-      gas(params: CallParams<ValidatorRegistryArgs['obj']["gas()void"] | ValidatorRegistryArgs['tuple']["gas()void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      gas(params: CallParams<ValidatorRegistryArgs['obj']['gas()void'] | ValidatorRegistryArgs['tuple']['gas()void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.gas(params)))
         resultMappers.push(undefined)
         return this
@@ -3268,135 +3268,135 @@ export class ValidatorRegistryClient {
       /**
        * Add a getMbrAmounts()(uint64,uint64,uint64,uint64) method call against the ValidatorRegistry contract
        */
-      getMbrAmounts(params: CallParams<ValidatorRegistryArgs['obj']["getMbrAmounts()(uint64,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getMbrAmounts()(uint64,uint64,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      getMbrAmounts(params: CallParams<ValidatorRegistryArgs['obj']['getMbrAmounts()(uint64,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getMbrAmounts()(uint64,uint64,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.getMbrAmounts(params)))
-        resultMappers.push((v) => client.decodeReturnValue("getMbrAmounts()(uint64,uint64,uint64,uint64)", v))
+        resultMappers.push((v) => client.decodeReturnValue('getMbrAmounts()(uint64,uint64,uint64,uint64)', v))
         return this
       },
       /**
        * Add a getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64) method call against the ValidatorRegistry contract
        */
-      getProtocolConstraints(params: CallParams<ValidatorRegistryArgs['obj']["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      getProtocolConstraints(params: CallParams<ValidatorRegistryArgs['obj']['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.getProtocolConstraints(params)))
-        resultMappers.push((v) => client.decodeReturnValue("getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)", v))
+        resultMappers.push((v) => client.decodeReturnValue('getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)', v))
         return this
       },
       /**
        * Add a getNumValidators()uint64 method call against the ValidatorRegistry contract
        */
-      getNumValidators(params: CallParams<ValidatorRegistryArgs['obj']["getNumValidators()uint64"] | ValidatorRegistryArgs['tuple']["getNumValidators()uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      getNumValidators(params: CallParams<ValidatorRegistryArgs['obj']['getNumValidators()uint64'] | ValidatorRegistryArgs['tuple']['getNumValidators()uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.getNumValidators(params)))
-        resultMappers.push((v) => client.decodeReturnValue("getNumValidators()uint64", v))
+        resultMappers.push((v) => client.decodeReturnValue('getNumValidators()uint64', v))
         return this
       },
       /**
        * Add a getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64) method call against the ValidatorRegistry contract
        */
-      getValidatorConfig(params: CallParams<ValidatorRegistryArgs['obj']["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      getValidatorConfig(params: CallParams<ValidatorRegistryArgs['obj']['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.getValidatorConfig(params)))
-        resultMappers.push((v) => client.decodeReturnValue("getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)", v))
+        resultMappers.push((v) => client.decodeReturnValue('getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)', v))
         return this
       },
       /**
        * Add a getValidatorState(uint64)(uint16,uint64,uint64,uint64) method call against the ValidatorRegistry contract
        */
-      getValidatorState(params: CallParams<ValidatorRegistryArgs['obj']["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      getValidatorState(params: CallParams<ValidatorRegistryArgs['obj']['getValidatorState(uint64)(uint16,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getValidatorState(uint64)(uint16,uint64,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.getValidatorState(params)))
-        resultMappers.push((v) => client.decodeReturnValue("getValidatorState(uint64)(uint16,uint64,uint64,uint64)", v))
+        resultMappers.push((v) => client.decodeReturnValue('getValidatorState(uint64)(uint16,uint64,uint64,uint64)', v))
         return this
       },
       /**
        * Add a getValidatorOwnerAndManager(uint64)(address,address) method call against the ValidatorRegistry contract
        */
-      getValidatorOwnerAndManager(params: CallParams<ValidatorRegistryArgs['obj']["getValidatorOwnerAndManager(uint64)(address,address)"] | ValidatorRegistryArgs['tuple']["getValidatorOwnerAndManager(uint64)(address,address)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      getValidatorOwnerAndManager(params: CallParams<ValidatorRegistryArgs['obj']['getValidatorOwnerAndManager(uint64)(address,address)'] | ValidatorRegistryArgs['tuple']['getValidatorOwnerAndManager(uint64)(address,address)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.getValidatorOwnerAndManager(params)))
-        resultMappers.push((v) => client.decodeReturnValue("getValidatorOwnerAndManager(uint64)(address,address)", v))
+        resultMappers.push((v) => client.decodeReturnValue('getValidatorOwnerAndManager(uint64)(address,address)', v))
         return this
       },
       /**
        * Add a getPools(uint64)(uint64,uint16,uint64)[] method call against the ValidatorRegistry contract
        */
-      getPools(params: CallParams<ValidatorRegistryArgs['obj']["getPools(uint64)(uint64,uint16,uint64)[]"] | ValidatorRegistryArgs['tuple']["getPools(uint64)(uint64,uint16,uint64)[]"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      getPools(params: CallParams<ValidatorRegistryArgs['obj']['getPools(uint64)(uint64,uint16,uint64)[]'] | ValidatorRegistryArgs['tuple']['getPools(uint64)(uint64,uint16,uint64)[]']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.getPools(params)))
-        resultMappers.push((v) => client.decodeReturnValue("getPools(uint64)(uint64,uint16,uint64)[]", v))
+        resultMappers.push((v) => client.decodeReturnValue('getPools(uint64)(uint64,uint16,uint64)[]', v))
         return this
       },
       /**
        * Add a getPoolAppId(uint64,uint64)uint64 method call against the ValidatorRegistry contract
        */
-      getPoolAppId(params: CallParams<ValidatorRegistryArgs['obj']["getPoolAppId(uint64,uint64)uint64"] | ValidatorRegistryArgs['tuple']["getPoolAppId(uint64,uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      getPoolAppId(params: CallParams<ValidatorRegistryArgs['obj']['getPoolAppId(uint64,uint64)uint64'] | ValidatorRegistryArgs['tuple']['getPoolAppId(uint64,uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.getPoolAppId(params)))
-        resultMappers.push((v) => client.decodeReturnValue("getPoolAppId(uint64,uint64)uint64", v))
+        resultMappers.push((v) => client.decodeReturnValue('getPoolAppId(uint64,uint64)uint64', v))
         return this
       },
       /**
        * Add a getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64) method call against the ValidatorRegistry contract
        */
-      getPoolInfo(params: CallParams<ValidatorRegistryArgs['obj']["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"] | ValidatorRegistryArgs['tuple']["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      getPoolInfo(params: CallParams<ValidatorRegistryArgs['obj']['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)'] | ValidatorRegistryArgs['tuple']['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.getPoolInfo(params)))
-        resultMappers.push((v) => client.decodeReturnValue("getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)", v))
+        resultMappers.push((v) => client.decodeReturnValue('getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)', v))
         return this
       },
       /**
        * Add a getCurMaxStakePerPool(uint64)uint64 method call against the ValidatorRegistry contract
        */
-      getCurMaxStakePerPool(params: CallParams<ValidatorRegistryArgs['obj']["getCurMaxStakePerPool(uint64)uint64"] | ValidatorRegistryArgs['tuple']["getCurMaxStakePerPool(uint64)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      getCurMaxStakePerPool(params: CallParams<ValidatorRegistryArgs['obj']['getCurMaxStakePerPool(uint64)uint64'] | ValidatorRegistryArgs['tuple']['getCurMaxStakePerPool(uint64)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.getCurMaxStakePerPool(params)))
-        resultMappers.push((v) => client.decodeReturnValue("getCurMaxStakePerPool(uint64)uint64", v))
+        resultMappers.push((v) => client.decodeReturnValue('getCurMaxStakePerPool(uint64)uint64', v))
         return this
       },
       /**
        * Add a doesStakerNeedToPayMBR(address)bool method call against the ValidatorRegistry contract
        */
-      doesStakerNeedToPayMbr(params: CallParams<ValidatorRegistryArgs['obj']["doesStakerNeedToPayMBR(address)bool"] | ValidatorRegistryArgs['tuple']["doesStakerNeedToPayMBR(address)bool"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      doesStakerNeedToPayMbr(params: CallParams<ValidatorRegistryArgs['obj']['doesStakerNeedToPayMBR(address)bool'] | ValidatorRegistryArgs['tuple']['doesStakerNeedToPayMBR(address)bool']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.doesStakerNeedToPayMbr(params)))
-        resultMappers.push((v) => client.decodeReturnValue("doesStakerNeedToPayMBR(address)bool", v))
+        resultMappers.push((v) => client.decodeReturnValue('doesStakerNeedToPayMBR(address)bool', v))
         return this
       },
       /**
        * Add a getStakedPoolsForAccount(address)(uint64,uint64,uint64)[] method call against the ValidatorRegistry contract
        */
-      getStakedPoolsForAccount(params: CallParams<ValidatorRegistryArgs['obj']["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"] | ValidatorRegistryArgs['tuple']["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      getStakedPoolsForAccount(params: CallParams<ValidatorRegistryArgs['obj']['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]'] | ValidatorRegistryArgs['tuple']['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.getStakedPoolsForAccount(params)))
-        resultMappers.push((v) => client.decodeReturnValue("getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]", v))
+        resultMappers.push((v) => client.decodeReturnValue('getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]', v))
         return this
       },
       /**
        * Add a getTokenPayoutRatio(uint64)(uint64[24],uint64) method call against the ValidatorRegistry contract
        */
-      getTokenPayoutRatio(params: CallParams<ValidatorRegistryArgs['obj']["getTokenPayoutRatio(uint64)(uint64[24],uint64)"] | ValidatorRegistryArgs['tuple']["getTokenPayoutRatio(uint64)(uint64[24],uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      getTokenPayoutRatio(params: CallParams<ValidatorRegistryArgs['obj']['getTokenPayoutRatio(uint64)(uint64[24],uint64)'] | ValidatorRegistryArgs['tuple']['getTokenPayoutRatio(uint64)(uint64[24],uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.getTokenPayoutRatio(params)))
-        resultMappers.push((v) => client.decodeReturnValue("getTokenPayoutRatio(uint64)(uint64[24],uint64)", v))
+        resultMappers.push((v) => client.decodeReturnValue('getTokenPayoutRatio(uint64)(uint64[24],uint64)', v))
         return this
       },
       /**
        * Add a getNodePoolAssignments(uint64)((uint64[3])[8]) method call against the ValidatorRegistry contract
        */
-      getNodePoolAssignments(params: CallParams<ValidatorRegistryArgs['obj']["getNodePoolAssignments(uint64)((uint64[3])[8])"] | ValidatorRegistryArgs['tuple']["getNodePoolAssignments(uint64)((uint64[3])[8])"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      getNodePoolAssignments(params: CallParams<ValidatorRegistryArgs['obj']['getNodePoolAssignments(uint64)((uint64[3])[8])'] | ValidatorRegistryArgs['tuple']['getNodePoolAssignments(uint64)((uint64[3])[8])']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.getNodePoolAssignments(params)))
-        resultMappers.push((v) => client.decodeReturnValue("getNodePoolAssignments(uint64)((uint64[3])[8])", v))
+        resultMappers.push((v) => client.decodeReturnValue('getNodePoolAssignments(uint64)((uint64[3])[8])', v))
         return this
       },
       /**
        * Add a getNFDRegistryID()uint64 method call against the ValidatorRegistry contract
        */
-      getNfdRegistryId(params: CallParams<ValidatorRegistryArgs['obj']["getNFDRegistryID()uint64"] | ValidatorRegistryArgs['tuple']["getNFDRegistryID()uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      getNfdRegistryId(params: CallParams<ValidatorRegistryArgs['obj']['getNFDRegistryID()uint64'] | ValidatorRegistryArgs['tuple']['getNFDRegistryID()uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.getNfdRegistryId(params)))
-        resultMappers.push((v) => client.decodeReturnValue("getNFDRegistryID()uint64", v))
+        resultMappers.push((v) => client.decodeReturnValue('getNFDRegistryID()uint64', v))
         return this
       },
       /**
        * Add a addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64 method call against the ValidatorRegistry contract
        */
-      addValidator(params: CallParams<ValidatorRegistryArgs['obj']["addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64"] | ValidatorRegistryArgs['tuple']["addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      addValidator(params: CallParams<ValidatorRegistryArgs['obj']['addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64'] | ValidatorRegistryArgs['tuple']['addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.addValidator(params)))
-        resultMappers.push((v) => client.decodeReturnValue("addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64", v))
+        resultMappers.push((v) => client.decodeReturnValue('addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64', v))
         return this
       },
       /**
        * Add a changeValidatorManager(uint64,address)void method call against the ValidatorRegistry contract
        */
-      changeValidatorManager(params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorManager(uint64,address)void"] | ValidatorRegistryArgs['tuple']["changeValidatorManager(uint64,address)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      changeValidatorManager(params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorManager(uint64,address)void'] | ValidatorRegistryArgs['tuple']['changeValidatorManager(uint64,address)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.changeValidatorManager(params)))
         resultMappers.push(undefined)
         return this
@@ -3404,7 +3404,7 @@ export class ValidatorRegistryClient {
       /**
        * Add a changeValidatorSunsetInfo(uint64,uint64,uint64)void method call against the ValidatorRegistry contract
        */
-      changeValidatorSunsetInfo(params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorSunsetInfo(uint64,uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["changeValidatorSunsetInfo(uint64,uint64,uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      changeValidatorSunsetInfo(params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorSunsetInfo(uint64,uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['changeValidatorSunsetInfo(uint64,uint64,uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.changeValidatorSunsetInfo(params)))
         resultMappers.push(undefined)
         return this
@@ -3412,7 +3412,7 @@ export class ValidatorRegistryClient {
       /**
        * Add a changeValidatorNFD(uint64,uint64,string)void method call against the ValidatorRegistry contract
        */
-      changeValidatorNfd(params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorNFD(uint64,uint64,string)void"] | ValidatorRegistryArgs['tuple']["changeValidatorNFD(uint64,uint64,string)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      changeValidatorNfd(params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorNFD(uint64,uint64,string)void'] | ValidatorRegistryArgs['tuple']['changeValidatorNFD(uint64,uint64,string)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.changeValidatorNfd(params)))
         resultMappers.push(undefined)
         return this
@@ -3420,7 +3420,7 @@ export class ValidatorRegistryClient {
       /**
        * Add a changeValidatorCommissionAddress(uint64,address)void method call against the ValidatorRegistry contract
        */
-      changeValidatorCommissionAddress(params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorCommissionAddress(uint64,address)void"] | ValidatorRegistryArgs['tuple']["changeValidatorCommissionAddress(uint64,address)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      changeValidatorCommissionAddress(params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorCommissionAddress(uint64,address)void'] | ValidatorRegistryArgs['tuple']['changeValidatorCommissionAddress(uint64,address)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.changeValidatorCommissionAddress(params)))
         resultMappers.push(undefined)
         return this
@@ -3428,7 +3428,7 @@ export class ValidatorRegistryClient {
       /**
        * Add a changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void method call against the ValidatorRegistry contract
        */
-      changeValidatorRewardInfo(params: CallParams<ValidatorRegistryArgs['obj']["changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      changeValidatorRewardInfo(params: CallParams<ValidatorRegistryArgs['obj']['changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.changeValidatorRewardInfo(params)))
         resultMappers.push(undefined)
         return this
@@ -3436,31 +3436,31 @@ export class ValidatorRegistryClient {
       /**
        * Add a addPool(pay,uint64,uint64)(uint64,uint64,uint64) method call against the ValidatorRegistry contract
        */
-      addPool(params: CallParams<ValidatorRegistryArgs['obj']["addPool(pay,uint64,uint64)(uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["addPool(pay,uint64,uint64)(uint64,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      addPool(params: CallParams<ValidatorRegistryArgs['obj']['addPool(pay,uint64,uint64)(uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['addPool(pay,uint64,uint64)(uint64,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.addPool(params)))
-        resultMappers.push((v) => client.decodeReturnValue("addPool(pay,uint64,uint64)(uint64,uint64,uint64)", v))
+        resultMappers.push((v) => client.decodeReturnValue('addPool(pay,uint64,uint64)(uint64,uint64,uint64)', v))
         return this
       },
       /**
        * Add a addStake(pay,uint64,uint64)(uint64,uint64,uint64) method call against the ValidatorRegistry contract
        */
-      addStake(params: CallParams<ValidatorRegistryArgs['obj']["addStake(pay,uint64,uint64)(uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["addStake(pay,uint64,uint64)(uint64,uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      addStake(params: CallParams<ValidatorRegistryArgs['obj']['addStake(pay,uint64,uint64)(uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['addStake(pay,uint64,uint64)(uint64,uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.addStake(params)))
-        resultMappers.push((v) => client.decodeReturnValue("addStake(pay,uint64,uint64)(uint64,uint64,uint64)", v))
+        resultMappers.push((v) => client.decodeReturnValue('addStake(pay,uint64,uint64)(uint64,uint64,uint64)', v))
         return this
       },
       /**
        * Add a setTokenPayoutRatio(uint64)(uint64[24],uint64) method call against the ValidatorRegistry contract
        */
-      setTokenPayoutRatio(params: CallParams<ValidatorRegistryArgs['obj']["setTokenPayoutRatio(uint64)(uint64[24],uint64)"] | ValidatorRegistryArgs['tuple']["setTokenPayoutRatio(uint64)(uint64[24],uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      setTokenPayoutRatio(params: CallParams<ValidatorRegistryArgs['obj']['setTokenPayoutRatio(uint64)(uint64[24],uint64)'] | ValidatorRegistryArgs['tuple']['setTokenPayoutRatio(uint64)(uint64[24],uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.setTokenPayoutRatio(params)))
-        resultMappers.push((v) => client.decodeReturnValue("setTokenPayoutRatio(uint64)(uint64[24],uint64)", v))
+        resultMappers.push((v) => client.decodeReturnValue('setTokenPayoutRatio(uint64)(uint64[24],uint64)', v))
         return this
       },
       /**
        * Add a stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void method call against the ValidatorRegistry contract
        */
-      stakeUpdatedViaRewards(params: CallParams<ValidatorRegistryArgs['obj']["stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      stakeUpdatedViaRewards(params: CallParams<ValidatorRegistryArgs['obj']['stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.stakeUpdatedViaRewards(params)))
         resultMappers.push(undefined)
         return this
@@ -3468,7 +3468,7 @@ export class ValidatorRegistryClient {
       /**
        * Add a stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void method call against the ValidatorRegistry contract
        */
-      stakeRemoved(params: CallParams<ValidatorRegistryArgs['obj']["stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void"] | ValidatorRegistryArgs['tuple']["stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      stakeRemoved(params: CallParams<ValidatorRegistryArgs['obj']['stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void'] | ValidatorRegistryArgs['tuple']['stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.stakeRemoved(params)))
         resultMappers.push(undefined)
         return this
@@ -3476,15 +3476,15 @@ export class ValidatorRegistryClient {
       /**
        * Add a findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool) method call against the ValidatorRegistry contract
        */
-      findPoolForStaker(params: CallParams<ValidatorRegistryArgs['obj']["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"] | ValidatorRegistryArgs['tuple']["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      findPoolForStaker(params: CallParams<ValidatorRegistryArgs['obj']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)'] | ValidatorRegistryArgs['tuple']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.findPoolForStaker(params)))
-        resultMappers.push((v) => client.decodeReturnValue("findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)", v))
+        resultMappers.push((v) => client.decodeReturnValue('findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)', v))
         return this
       },
       /**
        * Add a movePoolToNode(uint64,uint64,uint64)void method call against the ValidatorRegistry contract
        */
-      movePoolToNode(params: CallParams<ValidatorRegistryArgs['obj']["movePoolToNode(uint64,uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["movePoolToNode(uint64,uint64,uint64)void"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      movePoolToNode(params: CallParams<ValidatorRegistryArgs['obj']['movePoolToNode(uint64,uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['movePoolToNode(uint64,uint64,uint64)void']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.movePoolToNode(params)))
         resultMappers.push(undefined)
         return this
@@ -3492,9 +3492,9 @@ export class ValidatorRegistryClient {
       /**
        * Add a emptyTokenRewards(uint64,address)uint64 method call against the ValidatorRegistry contract
        */
-      emptyTokenRewards(params: CallParams<ValidatorRegistryArgs['obj']["emptyTokenRewards(uint64,address)uint64"] | ValidatorRegistryArgs['tuple']["emptyTokenRewards(uint64,address)uint64"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      emptyTokenRewards(params: CallParams<ValidatorRegistryArgs['obj']['emptyTokenRewards(uint64,address)uint64'] | ValidatorRegistryArgs['tuple']['emptyTokenRewards(uint64,address)uint64']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.emptyTokenRewards(params)))
-        resultMappers.push((v) => client.decodeReturnValue("emptyTokenRewards(uint64,address)uint64", v))
+        resultMappers.push((v) => client.decodeReturnValue('emptyTokenRewards(uint64,address)uint64', v))
         return this
       },
       /**
@@ -3539,7 +3539,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  initStakingContract(params?: CallParams<ValidatorRegistryArgs['obj']["initStakingContract(uint64)void"] | ValidatorRegistryArgs['tuple']["initStakingContract(uint64)void"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["initStakingContract(uint64)void"] | undefined]>
+  initStakingContract(params?: CallParams<ValidatorRegistryArgs['obj']['initStakingContract(uint64)void'] | ValidatorRegistryArgs['tuple']['initStakingContract(uint64)void']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['initStakingContract(uint64)void'] | undefined]>
 
   /**
    * Calls the loadStakingContractData(uint64,byte[])void ABI method.
@@ -3548,7 +3548,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  loadStakingContractData(params?: CallParams<ValidatorRegistryArgs['obj']["loadStakingContractData(uint64,byte[])void"] | ValidatorRegistryArgs['tuple']["loadStakingContractData(uint64,byte[])void"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["loadStakingContractData(uint64,byte[])void"] | undefined]>
+  loadStakingContractData(params?: CallParams<ValidatorRegistryArgs['obj']['loadStakingContractData(uint64,byte[])void'] | ValidatorRegistryArgs['tuple']['loadStakingContractData(uint64,byte[])void']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['loadStakingContractData(uint64,byte[])void'] | undefined]>
 
   /**
    * Calls the finalizeStakingContract()void ABI method.
@@ -3557,7 +3557,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  finalizeStakingContract(params?: CallParams<ValidatorRegistryArgs['obj']["finalizeStakingContract()void"] | ValidatorRegistryArgs['tuple']["finalizeStakingContract()void"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["finalizeStakingContract()void"] | undefined]>
+  finalizeStakingContract(params?: CallParams<ValidatorRegistryArgs['obj']['finalizeStakingContract()void'] | ValidatorRegistryArgs['tuple']['finalizeStakingContract()void']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['finalizeStakingContract()void'] | undefined]>
 
   /**
    * Calls the gas()void ABI method.
@@ -3568,7 +3568,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  gas(params?: CallParams<ValidatorRegistryArgs['obj']["gas()void"] | ValidatorRegistryArgs['tuple']["gas()void"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["gas()void"] | undefined]>
+  gas(params?: CallParams<ValidatorRegistryArgs['obj']['gas()void'] | ValidatorRegistryArgs['tuple']['gas()void']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['gas()void'] | undefined]>
 
   /**
    * Calls the getMbrAmounts()(uint64,uint64,uint64,uint64) ABI method.
@@ -3585,7 +3585,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  getMbrAmounts(params?: CallParams<ValidatorRegistryArgs['obj']["getMbrAmounts()(uint64,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getMbrAmounts()(uint64,uint64,uint64,uint64)"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["getMbrAmounts()(uint64,uint64,uint64,uint64)"] | undefined]>
+  getMbrAmounts(params?: CallParams<ValidatorRegistryArgs['obj']['getMbrAmounts()(uint64,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getMbrAmounts()(uint64,uint64,uint64,uint64)']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['getMbrAmounts()(uint64,uint64,uint64,uint64)'] | undefined]>
 
   /**
    * Calls the getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64) ABI method.
@@ -3596,7 +3596,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  getProtocolConstraints(params?: CallParams<ValidatorRegistryArgs['obj']["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)"] | undefined]>
+  getProtocolConstraints(params?: CallParams<ValidatorRegistryArgs['obj']['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)'] | undefined]>
 
   /**
    * Calls the getNumValidators()uint64 ABI method.
@@ -3607,7 +3607,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  getNumValidators(params?: CallParams<ValidatorRegistryArgs['obj']["getNumValidators()uint64"] | ValidatorRegistryArgs['tuple']["getNumValidators()uint64"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["getNumValidators()uint64"] | undefined]>
+  getNumValidators(params?: CallParams<ValidatorRegistryArgs['obj']['getNumValidators()uint64'] | ValidatorRegistryArgs['tuple']['getNumValidators()uint64']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['getNumValidators()uint64'] | undefined]>
 
   /**
    * Calls the getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64) ABI method.
@@ -3616,7 +3616,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  getValidatorConfig(params?: CallParams<ValidatorRegistryArgs['obj']["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)"] | undefined]>
+  getValidatorConfig(params?: CallParams<ValidatorRegistryArgs['obj']['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)'] | undefined]>
 
   /**
    * Calls the getValidatorState(uint64)(uint16,uint64,uint64,uint64) ABI method.
@@ -3625,7 +3625,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  getValidatorState(params?: CallParams<ValidatorRegistryArgs['obj']["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["getValidatorState(uint64)(uint16,uint64,uint64,uint64)"] | undefined]>
+  getValidatorState(params?: CallParams<ValidatorRegistryArgs['obj']['getValidatorState(uint64)(uint16,uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['getValidatorState(uint64)(uint16,uint64,uint64,uint64)']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['getValidatorState(uint64)(uint16,uint64,uint64,uint64)'] | undefined]>
 
   /**
    * Calls the getValidatorOwnerAndManager(uint64)(address,address) ABI method.
@@ -3634,7 +3634,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  getValidatorOwnerAndManager(params?: CallParams<ValidatorRegistryArgs['obj']["getValidatorOwnerAndManager(uint64)(address,address)"] | ValidatorRegistryArgs['tuple']["getValidatorOwnerAndManager(uint64)(address,address)"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["getValidatorOwnerAndManager(uint64)(address,address)"] | undefined]>
+  getValidatorOwnerAndManager(params?: CallParams<ValidatorRegistryArgs['obj']['getValidatorOwnerAndManager(uint64)(address,address)'] | ValidatorRegistryArgs['tuple']['getValidatorOwnerAndManager(uint64)(address,address)']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['getValidatorOwnerAndManager(uint64)(address,address)'] | undefined]>
 
   /**
    * Calls the getPools(uint64)(uint64,uint16,uint64)[] ABI method.
@@ -3645,7 +3645,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  getPools(params?: CallParams<ValidatorRegistryArgs['obj']["getPools(uint64)(uint64,uint16,uint64)[]"] | ValidatorRegistryArgs['tuple']["getPools(uint64)(uint64,uint16,uint64)[]"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["getPools(uint64)(uint64,uint16,uint64)[]"] | undefined]>
+  getPools(params?: CallParams<ValidatorRegistryArgs['obj']['getPools(uint64)(uint64,uint16,uint64)[]'] | ValidatorRegistryArgs['tuple']['getPools(uint64)(uint64,uint16,uint64)[]']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['getPools(uint64)(uint64,uint16,uint64)[]'] | undefined]>
 
   /**
    * Calls the getPoolAppId(uint64,uint64)uint64 ABI method.
@@ -3658,7 +3658,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  getPoolAppId(params?: CallParams<ValidatorRegistryArgs['obj']["getPoolAppId(uint64,uint64)uint64"] | ValidatorRegistryArgs['tuple']["getPoolAppId(uint64,uint64)uint64"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["getPoolAppId(uint64,uint64)uint64"] | undefined]>
+  getPoolAppId(params?: CallParams<ValidatorRegistryArgs['obj']['getPoolAppId(uint64,uint64)uint64'] | ValidatorRegistryArgs['tuple']['getPoolAppId(uint64,uint64)uint64']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['getPoolAppId(uint64,uint64)uint64'] | undefined]>
 
   /**
    * Calls the getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64) ABI method.
@@ -3667,7 +3667,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  getPoolInfo(params?: CallParams<ValidatorRegistryArgs['obj']["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"] | ValidatorRegistryArgs['tuple']["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)"] | undefined]>
+  getPoolInfo(params?: CallParams<ValidatorRegistryArgs['obj']['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)'] | ValidatorRegistryArgs['tuple']['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)'] | undefined]>
 
   /**
    * Calls the getCurMaxStakePerPool(uint64)uint64 ABI method.
@@ -3680,7 +3680,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  getCurMaxStakePerPool(params?: CallParams<ValidatorRegistryArgs['obj']["getCurMaxStakePerPool(uint64)uint64"] | ValidatorRegistryArgs['tuple']["getCurMaxStakePerPool(uint64)uint64"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["getCurMaxStakePerPool(uint64)uint64"] | undefined]>
+  getCurMaxStakePerPool(params?: CallParams<ValidatorRegistryArgs['obj']['getCurMaxStakePerPool(uint64)uint64'] | ValidatorRegistryArgs['tuple']['getCurMaxStakePerPool(uint64)uint64']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['getCurMaxStakePerPool(uint64)uint64'] | undefined]>
 
   /**
    * Calls the doesStakerNeedToPayMBR(address)bool ABI method.
@@ -3691,7 +3691,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  doesStakerNeedToPayMbr(params?: CallParams<ValidatorRegistryArgs['obj']["doesStakerNeedToPayMBR(address)bool"] | ValidatorRegistryArgs['tuple']["doesStakerNeedToPayMBR(address)bool"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["doesStakerNeedToPayMBR(address)bool"] | undefined]>
+  doesStakerNeedToPayMbr(params?: CallParams<ValidatorRegistryArgs['obj']['doesStakerNeedToPayMBR(address)bool'] | ValidatorRegistryArgs['tuple']['doesStakerNeedToPayMBR(address)bool']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['doesStakerNeedToPayMBR(address)bool'] | undefined]>
 
   /**
    * Calls the getStakedPoolsForAccount(address)(uint64,uint64,uint64)[] ABI method.
@@ -3702,7 +3702,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  getStakedPoolsForAccount(params?: CallParams<ValidatorRegistryArgs['obj']["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"] | ValidatorRegistryArgs['tuple']["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]"] | undefined]>
+  getStakedPoolsForAccount(params?: CallParams<ValidatorRegistryArgs['obj']['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]'] | ValidatorRegistryArgs['tuple']['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]'] | undefined]>
 
   /**
    * Calls the getTokenPayoutRatio(uint64)(uint64[24],uint64) ABI method.
@@ -3714,7 +3714,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  getTokenPayoutRatio(params?: CallParams<ValidatorRegistryArgs['obj']["getTokenPayoutRatio(uint64)(uint64[24],uint64)"] | ValidatorRegistryArgs['tuple']["getTokenPayoutRatio(uint64)(uint64[24],uint64)"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["getTokenPayoutRatio(uint64)(uint64[24],uint64)"] | undefined]>
+  getTokenPayoutRatio(params?: CallParams<ValidatorRegistryArgs['obj']['getTokenPayoutRatio(uint64)(uint64[24],uint64)'] | ValidatorRegistryArgs['tuple']['getTokenPayoutRatio(uint64)(uint64[24],uint64)']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['getTokenPayoutRatio(uint64)(uint64[24],uint64)'] | undefined]>
 
   /**
    * Calls the getNodePoolAssignments(uint64)((uint64[3])[8]) ABI method.
@@ -3723,7 +3723,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  getNodePoolAssignments(params?: CallParams<ValidatorRegistryArgs['obj']["getNodePoolAssignments(uint64)((uint64[3])[8])"] | ValidatorRegistryArgs['tuple']["getNodePoolAssignments(uint64)((uint64[3])[8])"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["getNodePoolAssignments(uint64)((uint64[3])[8])"] | undefined]>
+  getNodePoolAssignments(params?: CallParams<ValidatorRegistryArgs['obj']['getNodePoolAssignments(uint64)((uint64[3])[8])'] | ValidatorRegistryArgs['tuple']['getNodePoolAssignments(uint64)((uint64[3])[8])']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['getNodePoolAssignments(uint64)((uint64[3])[8])'] | undefined]>
 
   /**
    * Calls the getNFDRegistryID()uint64 ABI method.
@@ -3732,7 +3732,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  getNfdRegistryId(params?: CallParams<ValidatorRegistryArgs['obj']["getNFDRegistryID()uint64"] | ValidatorRegistryArgs['tuple']["getNFDRegistryID()uint64"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["getNFDRegistryID()uint64"] | undefined]>
+  getNfdRegistryId(params?: CallParams<ValidatorRegistryArgs['obj']['getNFDRegistryID()uint64'] | ValidatorRegistryArgs['tuple']['getNFDRegistryID()uint64']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['getNFDRegistryID()uint64'] | undefined]>
 
   /**
    * Calls the addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64 ABI method.
@@ -3744,7 +3744,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  addValidator(params?: CallParams<ValidatorRegistryArgs['obj']["addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64"] | ValidatorRegistryArgs['tuple']["addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64"] | undefined]>
+  addValidator(params?: CallParams<ValidatorRegistryArgs['obj']['addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64'] | ValidatorRegistryArgs['tuple']['addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64'] | undefined]>
 
   /**
    * Calls the changeValidatorManager(uint64,address)void ABI method.
@@ -3756,7 +3756,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  changeValidatorManager(params?: CallParams<ValidatorRegistryArgs['obj']["changeValidatorManager(uint64,address)void"] | ValidatorRegistryArgs['tuple']["changeValidatorManager(uint64,address)void"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["changeValidatorManager(uint64,address)void"] | undefined]>
+  changeValidatorManager(params?: CallParams<ValidatorRegistryArgs['obj']['changeValidatorManager(uint64,address)void'] | ValidatorRegistryArgs['tuple']['changeValidatorManager(uint64,address)void']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['changeValidatorManager(uint64,address)void'] | undefined]>
 
   /**
    * Calls the changeValidatorSunsetInfo(uint64,uint64,uint64)void ABI method.
@@ -3768,7 +3768,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  changeValidatorSunsetInfo(params?: CallParams<ValidatorRegistryArgs['obj']["changeValidatorSunsetInfo(uint64,uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["changeValidatorSunsetInfo(uint64,uint64,uint64)void"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["changeValidatorSunsetInfo(uint64,uint64,uint64)void"] | undefined]>
+  changeValidatorSunsetInfo(params?: CallParams<ValidatorRegistryArgs['obj']['changeValidatorSunsetInfo(uint64,uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['changeValidatorSunsetInfo(uint64,uint64,uint64)void']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['changeValidatorSunsetInfo(uint64,uint64,uint64)void'] | undefined]>
 
   /**
    * Calls the changeValidatorNFD(uint64,uint64,string)void ABI method.
@@ -3780,7 +3780,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  changeValidatorNfd(params?: CallParams<ValidatorRegistryArgs['obj']["changeValidatorNFD(uint64,uint64,string)void"] | ValidatorRegistryArgs['tuple']["changeValidatorNFD(uint64,uint64,string)void"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["changeValidatorNFD(uint64,uint64,string)void"] | undefined]>
+  changeValidatorNfd(params?: CallParams<ValidatorRegistryArgs['obj']['changeValidatorNFD(uint64,uint64,string)void'] | ValidatorRegistryArgs['tuple']['changeValidatorNFD(uint64,uint64,string)void']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['changeValidatorNFD(uint64,uint64,string)void'] | undefined]>
 
   /**
    * Calls the changeValidatorCommissionAddress(uint64,address)void ABI method.
@@ -3792,7 +3792,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  changeValidatorCommissionAddress(params?: CallParams<ValidatorRegistryArgs['obj']["changeValidatorCommissionAddress(uint64,address)void"] | ValidatorRegistryArgs['tuple']["changeValidatorCommissionAddress(uint64,address)void"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["changeValidatorCommissionAddress(uint64,address)void"] | undefined]>
+  changeValidatorCommissionAddress(params?: CallParams<ValidatorRegistryArgs['obj']['changeValidatorCommissionAddress(uint64,address)void'] | ValidatorRegistryArgs['tuple']['changeValidatorCommissionAddress(uint64,address)void']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['changeValidatorCommissionAddress(uint64,address)void'] | undefined]>
 
   /**
    * Calls the changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void ABI method.
@@ -3804,7 +3804,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  changeValidatorRewardInfo(params?: CallParams<ValidatorRegistryArgs['obj']["changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void"] | undefined]>
+  changeValidatorRewardInfo(params?: CallParams<ValidatorRegistryArgs['obj']['changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void'] | undefined]>
 
   /**
    * Calls the addPool(pay,uint64,uint64)(uint64,uint64,uint64) ABI method.
@@ -3819,7 +3819,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  addPool(params?: CallParams<ValidatorRegistryArgs['obj']["addPool(pay,uint64,uint64)(uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["addPool(pay,uint64,uint64)(uint64,uint64,uint64)"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["addPool(pay,uint64,uint64)(uint64,uint64,uint64)"] | undefined]>
+  addPool(params?: CallParams<ValidatorRegistryArgs['obj']['addPool(pay,uint64,uint64)(uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['addPool(pay,uint64,uint64)(uint64,uint64,uint64)']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['addPool(pay,uint64,uint64)(uint64,uint64,uint64)'] | undefined]>
 
   /**
    * Calls the addStake(pay,uint64,uint64)(uint64,uint64,uint64) ABI method.
@@ -3830,7 +3830,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  addStake(params?: CallParams<ValidatorRegistryArgs['obj']["addStake(pay,uint64,uint64)(uint64,uint64,uint64)"] | ValidatorRegistryArgs['tuple']["addStake(pay,uint64,uint64)(uint64,uint64,uint64)"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["addStake(pay,uint64,uint64)(uint64,uint64,uint64)"] | undefined]>
+  addStake(params?: CallParams<ValidatorRegistryArgs['obj']['addStake(pay,uint64,uint64)(uint64,uint64,uint64)'] | ValidatorRegistryArgs['tuple']['addStake(pay,uint64,uint64)(uint64,uint64,uint64)']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['addStake(pay,uint64,uint64)(uint64,uint64,uint64)'] | undefined]>
 
   /**
    * Calls the setTokenPayoutRatio(uint64)(uint64[24],uint64) ABI method.
@@ -3851,7 +3851,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  setTokenPayoutRatio(params?: CallParams<ValidatorRegistryArgs['obj']["setTokenPayoutRatio(uint64)(uint64[24],uint64)"] | ValidatorRegistryArgs['tuple']["setTokenPayoutRatio(uint64)(uint64[24],uint64)"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["setTokenPayoutRatio(uint64)(uint64[24],uint64)"] | undefined]>
+  setTokenPayoutRatio(params?: CallParams<ValidatorRegistryArgs['obj']['setTokenPayoutRatio(uint64)(uint64[24],uint64)'] | ValidatorRegistryArgs['tuple']['setTokenPayoutRatio(uint64)(uint64[24],uint64)']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['setTokenPayoutRatio(uint64)(uint64[24],uint64)'] | undefined]>
 
   /**
    * Calls the stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void ABI method.
@@ -3864,7 +3864,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  stakeUpdatedViaRewards(params?: CallParams<ValidatorRegistryArgs['obj']["stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void"] | undefined]>
+  stakeUpdatedViaRewards(params?: CallParams<ValidatorRegistryArgs['obj']['stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void'] | undefined]>
 
   /**
    * Calls the stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void ABI method.
@@ -3878,7 +3878,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  stakeRemoved(params?: CallParams<ValidatorRegistryArgs['obj']["stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void"] | ValidatorRegistryArgs['tuple']["stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void"] | undefined]>
+  stakeRemoved(params?: CallParams<ValidatorRegistryArgs['obj']['stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void'] | ValidatorRegistryArgs['tuple']['stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void'] | undefined]>
 
   /**
    * Calls the findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool) ABI method.
@@ -3891,7 +3891,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  findPoolForStaker(params?: CallParams<ValidatorRegistryArgs['obj']["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"] | ValidatorRegistryArgs['tuple']["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)"] | undefined]>
+  findPoolForStaker(params?: CallParams<ValidatorRegistryArgs['obj']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)'] | ValidatorRegistryArgs['tuple']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)'] | undefined]>
 
   /**
    * Calls the movePoolToNode(uint64,uint64,uint64)void ABI method.
@@ -3906,7 +3906,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  movePoolToNode(params?: CallParams<ValidatorRegistryArgs['obj']["movePoolToNode(uint64,uint64,uint64)void"] | ValidatorRegistryArgs['tuple']["movePoolToNode(uint64,uint64,uint64)void"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["movePoolToNode(uint64,uint64,uint64)void"] | undefined]>
+  movePoolToNode(params?: CallParams<ValidatorRegistryArgs['obj']['movePoolToNode(uint64,uint64,uint64)void'] | ValidatorRegistryArgs['tuple']['movePoolToNode(uint64,uint64,uint64)void']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['movePoolToNode(uint64,uint64,uint64)void'] | undefined]>
 
   /**
    * Calls the emptyTokenRewards(uint64,address)uint64 ABI method.
@@ -3921,7 +3921,7 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  emptyTokenRewards(params?: CallParams<ValidatorRegistryArgs['obj']["emptyTokenRewards(uint64,address)uint64"] | ValidatorRegistryArgs['tuple']["emptyTokenRewards(uint64,address)uint64"]>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns["emptyTokenRewards(uint64,address)uint64"] | undefined]>
+  emptyTokenRewards(params?: CallParams<ValidatorRegistryArgs['obj']['emptyTokenRewards(uint64,address)uint64'] | ValidatorRegistryArgs['tuple']['emptyTokenRewards(uint64,address)uint64']>): ValidatorRegistryComposer<[...TReturns, ValidatorRegistryReturns['emptyTokenRewards(uint64,address)uint64'] | undefined]>
 
   /**
    * Makes a clear_state call to an existing instance of the ValidatorRegistry smart contract.

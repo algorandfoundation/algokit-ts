@@ -74,7 +74,7 @@ export type FooUint16BarUint16 = {
  * Converts the ABI tuple representation of a { foo: uint16; bar: uint16 } to the struct representation
  */
 export function FooUint16BarUint16FromTuple(abiTuple: [number, number]) {
-  return getABIStructFromABITuple(abiTuple, APP_SPEC.structs["{ foo: uint16; bar: uint16 }"], APP_SPEC.structs) as FooUint16BarUint16
+  return getABIStructFromABITuple(abiTuple, APP_SPEC.structs['{ foo: uint16; bar: uint16 }'], APP_SPEC.structs) as FooUint16BarUint16
 }
 
 export type Outputs = {
@@ -117,19 +117,19 @@ export type Arc56TestArgs = {
    * The object representation of the arguments for each method
    */
   obj: {
-    "foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)": {
+    'foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)': {
       inputs: Inputs
     }
-    "optInToApplication()void": Record<string, never>
-    "createApplication()void": Record<string, never>
+    'optInToApplication()void': Record<string, never>
+    'createApplication()void': Record<string, never>
   }
   /**
    * The tuple representation of the arguments for each method
    */
   tuple: {
-    "foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)": [inputs: Inputs]
-    "optInToApplication()void": []
-    "createApplication()void": []
+    'foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)': [inputs: Inputs]
+    'optInToApplication()void': []
+    'createApplication()void': []
   }
 }
 
@@ -137,9 +137,9 @@ export type Arc56TestArgs = {
  * The return type for each method
  */
 export type Arc56TestReturns = {
-  "foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)": Outputs
-  "optInToApplication()void": void
-  "createApplication()void": void
+  'foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)': Outputs
+  'optInToApplication()void': void
+  'createApplication()void': void
 }
 
 /**
@@ -150,20 +150,20 @@ export type Arc56TestTypes = {
    * Maps method signatures / names to their argument and return types.
    */
   methods:
-    & Record<"foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)" | "foo", {
-      argsObj: Arc56TestArgs['obj']["foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)"]
-      argsTuple: Arc56TestArgs['tuple']["foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)"]
-      returns: Arc56TestReturns["foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)"]
+    & Record<'foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)' | 'foo', {
+      argsObj: Arc56TestArgs['obj']['foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)']
+      argsTuple: Arc56TestArgs['tuple']['foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)']
+      returns: Arc56TestReturns['foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)']
     }>
-    & Record<"optInToApplication()void" | "optInToApplication", {
-      argsObj: Arc56TestArgs['obj']["optInToApplication()void"]
-      argsTuple: Arc56TestArgs['tuple']["optInToApplication()void"]
-      returns: Arc56TestReturns["optInToApplication()void"]
+    & Record<'optInToApplication()void' | 'optInToApplication', {
+      argsObj: Arc56TestArgs['obj']['optInToApplication()void']
+      argsTuple: Arc56TestArgs['tuple']['optInToApplication()void']
+      returns: Arc56TestReturns['optInToApplication()void']
     }>
-    & Record<"createApplication()void" | "createApplication", {
-      argsObj: Arc56TestArgs['obj']["createApplication()void"]
-      argsTuple: Arc56TestArgs['tuple']["createApplication()void"]
-      returns: Arc56TestReturns["createApplication()void"]
+    & Record<'createApplication()void' | 'createApplication', {
+      argsObj: Arc56TestArgs['obj']['createApplication()void']
+      argsTuple: Arc56TestArgs['tuple']['createApplication()void']
+      returns: Arc56TestReturns['createApplication()void']
     }>
   /**
    * Defines the shape of the state of the application.
@@ -255,10 +255,10 @@ export abstract class Arc56TestParamsFactory {
        * @param params Parameters for the call
        * @returns An `AppClientMethodCallParams` object for the call
        */
-      optInToApplication(params: CallParams<Arc56TestArgs['obj']["optInToApplication()void"] | Arc56TestArgs['tuple']["optInToApplication()void"]>): AppClientMethodCallParams {
+      optInToApplication(params: CallParams<Arc56TestArgs['obj']['optInToApplication()void'] | Arc56TestArgs['tuple']['optInToApplication()void']>): AppClientMethodCallParams {
         return {
           ...params,
-          method: "optInToApplication()void" as const,
+          method: 'optInToApplication()void' as const,
           args: Array.isArray(params.args) ? params.args : [],
         }
       },
@@ -271,10 +271,10 @@ export abstract class Arc56TestParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static foo(params: CallParams<Arc56TestArgs['obj']["foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)"] | Arc56TestArgs['tuple']["foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static foo(params: CallParams<Arc56TestArgs['obj']['foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)'] | Arc56TestArgs['tuple']['foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)" as const,
+      method: 'foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.inputs],
     }
   }
@@ -377,7 +377,7 @@ export class Arc56TestClient {
        * @param params The params for the smart contract call
        * @returns The optIn params
        */
-      optInToApplication: (params: CallParams<Arc56TestArgs['obj']["optInToApplication()void"] | Arc56TestArgs['tuple']["optInToApplication()void"]> = {args: []}) => {
+      optInToApplication: (params: CallParams<Arc56TestArgs['obj']['optInToApplication()void'] | Arc56TestArgs['tuple']['optInToApplication()void']> = {args: []}) => {
         return this.appClient.params.optIn(Arc56TestParamsFactory.optIn.optInToApplication(params))
       },
 
@@ -399,7 +399,7 @@ export class Arc56TestClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    foo: (params: CallParams<Arc56TestArgs['obj']["foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)"] | Arc56TestArgs['tuple']["foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    foo: (params: CallParams<Arc56TestArgs['obj']['foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)'] | Arc56TestArgs['tuple']['foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(Arc56TestParamsFactory.foo(params))
     },
 
@@ -419,7 +419,7 @@ export class Arc56TestClient {
        * @param params The params for the smart contract call
        * @returns The optIn transaction
        */
-      optInToApplication: (params: CallParams<Arc56TestArgs['obj']["optInToApplication()void"] | Arc56TestArgs['tuple']["optInToApplication()void"]> = {args: []}) => {
+      optInToApplication: (params: CallParams<Arc56TestArgs['obj']['optInToApplication()void'] | Arc56TestArgs['tuple']['optInToApplication()void']> = {args: []}) => {
         return this.appClient.createTransaction.optIn(Arc56TestParamsFactory.optIn.optInToApplication(params))
       },
 
@@ -441,7 +441,7 @@ export class Arc56TestClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    foo: (params: CallParams<Arc56TestArgs['obj']["foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)"] | Arc56TestArgs['tuple']["foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    foo: (params: CallParams<Arc56TestArgs['obj']['foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)'] | Arc56TestArgs['tuple']['foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(Arc56TestParamsFactory.foo(params))
     },
 
@@ -461,9 +461,9 @@ export class Arc56TestClient {
        * @param params The params for the smart contract call
        * @returns The optIn result
        */
-      optInToApplication: async (params: CallParams<Arc56TestArgs['obj']["optInToApplication()void"] | Arc56TestArgs['tuple']["optInToApplication()void"]> & SendParams = {args: []}) => {
+      optInToApplication: async (params: CallParams<Arc56TestArgs['obj']['optInToApplication()void'] | Arc56TestArgs['tuple']['optInToApplication()void']> & SendParams = {args: []}) => {
         const result = await this.appClient.send.optIn(Arc56TestParamsFactory.optIn.optInToApplication(params))
-        return {...result, return: result.return as unknown as (undefined | Arc56TestReturns["optInToApplication()void"])}
+        return {...result, return: result.return as unknown as (undefined | Arc56TestReturns['optInToApplication()void'])}
       },
 
     },
@@ -484,9 +484,9 @@ export class Arc56TestClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    foo: async (params: CallParams<Arc56TestArgs['obj']["foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)"] | Arc56TestArgs['tuple']["foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    foo: async (params: CallParams<Arc56TestArgs['obj']['foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)'] | Arc56TestArgs['tuple']['foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(Arc56TestParamsFactory.foo(params))
-      return {...result, return: result.return as unknown as (undefined | Arc56TestReturns["foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)"])}
+      return {...result, return: result.return as unknown as (undefined | Arc56TestReturns['foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)'])}
     },
 
   }
@@ -612,14 +612,14 @@ export class Arc56TestClient {
       /**
        * Add a foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64) method call against the ARC56Test contract
        */
-      foo(params: CallParams<Arc56TestArgs['obj']["foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)"] | Arc56TestArgs['tuple']["foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      foo(params: CallParams<Arc56TestArgs['obj']['foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)'] | Arc56TestArgs['tuple']['foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.foo(params)))
-        resultMappers.push((v) => client.decodeReturnValue("foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)", v))
+        resultMappers.push((v) => client.decodeReturnValue('foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)', v))
         return this
       },
       get optIn() {
         return {
-          optInToApplication: (params: CallParams<Arc56TestArgs['obj']["optInToApplication()void"] | Arc56TestArgs['tuple']["optInToApplication()void"]>) => {
+          optInToApplication: (params: CallParams<Arc56TestArgs['obj']['optInToApplication()void'] | Arc56TestArgs['tuple']['optInToApplication()void']>) => {
             promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.optIn.optInToApplication(params)))
             resultMappers.push(undefined)
             return this
@@ -668,7 +668,7 @@ export type Arc56TestComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  foo(params?: CallParams<Arc56TestArgs['obj']["foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)"] | Arc56TestArgs['tuple']["foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)"]>): Arc56TestComposer<[...TReturns, Arc56TestReturns["foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)"] | undefined]>
+  foo(params?: CallParams<Arc56TestArgs['obj']['foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)'] | Arc56TestArgs['tuple']['foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)']>): Arc56TestComposer<[...TReturns, Arc56TestReturns['foo(((uint64,uint64),(uint64,uint64)))(uint64,uint64)'] | undefined]>
 
   /**
    * Gets available optIn methods
@@ -681,7 +681,7 @@ export type Arc56TestComposer<TReturns extends [...any[]] = []> = {
      * @param params Any additional parameters for the call
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
-    optInToApplication(params?: CallParams<Arc56TestArgs['obj']["optInToApplication()void"] | Arc56TestArgs['tuple']["optInToApplication()void"]>): Arc56TestComposer<[...TReturns, Arc56TestReturns["optInToApplication()void"] | undefined]>
+    optInToApplication(params?: CallParams<Arc56TestArgs['obj']['optInToApplication()void'] | Arc56TestArgs['tuple']['optInToApplication()void']>): Arc56TestComposer<[...TReturns, Arc56TestReturns['optInToApplication()void'] | undefined]>
   }
 
   /**

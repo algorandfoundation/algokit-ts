@@ -109,19 +109,19 @@ export type StructsArgs = {
    * The object representation of the arguments for each method
    */
   obj: {
-    "hello(string)string": {
+    'hello(string)string': {
       name: string
     }
-    "give_me_root_struct()(((string,string)))": Record<string, never>
-    "opt_in()void": Record<string, never>
+    'give_me_root_struct()(((string,string)))': Record<string, never>
+    'opt_in()void': Record<string, never>
   }
   /**
    * The tuple representation of the arguments for each method
    */
   tuple: {
-    "hello(string)string": [name: string]
-    "give_me_root_struct()(((string,string)))": []
-    "opt_in()void": []
+    'hello(string)string': [name: string]
+    'give_me_root_struct()(((string,string)))': []
+    'opt_in()void': []
   }
 }
 
@@ -129,9 +129,9 @@ export type StructsArgs = {
  * The return type for each method
  */
 export type StructsReturns = {
-  "hello(string)string": string
-  "give_me_root_struct()(((string,string)))": RootStruct
-  "opt_in()void": void
+  'hello(string)string': string
+  'give_me_root_struct()(((string,string)))': RootStruct
+  'opt_in()void': void
 }
 
 /**
@@ -142,20 +142,20 @@ export type StructsTypes = {
    * Maps method signatures / names to their argument and return types.
    */
   methods:
-    & Record<"hello(string)string" | "hello", {
-      argsObj: StructsArgs['obj']["hello(string)string"]
-      argsTuple: StructsArgs['tuple']["hello(string)string"]
-      returns: StructsReturns["hello(string)string"]
+    & Record<'hello(string)string' | 'hello', {
+      argsObj: StructsArgs['obj']['hello(string)string']
+      argsTuple: StructsArgs['tuple']['hello(string)string']
+      returns: StructsReturns['hello(string)string']
     }>
-    & Record<"give_me_root_struct()(((string,string)))" | "give_me_root_struct", {
-      argsObj: StructsArgs['obj']["give_me_root_struct()(((string,string)))"]
-      argsTuple: StructsArgs['tuple']["give_me_root_struct()(((string,string)))"]
-      returns: StructsReturns["give_me_root_struct()(((string,string)))"]
+    & Record<'give_me_root_struct()(((string,string)))' | 'give_me_root_struct', {
+      argsObj: StructsArgs['obj']['give_me_root_struct()(((string,string)))']
+      argsTuple: StructsArgs['tuple']['give_me_root_struct()(((string,string)))']
+      returns: StructsReturns['give_me_root_struct()(((string,string)))']
     }>
-    & Record<"opt_in()void" | "opt_in", {
-      argsObj: StructsArgs['obj']["opt_in()void"]
-      argsTuple: StructsArgs['tuple']["opt_in()void"]
-      returns: StructsReturns["opt_in()void"]
+    & Record<'opt_in()void' | 'opt_in', {
+      argsObj: StructsArgs['obj']['opt_in()void']
+      argsTuple: StructsArgs['tuple']['opt_in()void']
+      returns: StructsReturns['opt_in()void']
     }>
   /**
    * Defines the shape of the state of the application.
@@ -247,10 +247,10 @@ export abstract class StructsParamsFactory {
        * @param params Parameters for the call
        * @returns An `AppClientMethodCallParams` object for the call
        */
-      optIn(params: CallParams<StructsArgs['obj']["opt_in()void"] | StructsArgs['tuple']["opt_in()void"]>): AppClientMethodCallParams {
+      optIn(params: CallParams<StructsArgs['obj']['opt_in()void'] | StructsArgs['tuple']['opt_in()void']>): AppClientMethodCallParams {
         return {
           ...params,
-          method: "opt_in()void" as const,
+          method: 'opt_in()void' as const,
           args: Array.isArray(params.args) ? params.args : [],
         }
       },
@@ -263,10 +263,10 @@ export abstract class StructsParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static hello(params: CallParams<StructsArgs['obj']["hello(string)string"] | StructsArgs['tuple']["hello(string)string"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static hello(params: CallParams<StructsArgs['obj']['hello(string)string'] | StructsArgs['tuple']['hello(string)string']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "hello(string)string" as const,
+      method: 'hello(string)string' as const,
       args: Array.isArray(params.args) ? params.args : [params.args.name],
     }
   }
@@ -276,10 +276,10 @@ export abstract class StructsParamsFactory {
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
    */
-  static giveMeRootStruct(params: CallParams<StructsArgs['obj']["give_me_root_struct()(((string,string)))"] | StructsArgs['tuple']["give_me_root_struct()(((string,string)))"]> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
+  static giveMeRootStruct(params: CallParams<StructsArgs['obj']['give_me_root_struct()(((string,string)))'] | StructsArgs['tuple']['give_me_root_struct()(((string,string)))']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete {
     return {
       ...params,
-      method: "give_me_root_struct()(((string,string)))" as const,
+      method: 'give_me_root_struct()(((string,string)))' as const,
       args: Array.isArray(params.args) ? params.args : [],
     }
   }
@@ -382,7 +382,7 @@ export class StructsClient {
        * @param params The params for the smart contract call
        * @returns The optIn params
        */
-      optIn: (params: CallParams<StructsArgs['obj']["opt_in()void"] | StructsArgs['tuple']["opt_in()void"]> = {args: []}) => {
+      optIn: (params: CallParams<StructsArgs['obj']['opt_in()void'] | StructsArgs['tuple']['opt_in()void']> = {args: []}) => {
         return this.appClient.params.optIn(StructsParamsFactory.optIn.optIn(params))
       },
 
@@ -404,7 +404,7 @@ export class StructsClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    hello: (params: CallParams<StructsArgs['obj']["hello(string)string"] | StructsArgs['tuple']["hello(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    hello: (params: CallParams<StructsArgs['obj']['hello(string)string'] | StructsArgs['tuple']['hello(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(StructsParamsFactory.hello(params))
     },
 
@@ -414,7 +414,7 @@ export class StructsClient {
      * @param params The params for the smart contract call
      * @returns The call params
      */
-    giveMeRootStruct: (params: CallParams<StructsArgs['obj']["give_me_root_struct()(((string,string)))"] | StructsArgs['tuple']["give_me_root_struct()(((string,string)))"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    giveMeRootStruct: (params: CallParams<StructsArgs['obj']['give_me_root_struct()(((string,string)))'] | StructsArgs['tuple']['give_me_root_struct()(((string,string)))']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.params.call(StructsParamsFactory.giveMeRootStruct(params))
     },
 
@@ -434,7 +434,7 @@ export class StructsClient {
        * @param params The params for the smart contract call
        * @returns The optIn transaction
        */
-      optIn: (params: CallParams<StructsArgs['obj']["opt_in()void"] | StructsArgs['tuple']["opt_in()void"]> = {args: []}) => {
+      optIn: (params: CallParams<StructsArgs['obj']['opt_in()void'] | StructsArgs['tuple']['opt_in()void']> = {args: []}) => {
         return this.appClient.createTransaction.optIn(StructsParamsFactory.optIn.optIn(params))
       },
 
@@ -456,7 +456,7 @@ export class StructsClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    hello: (params: CallParams<StructsArgs['obj']["hello(string)string"] | StructsArgs['tuple']["hello(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    hello: (params: CallParams<StructsArgs['obj']['hello(string)string'] | StructsArgs['tuple']['hello(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(StructsParamsFactory.hello(params))
     },
 
@@ -466,7 +466,7 @@ export class StructsClient {
      * @param params The params for the smart contract call
      * @returns The call transaction
      */
-    giveMeRootStruct: (params: CallParams<StructsArgs['obj']["give_me_root_struct()(((string,string)))"] | StructsArgs['tuple']["give_me_root_struct()(((string,string)))"]> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    giveMeRootStruct: (params: CallParams<StructsArgs['obj']['give_me_root_struct()(((string,string)))'] | StructsArgs['tuple']['give_me_root_struct()(((string,string)))']> & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       return this.appClient.createTransaction.call(StructsParamsFactory.giveMeRootStruct(params))
     },
 
@@ -486,9 +486,9 @@ export class StructsClient {
        * @param params The params for the smart contract call
        * @returns The optIn result
        */
-      optIn: async (params: CallParams<StructsArgs['obj']["opt_in()void"] | StructsArgs['tuple']["opt_in()void"]> & SendParams = {args: []}) => {
+      optIn: async (params: CallParams<StructsArgs['obj']['opt_in()void'] | StructsArgs['tuple']['opt_in()void']> & SendParams = {args: []}) => {
         const result = await this.appClient.send.optIn(StructsParamsFactory.optIn.optIn(params))
-        return {...result, return: result.return as unknown as (undefined | StructsReturns["opt_in()void"])}
+        return {...result, return: result.return as unknown as (undefined | StructsReturns['opt_in()void'])}
       },
 
     },
@@ -509,9 +509,9 @@ export class StructsClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    hello: async (params: CallParams<StructsArgs['obj']["hello(string)string"] | StructsArgs['tuple']["hello(string)string"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
+    hello: async (params: CallParams<StructsArgs['obj']['hello(string)string'] | StructsArgs['tuple']['hello(string)string']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(StructsParamsFactory.hello(params))
-      return {...result, return: result.return as unknown as (undefined | StructsReturns["hello(string)string"])}
+      return {...result, return: result.return as unknown as (undefined | StructsReturns['hello(string)string'])}
     },
 
     /**
@@ -520,9 +520,9 @@ export class StructsClient {
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    giveMeRootStruct: async (params: CallParams<StructsArgs['obj']["give_me_root_struct()(((string,string)))"] | StructsArgs['tuple']["give_me_root_struct()(((string,string)))"]> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
+    giveMeRootStruct: async (params: CallParams<StructsArgs['obj']['give_me_root_struct()(((string,string)))'] | StructsArgs['tuple']['give_me_root_struct()(((string,string)))']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC} = {args: []}) => {
       const result = await this.appClient.send.call(StructsParamsFactory.giveMeRootStruct(params))
-      return {...result, return: result.return as unknown as (undefined | StructsReturns["give_me_root_struct()(((string,string)))"])}
+      return {...result, return: result.return as unknown as (undefined | StructsReturns['give_me_root_struct()(((string,string)))'])}
     },
 
   }
@@ -650,22 +650,22 @@ export class StructsClient {
       /**
        * Add a hello(string)string method call against the Structs contract
        */
-      hello(params: CallParams<StructsArgs['obj']["hello(string)string"] | StructsArgs['tuple']["hello(string)string"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      hello(params: CallParams<StructsArgs['obj']['hello(string)string'] | StructsArgs['tuple']['hello(string)string']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.hello(params)))
-        resultMappers.push((v) => client.decodeReturnValue("hello(string)string", v))
+        resultMappers.push((v) => client.decodeReturnValue('hello(string)string', v))
         return this
       },
       /**
        * Add a give_me_root_struct()(((string,string))) method call against the Structs contract
        */
-      giveMeRootStruct(params: CallParams<StructsArgs['obj']["give_me_root_struct()(((string,string)))"] | StructsArgs['tuple']["give_me_root_struct()(((string,string)))"]> & {onComplete?: OnApplicationComplete.NoOpOC}) {
+      giveMeRootStruct(params: CallParams<StructsArgs['obj']['give_me_root_struct()(((string,string)))'] | StructsArgs['tuple']['give_me_root_struct()(((string,string)))']> & {onComplete?: OnApplicationComplete.NoOpOC}) {
         promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.giveMeRootStruct(params)))
-        resultMappers.push((v) => client.decodeReturnValue("give_me_root_struct()(((string,string)))", v))
+        resultMappers.push((v) => client.decodeReturnValue('give_me_root_struct()(((string,string)))', v))
         return this
       },
       get optIn() {
         return {
-          optIn: (params: CallParams<StructsArgs['obj']["opt_in()void"] | StructsArgs['tuple']["opt_in()void"]>) => {
+          optIn: (params: CallParams<StructsArgs['obj']['opt_in()void'] | StructsArgs['tuple']['opt_in()void']>) => {
             promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params.optIn.optIn(params)))
             resultMappers.push(undefined)
             return this
@@ -714,7 +714,7 @@ export type StructsComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  hello(params?: CallParams<StructsArgs['obj']["hello(string)string"] | StructsArgs['tuple']["hello(string)string"]>): StructsComposer<[...TReturns, StructsReturns["hello(string)string"] | undefined]>
+  hello(params?: CallParams<StructsArgs['obj']['hello(string)string'] | StructsArgs['tuple']['hello(string)string']>): StructsComposer<[...TReturns, StructsReturns['hello(string)string'] | undefined]>
 
   /**
    * Calls the give_me_root_struct()(((string,string))) ABI method.
@@ -723,7 +723,7 @@ export type StructsComposer<TReturns extends [...any[]] = []> = {
    * @param params Any additional parameters for the call
    * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
    */
-  giveMeRootStruct(params?: CallParams<StructsArgs['obj']["give_me_root_struct()(((string,string)))"] | StructsArgs['tuple']["give_me_root_struct()(((string,string)))"]>): StructsComposer<[...TReturns, StructsReturns["give_me_root_struct()(((string,string)))"] | undefined]>
+  giveMeRootStruct(params?: CallParams<StructsArgs['obj']['give_me_root_struct()(((string,string)))'] | StructsArgs['tuple']['give_me_root_struct()(((string,string)))']>): StructsComposer<[...TReturns, StructsReturns['give_me_root_struct()(((string,string)))'] | undefined]>
 
   /**
    * Gets available optIn methods
@@ -736,7 +736,7 @@ export type StructsComposer<TReturns extends [...any[]] = []> = {
      * @param params Any additional parameters for the call
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
-    optIn(params?: CallParams<StructsArgs['obj']["opt_in()void"] | StructsArgs['tuple']["opt_in()void"]>): StructsComposer<[...TReturns, StructsReturns["opt_in()void"] | undefined]>
+    optIn(params?: CallParams<StructsArgs['obj']['opt_in()void'] | StructsArgs['tuple']['opt_in()void']>): StructsComposer<[...TReturns, StructsReturns['opt_in()void'] | undefined]>
   }
 
   /**
