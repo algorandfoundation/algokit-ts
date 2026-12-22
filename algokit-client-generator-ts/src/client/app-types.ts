@@ -270,7 +270,9 @@ function* templateVariableTypes(ctx: GeneratorContext): DocumentParts {
   yield IncIndent
 
   for (const name of Object.keys(ctx.app.templateVariables ?? {})) {
-    yield `${ctx.sanitizer.makeSafePropertyIdentifier(name)}: ${getEquivalentType(ctx.app.templateVariables![name].type, 'output', ctx)},`
+    // Keep the exact name, as it must match the TMPL_ variable in the TEAL
+    const key = ctx.sanitizer.isSafeVariableIdentifier(name) ? name : ctx.sanitizer.makeSafeStringTypeLiteral(name)
+    yield `${key}: ${getEquivalentType(ctx.app.templateVariables![name].type, 'output', ctx)},`
   }
 
   yield DecIndentAndCloseBlock

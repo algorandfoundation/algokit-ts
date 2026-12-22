@@ -290,3 +290,14 @@ test('An invalid type for a template variable is rejected', () => {
   spec.templateVariables!.template.type = 'uint64; pwned()'
   expect(() => generateClient(spec, { mode: 'full', preserveNames: false })).toThrow('; pwned()')
 })
+
+test.each([true, false])('TemplateVariables keys keep the exact names from the spec with preserveNames %s', (preserveNames) => {
+  const names = ['UPDATABLE', 'some_value', 'someNumber', 'needs quotes', ...payloads]
+  const spec = buildSpec('')
+  spec.templateVariables = Object.fromEntries(names.map((name) => [name, { type: 'uint64' }]))
+
+  const sourceFile = ts.createSourceFile('client.ts', generateClient(spec, { mode: 'full', preserveNames }), ts.ScriptTarget.Latest)
+  const type = sourceFile.statements.filter(ts.isTypeAliasDeclaration).find((s) => s.name.text === 'TemplateVariables')!.type
+  const keys = (type as ts.TypeLiteralNode).members.map((member) => (member.name as ts.Identifier | ts.StringLiteral).text)
+  expect(keys).toEqual(names)
+})

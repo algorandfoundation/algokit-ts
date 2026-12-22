@@ -66,8 +66,8 @@ export type Expand<T> = T extends (...args: infer A) => infer R
  * Deploy-time template variables
  */
 export type TemplateVariables = {
-  updatable: bigint,
-  deletable: bigint,
+  UPDATABLE: bigint,
+  DELETABLE: bigint,
 }
 
 /**
