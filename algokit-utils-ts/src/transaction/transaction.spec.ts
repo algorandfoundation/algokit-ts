@@ -1437,6 +1437,7 @@ describe('access references', () => {
   }, 10_000) // Account generation can be a little slow
 
   test('throws when more than 16 access addresses are supplied', async () => {
+    // Newer algod versions reject the oversized access list while decoding the transaction, with a different message
     await expect(
       appClient.send.call({
         method: 'addressBalance',
@@ -1444,7 +1445,7 @@ describe('access references', () => {
         populateAppCallResources: false,
         accessReferences: [{ address: alice }, ...(await getTestAccounts(16)).map((a) => ({ address: a }))],
       }),
-    ).rejects.toThrow(/max number of references is 16/)
+    ).rejects.toThrow(/max number of references is 16|length overflow: 17 > 16/)
   }, 10_000) // Account generation can be a little slow
 
   test('app reference enables access', async () => {
