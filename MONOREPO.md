@@ -71,6 +71,9 @@ Fragment sections and the version bump each one triggers:
 | `Breaking Changes` | major |
 | `Features` | minor |
 | `Fixes` | patch |
+| `Tests` | none |
+
+Use `Tests` for changes that only touch tests. These entries appear in the changelog but not in the release notes, and don't trigger a release on their own: the fragment stays in `changelog.d/` until the package's next release.
 
 The release workflow (`.github/workflows/release.yml`) runs after CI passes. It releases the packages one at a time, in dependency order: utils, client-generator, then subscriber. Each package with pending fragments is released like this:
 

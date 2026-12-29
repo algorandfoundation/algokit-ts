@@ -28,7 +28,7 @@ jobs:
           fetch-depth: 0
 
       - name: Check changelog
-        uses: joe-p/semfrag/actions/check@52b58d46a190e343201a202c9b4aab993e58b7b4 # v0.11.1
+        uses: joe-p/semfrag/actions/check@6e74843fe38cc2d6a234d225d484516c157a58fb # v0.12.2
         with:
           changelog: ${{ matrix.package }}/CHANGELOG.md
           fragments-dir: ${{ matrix.package }}/changelog.d
