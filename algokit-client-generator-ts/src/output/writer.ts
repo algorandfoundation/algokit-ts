@@ -1,3 +1,5 @@
+import { escapeBidiControls } from '../util/sanitization'
+
 export const IncIndent = Symbol('Increase Indent')
 export const DecIndent = Symbol('Decrease Indent')
 export const DecIndentAndCloseBlock = Symbol('Decrease Indent and write a closing brace')
@@ -81,11 +83,9 @@ export function* indent(...parts: Array<Part | DocumentParts>) {
   yield DecIndent
 }
 
-const BIDI_CONTROLS = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g
-
 /** Escapes invisible source characters and unpaired surrogates so comments cannot obscure or corrupt generated code. */
 function escapeCommentText(value: string) {
-  const escaped = value.replace(BIDI_CONTROLS, (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`)
+  const escaped = escapeBidiControls(value)
   let result = ''
   for (let i = 0; i < escaped.length; i++) {
     const code = escaped.charCodeAt(i)

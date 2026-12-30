@@ -28,15 +28,19 @@ const isReservedName = (value: string) => RESERVED_WORDS.has(value)
 const normalizeIdentifier = (value: string) => value.normalize('NFKC')
 
 /**
- * Line terminators, bidi controls and other invisible characters which can break or obscure generated source.
- * U+2028/2029 are valid in JSON strings, but some parsers treat them as line terminators, which would end a string
- * literal early. Bidi controls can make generated code read differently from how it executes (Trojan Source).
+ * Bidi controls can make generated code read differently from how it executes (Trojan Source), so they are always
+ * written as escapes in generated literals and comments.
  */
-const UNSAFE_SOURCE_CHARACTERS = /[\u061c\u200e\u200f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g
+const BIDI_CONTROLS = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g
+/** U+2028/2029 are valid in JSON strings, but some parsers treat them as line terminators, which would end a string literal early */
+const LINE_SEPARATORS = /[\u2028\u2029]/g
 const escapeSourceCharacter = (char: string) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`
 
+/** Replaces bidi control characters with their `\u` escapes */
+export const escapeBidiControls = (value: string) => value.replace(BIDI_CONTROLS, escapeSourceCharacter)
+
 /** Renders a value as a TypeScript literal. */
-export const toLiteral = (value: unknown) => JSON.stringify(value).replace(UNSAFE_SOURCE_CHARACTERS, escapeSourceCharacter)
+export const toLiteral = (value: unknown) => escapeBidiControls(JSON.stringify(value)).replace(LINE_SEPARATORS, escapeSourceCharacter)
 
 const PROTO = '__proto__'
 const PROTO_DECLARATION = `['${PROTO}']`
