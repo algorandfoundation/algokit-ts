@@ -98,28 +98,31 @@ export const isSafeVariableIdentifier = (value: string): boolean => {
 /** True if value is a valid, NFKC-normalized TypeScript identifier and not a reserved word */
 export const isSafeIdentifier = (value: string): boolean => isSafeVariableIdentifier(value) && !isReservedName(value)
 
+const hasUsableIdentifierCharacters = (normalized: string) => [...normalized].some(isIdentifierContinue)
+
+const invalidNameError = (value: string) =>
+  new Error(`Invalid app spec: name ${JSON.stringify(value)} has no characters that can be used in an identifier`)
+
 /**
  * NFKC-normalizes value and replaces each run of characters which can't continue an identifier with an underscore.
  * Names without any usable characters are rejected, unless `allowEmpty` is set.
  */
 const replaceInvalidWithUnderscore = (value: string, { allowEmpty = false }: { allowEmpty?: boolean } = {}): string => {
   const normalized = normalizeIdentifier(value)
+  if (!hasUsableIdentifierCharacters(normalized)) {
+    if (allowEmpty) return ''
+    throw invalidNameError(value)
+  }
   let result = ''
-  let hasUsable = false
   let inInvalidRun = false
   for (const char of normalized) {
     if (isIdentifierContinue(char)) {
-      hasUsable = true
       inInvalidRun = false
       result += char
     } else if (!inInvalidRun) {
       inInvalidRun = true
       result += '_'
     }
-  }
-  if (!hasUsable) {
-    if (allowEmpty) return ''
-    throw new Error(`Invalid app spec: name ${JSON.stringify(value)} has no characters that can be used in an identifier`)
   }
   return result
 }
@@ -258,7 +261,7 @@ const toSafePascalCaseTypeIdentifier = (value: string, options?: { allowEmpty?: 
 
 const toPreservedPropertyIdentifier = (value: string) => {
   if (isSafeVariableIdentifier(value)) return value === PROTO ? PROTO_DECLARATION : value
-  replaceInvalidWithUnderscore(value)
+  if (!hasUsableIdentifierCharacters(normalizeIdentifier(value))) throw invalidNameError(value)
   return toLiteral(value)
 }
 
@@ -271,9 +274,7 @@ const toPreservedTypeIdentifier = (value: string, options?: { allowEmpty?: boole
 const sharedSanitiser: Pick<Sanitizer, 'isSafeVariableIdentifier' | 'makeSafeStringTypeLiteral' | 'getSafeMemberAccessor'> = {
   isSafeVariableIdentifier,
   makeSafeStringTypeLiteral: toSingleQuotedLiteral,
-  getSafeMemberAccessor(value: string): string {
-    return this.isSafeVariableIdentifier(value) ? `.${value}` : `[${this.makeSafeStringTypeLiteral(value)}]`
-  },
+  getSafeMemberAccessor: (value: string) => (isSafeVariableIdentifier(value) ? `.${value}` : `[${toSingleQuotedLiteral(value)}]`),
 }
 
 const defaultSanitiser: Sanitizer = {
