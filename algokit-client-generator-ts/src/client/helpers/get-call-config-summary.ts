@@ -9,12 +9,12 @@ export type MethodIdentifier = string | typeof BARE_CALL
 
 export type MethodList = Array<MethodIdentifier>
 
-const onCompletes = ['NoOp', 'OptIn', 'CloseOut', 'ClearState', 'UpdateApplication', 'DeleteApplication'] as const
+const ON_COMPLETES = ['NoOp', 'OptIn', 'CloseOut', 'ClearState', 'UpdateApplication', 'DeleteApplication'] as const
 
-export type OnComplete = (typeof onCompletes)[number]
+export type OnComplete = (typeof ON_COMPLETES)[number]
 
 export type Actions = {
-  create: ('NoOp' | 'OptIn' | 'DeleteApplication')[]
+  create: Extract<OnComplete, 'NoOp' | 'OptIn' | 'DeleteApplication'>[]
   call: OnComplete[]
 }
 
@@ -64,9 +64,9 @@ const getCreateOnCompleteTypes = (config: Actions) => {
 /** Actions are emitted as code, so must be known values even if the spec hasn't been validated against the schema */
 const assertKnownActions = (method: MethodIdentifier, config: Actions) => {
   for (const action of [...(config.create ?? []), ...(config.call ?? [])]) {
-    if (!onCompletes.includes(action)) {
+    if (!ON_COMPLETES.includes(action)) {
       boom(
-        `Unknown on-complete action ${JSON.stringify(action)} for ${method === BARE_CALL ? 'bare calls' : `method ${method}`}. Expected one of: ${onCompletes.join(', ')}`,
+        `Unknown on-complete action ${JSON.stringify(action)} for ${method === BARE_CALL ? 'bare calls' : `method ${method}`}. Expected one of: ${ON_COMPLETES.join(', ')}`,
       )
     }
   }

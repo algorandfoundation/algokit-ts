@@ -39,6 +39,28 @@ const escapeSourceCharacter = (char: string) => `\\u${char.charCodeAt(0).toStrin
 /** Replaces bidi control characters with their `\u` escapes */
 export const escapeBidiControls = (value: string) => value.replace(BIDI_CONTROLS, escapeSourceCharacter)
 
+/** Replaces unpaired UTF-16 surrogates with `\u` escapes so they cannot corrupt generated source */
+export const escapeUnpairedSurrogates = (value: string) => {
+  let result = ''
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i)
+    if (code >= 0xd800 && code <= 0xdbff) {
+      const next = value.charCodeAt(i + 1)
+      if (next >= 0xdc00 && next <= 0xdfff) {
+        result += value[i] + value[i + 1]
+        i++
+        continue
+      }
+      result += escapeSourceCharacter(value[i])
+    } else if (code >= 0xdc00 && code <= 0xdfff) {
+      result += escapeSourceCharacter(value[i])
+    } else {
+      result += value[i]
+    }
+  }
+  return result
+}
+
 /** Renders a value as a TypeScript literal. */
 export const toLiteral = (value: unknown) => escapeBidiControls(JSON.stringify(value)).replace(LINE_SEPARATORS, escapeSourceCharacter)
 
@@ -49,11 +71,22 @@ const PROTO_DECLARATION = `['${PROTO}']`
 const toSingleQuotedLiteral = (value: string) => `'${toLiteral(value).slice(1, -1).replaceAll("'", "\\'")}'`
 
 /** Gets the name of the property defined by the result of `makeSafePropertyIdentifier` or `makeSafeMethodIdentifier`, which may be a quoted or computed literal */
-export const getPropertyName = (identifier: string): string => {
+const getPropertyName = (identifier: string): string => {
   if (identifier.startsWith('"')) return JSON.parse(identifier)
   if (identifier === PROTO_DECLARATION) return PROTO
   return identifier
 }
+
+/** Renders a property name for use in generated types and objects, using a computed key for `__proto__` */
+export const renderPropertyIdentifier = (name: string, sanitizer: Sanitizer) => {
+  // Object literal properties named __proto__ set the prototype even when quoted, so a computed key is required
+  if (name === PROTO) return PROTO_DECLARATION
+  return sanitizer.isSafeVariableIdentifier(name) ? name : sanitizer.makeSafeStringTypeLiteral(name)
+}
+
+/** Returns a member accessor for an identifier returned by `makeSafePropertyIdentifier` or `makeSafeMethodIdentifier` */
+export const getSafeMemberAccessorForIdentifier = (sanitizer: Sanitizer, identifier: string) =>
+  sanitizer.getSafeMemberAccessor(getPropertyName(identifier))
 
 /** True if value is a valid, NFKC-normalized TypeScript identifier, even if it is a reserved word */
 export const isSafeVariableIdentifier = (value: string): boolean => {
@@ -164,9 +197,8 @@ const pascalCaseIdentifier = (value: string, preserveLeadingUnderscore: boolean)
 /**
  * Converts a list of raw names to unique safe names. Names which are already safe identifiers are kept unchanged
  * and take precedence over converted names, which get a numeric suffix if they collide.
- * `getBaseName` should return the declared (unquoted) name for a sanitized identifier.
  */
-export const getUniqueNames = (names: string[], getBaseName: (name: string) => string): string[] => {
+const getUniqueNames = (names: string[], getBaseName: (name: string) => string): string[] => {
   const entries = names.map((raw) => ({ raw, base: getBaseName(raw) }))
   const used = new Set<string>()
   const result = new Array<string | undefined>(names.length)
@@ -193,6 +225,10 @@ export const getUniqueNames = (names: string[], getBaseName: (name: string) => s
   return result as string[]
 }
 
+/** Converts a list of raw property names to unique sanitized names */
+export const getUniquePropertyNames = (names: string[], sanitizer: Sanitizer) =>
+  getUniqueNames(names, (name) => getPropertyName(sanitizer.makeSafePropertyIdentifier(name)))
+
 export interface Sanitizer {
   makeSafeTypeIdentifier(value: string, options?: { allowEmpty?: boolean }): string
   makeSafeMethodIdentifier(value: string): string
@@ -200,75 +236,60 @@ export interface Sanitizer {
   makeSafePropertyIdentifier(value: string): string
   /** Returns a complete string literal, including the enclosing quotes */
   makeSafeStringTypeLiteral(value: string): string
-  /** Returns an accessor for the property with exactly the given name; use `getPropertyName` first if you have a safe identifier */
+  /** Returns an accessor for the property with exactly the given name; use `getSafeMemberAccessorForIdentifier` if you have a sanitized identifier */
   getSafeMemberAccessor(value: string): string
   isSafeVariableIdentifier(value: string): boolean
 }
 
-const defaultSanitiser: Sanitizer = {
-  makeSafePropertyIdentifier(value: string) {
-    const normalized = normalizeIdentifier(value)
-    const replaced = replaceInvalidWithUnderscore(value)
-    const result = camelCaseIdentifier(replaced, normalized.startsWith('_'))
-    return ensureIdentifierStart(result === '' ? '_' : result)
-  },
-  makeSafeTypeIdentifier(value: string, options?: { allowEmpty?: boolean }) {
-    const normalized = normalizeIdentifier(value)
-    const replaced = replaceInvalidWithUnderscore(value, options)
-    if (replaced === '') return ''
-    const result = pascalCaseIdentifier(replaced, normalized.startsWith('_'))
-    return avoidReservedTypeName(ensureIdentifierStart(result === '' ? '_' : result))
-  },
-  makeSafeMethodIdentifier(value: string) {
-    const normalized = normalizeIdentifier(value)
-    const replaced = replaceInvalidWithUnderscore(value)
-    const result = camelCaseIdentifier(replaced, normalized.startsWith('_'))
-    return ensureIdentifierStart(result === '' ? '_' : result)
-  },
+const toSafeCamelCaseIdentifier = (value: string) => {
+  const normalized = normalizeIdentifier(value)
+  const replaced = replaceInvalidWithUnderscore(value)
+  const result = camelCaseIdentifier(replaced, normalized.startsWith('_'))
+  return ensureIdentifierStart(result === '' ? '_' : result)
+}
+
+const toSafePascalCaseTypeIdentifier = (value: string, options?: { allowEmpty?: boolean }) => {
+  const normalized = normalizeIdentifier(value)
+  const replaced = replaceInvalidWithUnderscore(value, options)
+  if (replaced === '') return ''
+  const result = pascalCaseIdentifier(replaced, normalized.startsWith('_'))
+  return avoidReservedTypeName(ensureIdentifierStart(result === '' ? '_' : result))
+}
+
+const toPreservedPropertyIdentifier = (value: string) => {
+  if (isSafeVariableIdentifier(value)) return value === PROTO ? PROTO_DECLARATION : value
+  replaceInvalidWithUnderscore(value)
+  return toLiteral(value)
+}
+
+const toPreservedTypeIdentifier = (value: string, options?: { allowEmpty?: boolean }) => {
+  const replaced = replaceInvalidWithUnderscore(value, options)
+  if (replaced === '') return ''
+  return avoidReservedTypeName(ensureIdentifierStart(replaced))
+}
+
+const sharedSanitiser: Pick<Sanitizer, 'isSafeVariableIdentifier' | 'makeSafeStringTypeLiteral' | 'getSafeMemberAccessor'> = {
   isSafeVariableIdentifier,
-  makeSafeVariableIdentifier(value: string) {
-    const normalized = normalizeIdentifier(value)
-    const replaced = replaceInvalidWithUnderscore(value)
-    const result = camelCaseIdentifier(replaced, normalized.startsWith('_'))
-    return avoidReservedWord(ensureIdentifierStart(result === '' ? '_' : result))
-  },
-  makeSafeStringTypeLiteral(value: string): string {
-    return toSingleQuotedLiteral(value)
-  },
+  makeSafeStringTypeLiteral: toSingleQuotedLiteral,
   getSafeMemberAccessor(value: string): string {
     return this.isSafeVariableIdentifier(value) ? `.${value}` : `[${this.makeSafeStringTypeLiteral(value)}]`
   },
 }
 
+const defaultSanitiser: Sanitizer = {
+  ...sharedSanitiser,
+  makeSafePropertyIdentifier: toSafeCamelCaseIdentifier,
+  makeSafeTypeIdentifier: toSafePascalCaseTypeIdentifier,
+  makeSafeMethodIdentifier: toSafeCamelCaseIdentifier,
+  makeSafeVariableIdentifier: (value: string) => avoidReservedWord(toSafeCamelCaseIdentifier(value)),
+}
+
 const preservingSanitiser: Sanitizer = {
-  isSafeVariableIdentifier(value: string): boolean {
-    return isSafeVariableIdentifier(value)
-  },
-  makeSafeMethodIdentifier(value: string): string {
-    if (this.isSafeVariableIdentifier(value)) return value === PROTO ? PROTO_DECLARATION : value
-    replaceInvalidWithUnderscore(value)
-    return toLiteral(value)
-  },
-  makeSafePropertyIdentifier(value: string): string {
-    if (this.isSafeVariableIdentifier(value)) return value === PROTO ? PROTO_DECLARATION : value
-    replaceInvalidWithUnderscore(value)
-    return toLiteral(value)
-  },
-  makeSafeTypeIdentifier(value: string, options?: { allowEmpty?: boolean }): string {
-    const replaced = replaceInvalidWithUnderscore(value, options)
-    if (replaced === '') return ''
-    return avoidReservedTypeName(ensureIdentifierStart(replaced))
-  },
-  makeSafeVariableIdentifier(value: string): string {
-    const replaced = replaceInvalidWithUnderscore(value)
-    return avoidReservedWord(ensureIdentifierStart(replaced))
-  },
-  makeSafeStringTypeLiteral(value: string): string {
-    return toSingleQuotedLiteral(value)
-  },
-  getSafeMemberAccessor(value: string): string {
-    return this.isSafeVariableIdentifier(value) ? `.${value}` : `[${this.makeSafeStringTypeLiteral(value)}]`
-  },
+  ...sharedSanitiser,
+  makeSafeMethodIdentifier: toPreservedPropertyIdentifier,
+  makeSafePropertyIdentifier: toPreservedPropertyIdentifier,
+  makeSafeTypeIdentifier: toPreservedTypeIdentifier,
+  makeSafeVariableIdentifier: toSafeIdentifier,
 }
 
 export const getSanitizer = (options: GeneratorOptions) => (options.preserveNames ? preservingSanitiser : defaultSanitiser)

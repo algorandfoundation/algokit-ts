@@ -4,7 +4,7 @@ import { GeneratorContext } from './generator-context'
 import { getCreateOnCompleteOptions } from './deploy-types'
 import { ABIMethod } from 'algosdk'
 import { Method } from '@algorandfoundation/algokit-utils/types/app-arc56'
-import { getPropertyName } from '../util/sanitization'
+import { getSafeMemberAccessorForIdentifier } from '../util/sanitization'
 
 export function* appFactory(ctx: GeneratorContext): DocumentParts {
   const { app, name } = ctx
@@ -257,7 +257,7 @@ function* abiMethodCallParams({
     returns: `The ${verb} ${type === 'params' ? 'params' : type === 'createTransaction' ? 'transaction' : 'result'}${method?.returns?.desc ? `: ${method.returns.desc}` : ''}`,
   })
   const methodName = sanitizer.makeSafeMethodIdentifier(uniqueName)
-  const methodNameAccessor = sanitizer.getSafeMemberAccessor(getPropertyName(methodName))
+  const methodNameAccessor = getSafeMemberAccessorForIdentifier(sanitizer, methodName)
   const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(methodSig)
   yield `${methodName}: ${type === 'send' ? 'async ' : ''}(params: CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]>${
     includeCompilation ? ' &' + ' AppClientCompilationParams' : ''

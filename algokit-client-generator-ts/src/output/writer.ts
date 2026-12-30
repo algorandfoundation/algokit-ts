@@ -1,4 +1,4 @@
-import { escapeBidiControls } from '../util/sanitization'
+import { escapeBidiControls, escapeUnpairedSurrogates } from '../util/sanitization'
 
 export const IncIndent = Symbol('Increase Indent')
 export const DecIndent = Symbol('Decrease Indent')
@@ -85,33 +85,16 @@ export function* indent(...parts: Array<Part | DocumentParts>) {
 
 /** Escapes invisible source characters and unpaired surrogates so comments cannot obscure or corrupt generated code. */
 function escapeCommentText(value: string) {
-  const escaped = escapeBidiControls(value)
-  let result = ''
-  for (let i = 0; i < escaped.length; i++) {
-    const code = escaped.charCodeAt(i)
-    if (code >= 0xd800 && code <= 0xdbff) {
-      const next = escaped.charCodeAt(i + 1)
-      if (next >= 0xdc00 && next <= 0xdfff) {
-        result += escaped[i] + escaped[i + 1]
-        i++
-        continue
-      }
-      result += `\\u${code.toString(16)}`
-    } else if (code >= 0xdc00 && code <= 0xdfff) {
-      result += `\\u${code.toString(16)}`
-    } else {
-      result += escaped[i]
-    }
-  }
-  return result
+  return escapeUnpairedSurrogates(escapeBidiControls(value))
 }
 
 function* jsDocLines(text: string | string[]) {
-  for (const line of [text].flat().flatMap((t) =>
+  const lines = (Array.isArray(text) ? text : [text]).flatMap((t) =>
     escapeCommentText(t)
       .replaceAll('*/', '*\\/')
       .split(/\r\n|[\n\r\u2028\u2029]/),
-  )) {
+  )
+  for (const line of lines) {
     yield ` * ${line}`
   }
 }

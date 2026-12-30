@@ -2,7 +2,7 @@ import { DecIndent, DecIndentAndCloseBlock, DocumentParts, IncIndent, indent, js
 import { GeneratorContext } from './generator-context'
 import { BARE_CALL, MethodList } from './helpers/get-call-config-summary'
 import { getCreateOnCompleteOptions } from './deploy-types'
-import { getPropertyName, Sanitizer } from '../util/sanitization'
+import { getSafeMemberAccessorForIdentifier, Sanitizer } from '../util/sanitization'
 import { Method } from '@algorandfoundation/algokit-utils/types/app-arc56'
 import { ABIMethod } from 'algosdk'
 
@@ -81,7 +81,7 @@ function* operationMethod(
         }
         yield `case ${sanitizer.makeSafeStringTypeLiteral(methodSig)}:`
         yield* indent(
-          `return ${ctx.name}ParamsFactory.${verb}${sanitizer.getSafeMemberAccessor(getPropertyName(sanitizer.makeSafeMethodIdentifier(uniqueName)))}(params)`,
+          `return ${ctx.name}ParamsFactory.${verb}${getSafeMemberAccessorForIdentifier(sanitizer, sanitizer.makeSafeMethodIdentifier(uniqueName))}(params)`,
         )
       }
       yield DecIndentAndCloseBlock
@@ -167,7 +167,7 @@ function* factoryMethod(m: {
   yield `args: Array.isArray(params.args) ? params.args : [${args
     .map(
       (a, i) =>
-        `params.args${sanitizer.getSafeMemberAccessor(getPropertyName(sanitizer.makeSafePropertyIdentifier(a.name ?? `arg${i + 1}`)))}`,
+        `params.args${getSafeMemberAccessorForIdentifier(sanitizer, sanitizer.makeSafePropertyIdentifier(a.name ?? `arg${i + 1}`))}`,
     )
     .join(', ')}],`
   yield DecIndent

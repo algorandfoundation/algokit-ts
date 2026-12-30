@@ -7,8 +7,8 @@ import { ABIMethod } from 'algosdk'
 import { Method } from '@algorandfoundation/algokit-utils/types/app-arc56'
 import { getEquivalentType } from './helpers/get-equivalent-type'
 import { containsNonVoidMethod } from './helpers/contains-non-void-method'
-import { getPropertyName, toLiteral } from '../util/sanitization'
-import { getStateNames, renderPropertyIdentifier } from './helpers/state-names'
+import { getSafeMemberAccessorForIdentifier, renderPropertyIdentifier, toLiteral } from '../util/sanitization'
+import { getStateNames } from './helpers/state-names'
 
 export function* appClient(ctx: GeneratorContext): DocumentParts {
   const { app, name } = ctx
@@ -251,7 +251,7 @@ function* abiMethodCall({
     returns: `The ${verb} ${type === 'params' ? 'params' : type === 'createTransaction' ? 'transaction' : 'result'}${method?.returns?.desc ? `: ${method.returns.desc}` : ''}`,
   })
   const methodName = sanitizer.makeSafeMethodIdentifier(uniqueName)
-  const methodNameAccessor = sanitizer.getSafeMemberAccessor(getPropertyName(methodName))
+  const methodNameAccessor = getSafeMemberAccessorForIdentifier(sanitizer, methodName)
   const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(methodSig)
   yield `${!readonly ? `${methodName}: ` : ''}${type === 'send' ? 'async ' : ''}${readonly ? `${methodName}` : ''}(params: CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]>${
     includeCompilation ? ' &' + ' AppClientCompilationParams' : ''

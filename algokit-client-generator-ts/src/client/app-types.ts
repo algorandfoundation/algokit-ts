@@ -3,10 +3,10 @@ import { DecIndent, DecIndentAndCloseBlock, DocumentParts, IncIndent, indent, in
 import { getEquivalentType } from './helpers/get-equivalent-type'
 import algosdk, { ABIMethod } from 'algosdk'
 import { Arc56Contract, Method, StorageKey, StorageMap, StructField } from '@algorandfoundation/algokit-utils/types/app-arc56'
-import { Sanitizer } from '../util/sanitization'
+import { renderPropertyIdentifier, Sanitizer } from '../util/sanitization'
 import { Expand } from '@algorandfoundation/algokit-utils/types/expand'
 import { containsNonVoidMethod } from './helpers/contains-non-void-method'
-import { getStateNames, renderPropertyIdentifier } from './helpers/state-names'
+import { getStateNames } from './helpers/state-names'
 
 function getMethodMetadata(method: Method, ctx: GeneratorContext) {
   const { methodSignatureToUniqueName } = ctx
@@ -200,17 +200,18 @@ export function* appTypes(ctx: GeneratorContext): DocumentParts {
   yield NewLine
 }
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-function getStructAsObject(struct: StructField[], ctx: GeneratorContext): Record<string, any> {
+type StructTypeDefinition = string | { [name: string]: StructTypeDefinition }
+
+function getStructAsObject(struct: StructField[], ctx: GeneratorContext): Record<string, StructTypeDefinition> {
   return Object.fromEntries(
     struct.map((s) => [s.name, typeof s.type === 'string' ? getEquivalentType(s.type, 'output', ctx) : getStructAsObject(s.type, ctx)]),
   )
 }
 
-function renderStructType(struct: Record<string, any>, sanitizer: Sanitizer, indent = ''): string {
+function renderStructType(struct: Record<string, StructTypeDefinition>, sanitizer: Sanitizer, indent = ''): string {
   const fields = Object.entries(struct).map(([name, type]) => {
     // Field names have already been sanitized, so only quote them if needed
-    const key = sanitizer.isSafeVariableIdentifier(name) ? name : sanitizer.makeSafeStringTypeLiteral(name)
+    const key = renderPropertyIdentifier(name, sanitizer)
     return `${indent}  ${key}: ${typeof type === 'string' ? type : renderStructType(type, sanitizer, `${indent}  `)}`
   })
   return fields.length ? `{\n${fields.join(',\n')}\n${indent}}` : '{}'
@@ -272,7 +273,7 @@ function* templateVariableTypes(ctx: GeneratorContext): DocumentParts {
 
   for (const name of Object.keys(ctx.app.templateVariables ?? {})) {
     // Keep the exact name, as it must match the TMPL_ variable in the TEAL
-    const key = ctx.sanitizer.isSafeVariableIdentifier(name) ? name : ctx.sanitizer.makeSafeStringTypeLiteral(name)
+    const key = renderPropertyIdentifier(name, ctx.sanitizer)
     yield `${key}: ${getEquivalentType(ctx.app.templateVariables![name].type, 'output', ctx)},`
   }
 

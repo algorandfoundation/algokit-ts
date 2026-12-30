@@ -1,10 +1,7 @@
-import ts from 'typescript'
 import { describe, expect, test } from 'vitest'
 import { Arc56Contract } from '@algorandfoundation/algokit-utils/types/app-arc56'
-import { generate } from '../client/generate'
-import { GeneratorOptions } from '../client/generator-context'
-import { writeDocumentPartsToString } from '../output/writer'
 import { getSanitizer, isSafeIdentifier, toSafeIdentifier } from '../util/sanitization'
+import { generateClient, optionCombinations, transpileClient } from './generation-helpers'
 
 const unicodeSpec = {
   arcs: [],
@@ -38,13 +35,6 @@ const unicodeSpec = {
   },
   bareActions: { create: ['NoOp'], call: [] },
 } as unknown as Arc56Contract
-
-const optionCombinations: GeneratorOptions[] = [
-  { mode: 'full', preserveNames: false },
-  { mode: 'full', preserveNames: true },
-  { mode: 'minimal', preserveNames: false },
-  { mode: 'minimal', preserveNames: true },
-]
 
 describe('Unicode identifiers', () => {
   test.each([
@@ -85,25 +75,21 @@ describe('Unicode identifiers', () => {
     spec.structs = { S: [{ name: '!', type: 'uint64' }] }
     spec.methods = []
     const error = 'has no characters that can be used in an identifier'
-    expect(() => writeDocumentPartsToString(generate(spec, { preserveNames: false, mode: 'full' }))).toThrow(error)
-    expect(() => writeDocumentPartsToString(generate(spec, { preserveNames: true, mode: 'full' }))).toThrow(error)
+    expect(() => generateClient(spec, { preserveNames: false, mode: 'full' })).toThrow(error)
+    expect(() => generateClient(spec, { preserveNames: true, mode: 'full' })).toThrow(error)
   })
 
   test('contract names without usable characters leave the generated names unprefixed', () => {
     const spec = structuredClone(unicodeSpec)
     spec.name = '!!!'
-    const code = writeDocumentPartsToString(generate(spec, { preserveNames: false, mode: 'full' }))
+    const code = generateClient(spec, { preserveNames: false, mode: 'full' })
     expect(code).toContain('export class Client')
     expect(code).toContain('export class Factory')
   })
 
   test.each(optionCombinations)('generates a valid client for Unicode names with $mode/$preserveNames', (options) => {
-    const code = writeDocumentPartsToString(generate(unicodeSpec, options))
-    const { diagnostics } = ts.transpileModule(code, {
-      reportDiagnostics: true,
-      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-    })
-    expect((diagnostics ?? []).map((d) => ts.flattenDiagnosticMessageText(d.messageText, '\n'))).toEqual([])
+    const code = generateClient(unicodeSpec, options)
+    expect(transpileClient(code).syntaxErrors).toEqual([])
 
     const expectedName = options.preserveNames ? 'caféApp' : 'CaféApp'
     const expectedStruct = options.preserveNames ? 'caféStruct' : 'CaféStruct'

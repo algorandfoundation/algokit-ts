@@ -2,10 +2,8 @@ import { ABIMethod } from 'algosdk'
 import ts from 'typescript'
 import { describe, expect, test } from 'vitest'
 import { Arc56Contract, Method } from '@algorandfoundation/algokit-utils/types/app-arc56'
-import { generate } from '../client/generate'
-import { GeneratorOptions } from '../client/generator-context'
-import { writeDocumentPartsToString } from '../output/writer'
 import { validateApplicationJson } from '../schema/load'
+import { generateClient, optionCombinations, transpileClient } from './generation-helpers'
 
 const payloads = [
   '*/ pwned() /*',
@@ -57,13 +55,6 @@ function hasLoneSurrogate(value: string) {
   }
   return false
 }
-
-const optionCombinations: GeneratorOptions[] = [
-  { mode: 'full', preserveNames: false },
-  { mode: 'full', preserveNames: true },
-  { mode: 'minimal', preserveNames: false },
-  { mode: 'minimal', preserveNames: true },
-]
 
 /** Builds a spec with the payload in every free-text field */
 function buildSpec(payload: string): Arc56Contract {
@@ -136,14 +127,8 @@ function buildSpec(payload: string): Arc56Contract {
   return validateApplicationJson(spec, 'spec.json')
 }
 
-const generateClient = (spec: Arc56Contract, options: GeneratorOptions) => writeDocumentPartsToString(generate(spec, options))
-
 function parse(code: string) {
-  const { diagnostics, outputText } = ts.transpileModule(code, {
-    reportDiagnostics: true,
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-  })
-  const syntaxErrors = (diagnostics ?? []).map((d) => ts.flattenDiagnosticMessageText(d.messageText, '\n'))
+  const { syntaxErrors, outputText } = transpileClient(code)
 
   const nodeKinds: string[] = []
   const identifiers = new Set<string>()
@@ -203,7 +188,7 @@ describe.each(optionCombinations)('When generating a $mode client from a hostile
     expect(hostile.identifiers).not.toContain('pwned')
     expect(hostile.statements).toEqual(benign.statements)
     // Every node is the same kind as in the benign client, so the payload can only have changed the text of names and literals
-    expect(hostile.nodeKinds.join('\n') === benign.nodeKinds.join('\n')).toBe(true)
+    expect(hostile.nodeKinds).toEqual(benign.nodeKinds)
   })
 
   test.each(payloads.map((payload) => [JSON.stringify(payload), payload]))('%s keeps its value at runtime', async (_, payload) => {
@@ -454,7 +439,7 @@ test.each([true, false])('canonical-equivalent duplicate names stay distinct wit
   const all = await client.state.global.getAll()
   expect(Object.getPrototypeOf(all)).toBe(Object.prototype)
   expect(Object.keys(all)).toHaveLength(2)
-  expect(all[preserveNames ? 'caf\u00e9' : 'caf\u00e9']).toBe(1n)
+  expect(all['caf\u00e9']).toBe(1n)
   expect(all[preserveNames ? 'cafe\u0301' : 'caf\u00e91']).toBe(2n)
 })
 

@@ -3,7 +3,7 @@ import { GeneratorContext } from './generator-context'
 import { BARE_CALL, MethodList } from './helpers/get-call-config-summary'
 import { getCallOnCompleteOptions } from './deploy-types'
 import { ABIMethod, ABIMethodParams } from 'algosdk'
-import { getPropertyName } from '../util/sanitization'
+import { getSafeMemberAccessorForIdentifier } from '../util/sanitization'
 
 export function* composeMethod(ctx: GeneratorContext): DocumentParts {
   const { name, callConfig } = ctx
@@ -83,7 +83,7 @@ function* callComposerNoops({ app, name, callConfig, methodSignatureToUniqueName
   for (const methodSignature of callConfig.callMethods.filter((m) => m !== BARE_CALL).map((m) => m as string)) {
     const methodName = sanitizer.makeSafeMethodIdentifier(methodSignatureToUniqueName[methodSignature])
     const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(methodSignature)
-    const methodNameAccessor = sanitizer.getSafeMemberAccessor(getPropertyName(methodName))
+    const methodNameAccessor = getSafeMemberAccessorForIdentifier(sanitizer, methodName)
     // Skip methods which don't support a no_op call config
     if (!callConfig.callMethods.includes(methodSignature)) continue
     yield* jsDoc(`Add a ${methodSignature} method call against the ${app.name} contract`)
@@ -131,7 +131,7 @@ function* callComposerOperationMethods(
       } else {
         const uniqueName = methodSignatureToUniqueName[methodSig]
         const methodName = sanitizer.makeSafeMethodIdentifier(uniqueName)
-        const methodNameAccessor = sanitizer.getSafeMemberAccessor(getPropertyName(methodName))
+        const methodNameAccessor = getSafeMemberAccessorForIdentifier(sanitizer, methodName)
         const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(methodSig)
         yield `${methodName}: (params: CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]>${includeCompilation ? ' & AppClientCompilationParams' : ''}) => {`
         yield IncIndent

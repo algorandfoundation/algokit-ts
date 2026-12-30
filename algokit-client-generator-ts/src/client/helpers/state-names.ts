@@ -1,4 +1,4 @@
-import { getPropertyName, getUniqueNames, Sanitizer, toLiteral } from '../../util/sanitization'
+import { getUniquePropertyNames, Sanitizer } from '../../util/sanitization'
 
 export function getStateNames(
   sanitizer: Sanitizer,
@@ -8,17 +8,9 @@ export function getStateNames(
   const rawKeyNames = Object.keys(keys)
   const rawMapNames = Object.keys(maps)
   const adjustedMapNames = rawMapNames.map((name) => (Object.prototype.hasOwnProperty.call(keys, name) ? `${name}Map` : name))
-  const allNames = getUniqueNames([...rawKeyNames, ...adjustedMapNames], (name) =>
-    getPropertyName(sanitizer.makeSafePropertyIdentifier(name)),
-  )
+  const allNames = getUniquePropertyNames([...rawKeyNames, ...adjustedMapNames], sanitizer)
   return {
     keys: Object.fromEntries(rawKeyNames.map((name, index) => [name, allNames[index]])),
     maps: Object.fromEntries(rawMapNames.map((name, index) => [name, allNames[rawKeyNames.length + index]])),
   }
-}
-
-export const renderPropertyIdentifier = (name: string, sanitizer: Sanitizer) => {
-  // Object literal properties named __proto__ set the prototype even when quoted, so a computed key is required
-  if (name === '__proto__') return "['__proto__']"
-  return sanitizer.isSafeVariableIdentifier(name) ? name : toLiteral(name)
 }
