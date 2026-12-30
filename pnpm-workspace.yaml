@@ -9,6 +9,10 @@ packages:
 # Only install package versions that have been published for at least 7 days (in minutes).
 # Replaces the per-package `.npmrc` `min-release-age=7`.
 minimumReleaseAge: 10080
+# Security fixes that are newer than the 7-day release-age window. Remove these once the versions are old enough.
+minimumReleaseAgeExclude:
+  - minimatch
+  - '@isaacs/nonrecursive-glob-match'
 
 # Dependencies allowed to run install scripts.
 allowBuilds:
@@ -35,6 +39,7 @@ overrides:
   handlebars: ^4.7.10
   js-yaml: ^4.3.2
   minimatch@^3: ^3.1.5
+  minimatch@^11: ^11.0.25
   picomatch: ^4.0.5
   postcss: '>=8.5.23'
   undici@^7: ^7.30.1
