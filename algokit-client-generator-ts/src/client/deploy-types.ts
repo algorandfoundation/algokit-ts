@@ -30,9 +30,7 @@ export function getCallOnCompleteOptions(method: MethodIdentifier, app: Arc56Con
   }
 }
 
-export function* deployTypes({ app, callConfig, sanitizer, methodSignatureToUniqueName }: GeneratorContext): DocumentParts {
-  const name = sanitizer.makeSafeTypeIdentifier(app.name)
-
+export function* deployTypes({ app, name, callConfig, sanitizer, methodSignatureToUniqueName }: GeneratorContext): DocumentParts {
   if (callConfig.createMethods.length > 0) {
     yield* jsDoc('Defines supported create method params for this smart contract')
     yield `export type ${name}CreateCallParams =`

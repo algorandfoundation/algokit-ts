@@ -29,7 +29,7 @@ export const createGeneratorContext = (app: Arc56Contract, options: GeneratorOpt
   return {
     sanitizer,
     app,
-    name: sanitizer.makeSafeTypeIdentifier(app.name),
+    name: sanitizer.makeSafeTypeIdentifier(app.name, { allowEmpty: true }),
     callConfig: getCallConfigSummary(app),
     methodSignatureToUniqueName: app.methods.reduce(
       (acc, cur) => {

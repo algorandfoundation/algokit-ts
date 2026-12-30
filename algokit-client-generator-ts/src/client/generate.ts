@@ -9,13 +9,17 @@ import { appTypes } from './app-types'
 import { callComposerType } from './call-composer-types'
 import { Arc56Contract, ProgramSourceInfo, StructField } from '@algorandfoundation/algokit-utils/types/app-arc56'
 import { appFactory } from './app-factory'
-import { getPropertyName, Sanitizer, toLiteral } from '../util/sanitization'
+import { getPropertyName, getUniqueNames, Sanitizer, toLiteral } from '../util/sanitization'
 
 function convertStructs(s: StructField[], sanitizer: Sanitizer): StructField[] {
+  const names = getUniqueNames(
+    s.map((field) => field.name),
+    (name) => getPropertyName(sanitizer.makeSafePropertyIdentifier(name)),
+  )
   return s.map(
-    ({ name, type }) =>
+    ({ type }, index) =>
       ({
-        name: getPropertyName(sanitizer.makeSafePropertyIdentifier(name)),
+        name: names[index],
         type: typeof type === 'string' ? type : convertStructs(type, sanitizer),
       }) satisfies StructField,
   )

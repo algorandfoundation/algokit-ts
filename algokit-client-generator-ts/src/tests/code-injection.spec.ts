@@ -25,7 +25,38 @@ const payloads = [
   '`; ${pwned()}; `',
   '\\',
   '"',
+  // Unicode payloads which would become syntax if normalized without escaping/filtering
+  '\uff0a\uff0fpwned()\uff0f\uff0a', // fullwidth */pwned()/*
+  '\uff02\uff1b pwned()\uff1b\uff02', // fullwidth "; pwned(); "
+  '\uff07\uff1b pwned()\uff1b\uff07', // fullwidth '; pwned(); '
+  '\uff08\uff1bpwned()\uff09', // fullwidth (;pwned())
+  '\uff50\uff57\uff4e\uff45\uff44\uff08\uff09', // fullwidth pwned()
+  'p\u0301w\u0327ned()', // combining marks in an identifier
+  '\u0301pwned()', // leading combining mark
+  '\u202epwned()\u202c', // bidi override/terminate
+  '\u2066pwned()\u2069', // bidi isolate
+  '\ud800pwned()', // lone high surrogate
+  '\udc00pwned()', // lone low surrogate
+  '\uff3f\uff3f\uff50\uff52\uff4f\uff54\uff4f\uff3f\uff3f', // fullwidth __proto__
 ]
+
+const BIDI_CONTROLS = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/
+
+function hasLoneSurrogate(value: string) {
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i)
+    if (code >= 0xd800 && code <= 0xdbff) {
+      const next = value.charCodeAt(i + 1)
+      if (next >= 0xdc00 && next <= 0xdfff) {
+        i++
+        continue
+      }
+      return true
+    }
+    if (code >= 0xdc00 && code <= 0xdfff) return true
+  }
+  return false
+}
 
 const optionCombinations: GeneratorOptions[] = [
   { mode: 'full', preserveNames: false },
@@ -164,6 +195,8 @@ describe.each(optionCombinations)('When generating a $mode client from a hostile
     const hostile = parse(code)
 
     expect(code).not.toMatch(/[\r\u2028\u2029]/)
+    expect(code).not.toMatch(BIDI_CONTROLS)
+    expect(hasLoneSurrogate(code)).toBe(false)
     expect(getMalformedJsDocLines(code)).toEqual([])
 
     expect(hostile.syntaxErrors).toEqual([])
@@ -289,6 +322,140 @@ test('An invalid type for a template variable is rejected', () => {
   const spec = buildSpec('')
   spec.templateVariables!.template.type = 'uint64; pwned()'
   expect(() => generateClient(spec, { mode: 'full', preserveNames: false })).toThrow('; pwned()')
+})
+
+const fullwidthProto = '\uff3f\uff3f\uff50\uff52\uff4f\uff54\uff4f\uff3f\uff3f'
+
+function makeProtoSpec(protoName: string): Arc56Contract {
+  return {
+    arcs: [],
+    name: 'ProtoTest',
+    structs: {
+      S: [
+        { name: protoName, type: 'uint64' },
+        { name: 'value', type: 'uint64' },
+      ],
+    },
+    methods: [
+      {
+        name: protoName,
+        args: [],
+        returns: { type: 'void' },
+        actions: { create: [], call: ['NoOp'] },
+      },
+    ],
+    state: {
+      schema: { global: { ints: 1, bytes: 0 }, local: { ints: 0, bytes: 0 } },
+      keys: { global: { [protoName]: { keyType: 'AVMString', valueType: 'AVMUint64', key: 'YQ==' } }, local: {}, box: {} },
+      maps: { global: {}, local: {}, box: {} },
+    },
+    bareActions: { create: ['NoOp'], call: [] },
+  }
+}
+
+describe.each([
+  [JSON.stringify(fullwidthProto), fullwidthProto, '__proto'],
+  ["'__proto__'", '__proto__', '__proto'],
+] as const)('proto names %s', (_, protoName, defaultExpectedName) => {
+  test.each([true, false])('are emitted safely with preserveNames %s', async (preserveNames) => {
+    const spec = makeProtoSpec(protoName)
+    const code = generateClient(spec, { mode: 'full', preserveNames })
+    const parsed = parse(code)
+    expect(parsed.syntaxErrors).toEqual([])
+    expect(code).not.toMatch(BIDI_CONTROLS)
+    expect(hasLoneSurrogate(code)).toBe(false)
+
+    const { exports: generated, AppClient } = load(parsed.outputText)
+    const find = (suffix: string) => Object.entries(generated).find(([name]) => name.endsWith(suffix))![1]
+    const Client = find('Client')
+
+    const storage = {
+      getAll: async () => ({ [protoName]: 1n }),
+      getValue: async (name: string) => name,
+      getMap: async (name: string) => name,
+      getMapValue: async (name: string) => name,
+    }
+    const client = new Client(
+      Object.assign(new AppClient(), {
+        params: {},
+        state: { global: storage, local: () => storage, box: storage },
+      }),
+    )
+
+    const expectedName = preserveNames ? protoName : defaultExpectedName
+    const all = await client.state.global.getAll()
+    expect(Object.getPrototypeOf(all)).toBe(Object.prototype)
+    expect(Object.getOwnPropertyDescriptor(all, expectedName)?.value).toBe(1n)
+
+    expect(Object.getPrototypeOf(client.state.global)).toBe(Object.prototype)
+    expect(Object.getOwnPropertyDescriptor(client.state.global, expectedName)?.value).toBeInstanceOf(Function)
+
+    expect(Object.getPrototypeOf(client.params)).toBe(Object.prototype)
+    expect(Object.getOwnPropertyDescriptor(client.params, expectedName)?.value).toBeInstanceOf(Function)
+
+    const structFieldNames = (generated.APP_SPEC.structs.S as Array<{ name: string }>).map((field) => field.name)
+    expect(structFieldNames).toEqual([expectedName, 'value'])
+  })
+})
+
+const canonicalSpec = {
+  arcs: [],
+  name: 'CanonicalTest',
+  structs: {
+    S: [
+      { name: 'caf\u00e9', type: 'uint64' },
+      { name: 'cafe\u0301', type: 'string' },
+    ],
+  },
+  methods: [],
+  state: {
+    schema: { global: { ints: 2, bytes: 0 }, local: { ints: 0, bytes: 0 } },
+    keys: {
+      global: {
+        'caf\u00e9': { keyType: 'AVMString', valueType: 'AVMUint64', key: 'YQ==' },
+        'cafe\u0301': { keyType: 'AVMString', valueType: 'AVMUint64', key: 'Yg==' },
+      },
+      local: {},
+      box: {},
+    },
+    maps: { global: {}, local: {}, box: {} },
+  },
+  bareActions: { create: [], call: [] },
+} satisfies Arc56Contract
+
+test.each([true, false])('canonical-equivalent duplicate names stay distinct with preserveNames %s', async (preserveNames) => {
+  const code = generateClient(canonicalSpec, { mode: 'full', preserveNames })
+  const parsed = parse(code)
+  expect(parsed.syntaxErrors).toEqual([])
+
+  const { exports: generated, AppClient } = load(parsed.outputText)
+  const fieldNames = (generated.APP_SPEC.structs.S as Array<{ name: string }>).map((field) => field.name)
+  expect(new Set(fieldNames).size).toBe(2)
+  if (preserveNames) {
+    expect(fieldNames).toEqual(['caf\u00e9', 'cafe\u0301'])
+  } else {
+    expect(fieldNames).toEqual(['caf\u00e9', 'caf\u00e91'])
+  }
+
+  const find = (suffix: string) => Object.entries(generated).find(([name]) => name.endsWith(suffix))![1]
+  const Client = find('Client')
+  const storage = {
+    getAll: async () => ({ ['caf\u00e9']: 1n, ['cafe\u0301']: 2n }),
+    getValue: async (name: string) => name,
+    getMap: async (name: string) => name,
+    getMapValue: async (name: string) => name,
+  }
+  const client = new Client(
+    Object.assign(new AppClient(), {
+      params: {},
+      state: { global: storage, local: () => storage, box: storage },
+    }),
+  )
+  const all = await client.state.global.getAll()
+  expect(Object.getPrototypeOf(all)).toBe(Object.prototype)
+  expect(Object.keys(all)).toHaveLength(2)
+  expect(all[preserveNames ? 'caf\u00e9' : 'caf\u00e9']).toBe(1n)
+  expect(all[preserveNames ? 'cafe\u0301' : 'caf\u00e91']).toBe(2n)
 })
 
 test.each([true, false])('TemplateVariables keys keep the exact names from the spec with preserveNames %s', (preserveNames) => {

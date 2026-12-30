@@ -1,23 +1,196 @@
-import { camelCase, pascalCase } from 'change-case'
 import { GeneratorOptions } from '../client/generator-context'
 
-const replaceInvalidWithUnderscore = (value: string) => value.replace(/[^a-z0-9_$]+/gi, '_')
+const IDENTIFIER_START = /^[\p{ID_Start}$_]$/u
+const IDENTIFIER_CONTINUE = /^[\p{ID_Continue}$\u200c\u200d]$/u
+const UPPERCASE_LETTER = /^[\p{Lu}\p{Lt}]$/u
+const LOWERCASE_LETTER = /^\p{Ll}$/u
+const DIGIT = /^\p{Nd}$/u
+const MARK = /^\p{M}$/u
+
+// ECMAScript reserved words (including the strict mode / module reserved words)
+const RESERVED_WORDS: ReadonlySet<string> = new Set(
+  (
+    'break case catch class const continue debugger default delete do else enum export extends false finally for function if import in ' +
+    'instanceof new null return super switch this throw true try typeof var void while with ' +
+    'implements interface let package private protected public static yield await'
+  ).split(' '),
+)
+
+/** Names of built-in types and type operators, which can't be used as the name of a type alias */
+const RESERVED_TYPE_NAMES: ReadonlySet<string> = new Set(
+  'any as bigint boolean infer keyof never number object readonly string symbol undefined unique unknown'.split(' '),
+)
+
+const isIdentifierStart = (char: string) => IDENTIFIER_START.test(char)
+const isIdentifierContinue = (char: string) => IDENTIFIER_CONTINUE.test(char)
+const isReservedName = (value: string) => RESERVED_WORDS.has(value)
+
+const normalizeIdentifier = (value: string) => value.normalize('NFKC')
 
 /**
- * Renders a value as a TypeScript literal.
- * U+2028/2029 are valid in JSON strings, but some parsers treat them as line terminators, which would end a string literal early.
+ * Line terminators, bidi controls and other invisible characters which can break or obscure generated source.
+ * U+2028/2029 are valid in JSON strings, but some parsers treat them as line terminators, which would end a string
+ * literal early. Bidi controls can make generated code read differently from how it executes (Trojan Source).
  */
-export const toLiteral = (value: unknown) =>
-  JSON.stringify(value).replace(/[\u2028\u2029]/g, (char) => (char === '\u2028' ? '\\u2028' : '\\u2029'))
+const UNSAFE_SOURCE_CHARACTERS = /[\u061c\u200e\u200f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g
+const escapeSourceCharacter = (char: string) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`
+
+/** Renders a value as a TypeScript literal. */
+export const toLiteral = (value: unknown) => JSON.stringify(value).replace(UNSAFE_SOURCE_CHARACTERS, escapeSourceCharacter)
+
+const PROTO = '__proto__'
+const PROTO_DECLARATION = `['${PROTO}']`
 
 /** Same as `toLiteral`, but for a string in single quotes */
 const toSingleQuotedLiteral = (value: string) => `'${toLiteral(value).slice(1, -1).replaceAll("'", "\\'")}'`
 
-/** Gets the name of the property defined by the result of `makeSafePropertyIdentifier` or `makeSafeMethodIdentifier`, which may be a quoted literal */
-export const getPropertyName = (identifier: string): string => (identifier.startsWith('"') ? JSON.parse(identifier) : identifier)
+/** Gets the name of the property defined by the result of `makeSafePropertyIdentifier` or `makeSafeMethodIdentifier`, which may be a quoted or computed literal */
+export const getPropertyName = (identifier: string): string => {
+  if (identifier.startsWith('"')) return JSON.parse(identifier)
+  if (identifier === PROTO_DECLARATION) return PROTO
+  return identifier
+}
+
+/** True if value is a valid, NFKC-normalized TypeScript identifier, even if it is a reserved word */
+export const isSafeVariableIdentifier = (value: string): boolean => {
+  if (!value || normalizeIdentifier(value) !== value) return false
+  const chars = [...value]
+  return isIdentifierStart(chars[0]) && chars.slice(1).every(isIdentifierContinue)
+}
+
+/** True if value is a valid, NFKC-normalized TypeScript identifier and not a reserved word */
+export const isSafeIdentifier = (value: string): boolean => isSafeVariableIdentifier(value) && !isReservedName(value)
+
+/**
+ * NFKC-normalizes value and replaces each run of characters which can't continue an identifier with an underscore.
+ * Names without any usable characters are rejected, unless `allowEmpty` is set.
+ */
+const replaceInvalidWithUnderscore = (value: string, { allowEmpty = false }: { allowEmpty?: boolean } = {}): string => {
+  const normalized = normalizeIdentifier(value)
+  let result = ''
+  let hasUsable = false
+  let inInvalidRun = false
+  for (const char of normalized) {
+    if (isIdentifierContinue(char)) {
+      hasUsable = true
+      inInvalidRun = false
+      result += char
+    } else if (!inInvalidRun) {
+      inInvalidRun = true
+      result += '_'
+    }
+  }
+  if (!hasUsable) {
+    if (allowEmpty) return ''
+    throw new Error(`Invalid app spec: name ${JSON.stringify(value)} has no characters that can be used in an identifier`)
+  }
+  return result
+}
+
+const ensureIdentifierStart = (value: string): string => {
+  const chars = [...value]
+  if (chars.length === 0) return value
+  return isIdentifierStart(chars[0]) ? value : `_${value}`
+}
+
+const avoidReservedWord = (value: string): string => (isReservedName(value) ? `${value}_` : value)
+
+const avoidReservedTypeName = (value: string): string => (RESERVED_TYPE_NAMES.has(value) ? `${value}_` : avoidReservedWord(value))
+
+/** Converts a string to an NFKC-normalized, safe TypeScript identifier, suffixing reserved words with an underscore */
+export const toSafeIdentifier = (value: string): string => {
+  if (isSafeIdentifier(value)) return value
+  const safeValue = ensureIdentifierStart(replaceInvalidWithUnderscore(value))
+  return avoidReservedWord(safeValue)
+}
+
+const PARTS_PATTERN = /UL+|[DU]+(?=UL)|[DU]{2,}|[LD]{2,}|O+|[ULD]/g
+
+/** Splits a value into words, with boundaries at separators and transitions between casing */
+const getParts = (value: string): string[] => {
+  const chars = [...value]
+  const classes: string[] = []
+  for (const char of chars) {
+    if (char === '_' || char === '$' || !isIdentifierContinue(char)) {
+      classes.push('_')
+    } else if (UPPERCASE_LETTER.test(char)) {
+      classes.push('U')
+    } else if (LOWERCASE_LETTER.test(char)) {
+      classes.push('L')
+    } else if (DIGIT.test(char)) {
+      classes.push('D')
+    } else if (MARK.test(char)) {
+      const previous = classes[classes.length - 1]
+      classes.push(previous === 'U' || previous === 'L' || previous === 'O' ? previous : 'O')
+    } else {
+      classes.push('O')
+    }
+  }
+  return [...classes.join('').matchAll(PARTS_PATTERN)].map((match) => chars.slice(match.index, match.index + match[0].length).join(''))
+}
+
+const capitalizeWord = (word: string) => {
+  const chars = [...word]
+  if (chars.length === 0) return ''
+  return `${chars[0].toUpperCase()}${chars.slice(1).join('').toLowerCase()}`
+}
+
+const transformParts = (value: string, preserveLeadingUnderscore: boolean, pascal: boolean): string => {
+  const prefix = preserveLeadingUnderscore ? (/^_+/.exec(value)?.[0] ?? '') : ''
+  const words = getParts(value.slice(prefix.length))
+  return (
+    prefix +
+    words
+      .map((word, index) => {
+        if (!pascal && index === 0) return word.toLowerCase()
+        if (index > 0 && /^[0-9]$/.test([...word][0] ?? '')) {
+          const chars = [...word]
+          return `_${chars[0]}${chars.slice(1).join('').toLowerCase()}`
+        }
+        return capitalizeWord(word)
+      })
+      .join('')
+  )
+}
+
+const camelCaseIdentifier = (value: string, preserveLeadingUnderscore: boolean) => transformParts(value, preserveLeadingUnderscore, false)
+
+const pascalCaseIdentifier = (value: string, preserveLeadingUnderscore: boolean) => transformParts(value, preserveLeadingUnderscore, true)
+
+/**
+ * Converts a list of raw names to unique safe names. Names which are already safe identifiers are kept unchanged
+ * and take precedence over converted names, which get a numeric suffix if they collide.
+ * `getBaseName` should return the declared (unquoted) name for a sanitized identifier.
+ */
+export const getUniqueNames = (names: string[], getBaseName: (name: string) => string): string[] => {
+  const entries = names.map((raw) => ({ raw, base: getBaseName(raw) }))
+  const used = new Set<string>()
+  const result = new Array<string | undefined>(names.length)
+
+  entries.forEach(({ raw, base }, index) => {
+    if (raw === base && isSafeVariableIdentifier(raw)) {
+      used.add(base)
+      result[index] = base
+    }
+  })
+
+  entries.forEach(({ base }, index) => {
+    if (result[index] !== undefined) return
+    let unique = base
+    let suffix = 0
+    while (used.has(unique)) {
+      suffix += 1
+      unique = `${base}${suffix}`
+    }
+    used.add(unique)
+    result[index] = unique
+  })
+
+  return result as string[]
+}
 
 export interface Sanitizer {
-  makeSafeTypeIdentifier(value: string): string
+  makeSafeTypeIdentifier(value: string, options?: { allowEmpty?: boolean }): string
   makeSafeMethodIdentifier(value: string): string
   makeSafeVariableIdentifier(value: string): string
   makeSafePropertyIdentifier(value: string): string
@@ -30,23 +203,30 @@ export interface Sanitizer {
 
 const defaultSanitiser: Sanitizer = {
   makeSafePropertyIdentifier(value: string) {
-    const options = value.startsWith('_') ? { prefixCharacters: '_' } : {}
-    return camelCase(replaceInvalidWithUnderscore(value), options)
+    const normalized = normalizeIdentifier(value)
+    const replaced = replaceInvalidWithUnderscore(value)
+    const result = camelCaseIdentifier(replaced, normalized.startsWith('_'))
+    return ensureIdentifierStart(result === '' ? '_' : result)
   },
-  makeSafeTypeIdentifier(value: string) {
-    const options = value.startsWith('_') ? { prefixCharacters: '_' } : {}
-    return pascalCase(replaceInvalidWithUnderscore(value), options)
+  makeSafeTypeIdentifier(value: string, options?: { allowEmpty?: boolean }) {
+    const normalized = normalizeIdentifier(value)
+    const replaced = replaceInvalidWithUnderscore(value, options)
+    if (replaced === '') return ''
+    const result = pascalCaseIdentifier(replaced, normalized.startsWith('_'))
+    return avoidReservedTypeName(ensureIdentifierStart(result === '' ? '_' : result))
   },
   makeSafeMethodIdentifier(value: string) {
-    const options = value.startsWith('_') ? { prefixCharacters: '_' } : {}
-    return camelCase(replaceInvalidWithUnderscore(value), options)
+    const normalized = normalizeIdentifier(value)
+    const replaced = replaceInvalidWithUnderscore(value)
+    const result = camelCaseIdentifier(replaced, normalized.startsWith('_'))
+    return ensureIdentifierStart(result === '' ? '_' : result)
   },
-  isSafeVariableIdentifier(value: string) {
-    return /^[a-z$_][a-z0-9_$]*$/i.test(value)
-  },
+  isSafeVariableIdentifier,
   makeSafeVariableIdentifier(value: string) {
-    const options = value.startsWith('_') ? { prefixCharacters: '_' } : {}
-    return camelCase(replaceInvalidWithUnderscore(value), options)
+    const normalized = normalizeIdentifier(value)
+    const replaced = replaceInvalidWithUnderscore(value)
+    const result = camelCaseIdentifier(replaced, normalized.startsWith('_'))
+    return avoidReservedWord(ensureIdentifierStart(result === '' ? '_' : result))
   },
   makeSafeStringTypeLiteral(value: string): string {
     return toSingleQuotedLiteral(value)
@@ -58,19 +238,26 @@ const defaultSanitiser: Sanitizer = {
 
 const preservingSanitiser: Sanitizer = {
   isSafeVariableIdentifier(value: string): boolean {
-    return /^[a-z$_][a-z0-9_$]*$/i.test(value)
+    return isSafeVariableIdentifier(value)
   },
   makeSafeMethodIdentifier(value: string): string {
-    return this.isSafeVariableIdentifier(value) ? value : toLiteral(value)
+    if (this.isSafeVariableIdentifier(value)) return value === PROTO ? PROTO_DECLARATION : value
+    replaceInvalidWithUnderscore(value)
+    return toLiteral(value)
   },
   makeSafePropertyIdentifier(value: string): string {
-    return this.isSafeVariableIdentifier(value) ? value : toLiteral(value)
+    if (this.isSafeVariableIdentifier(value)) return value === PROTO ? PROTO_DECLARATION : value
+    replaceInvalidWithUnderscore(value)
+    return toLiteral(value)
   },
-  makeSafeTypeIdentifier(value: string): string {
-    return replaceInvalidWithUnderscore(value)
+  makeSafeTypeIdentifier(value: string, options?: { allowEmpty?: boolean }): string {
+    const replaced = replaceInvalidWithUnderscore(value, options)
+    if (replaced === '') return ''
+    return avoidReservedTypeName(ensureIdentifierStart(replaced))
   },
   makeSafeVariableIdentifier(value: string): string {
-    return replaceInvalidWithUnderscore(value)
+    const replaced = replaceInvalidWithUnderscore(value)
+    return avoidReservedWord(ensureIdentifierStart(replaced))
   },
   makeSafeStringTypeLiteral(value: string): string {
     return toSingleQuotedLiteral(value)

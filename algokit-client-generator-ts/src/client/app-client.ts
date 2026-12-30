@@ -8,6 +8,7 @@ import { Method } from '@algorandfoundation/algokit-utils/types/app-arc56'
 import { getEquivalentType } from './helpers/get-equivalent-type'
 import { containsNonVoidMethod } from './helpers/contains-non-void-method'
 import { getPropertyName, toLiteral } from '../util/sanitization'
+import { getStateNames, renderPropertyIdentifier } from './helpers/state-names'
 
 export function* appClient(ctx: GeneratorContext): DocumentParts {
   const { app, name } = ctx
@@ -387,6 +388,7 @@ function* getStateMethods({ app, sanitizer }: GeneratorContext): DocumentParts {
     const hasKeys = Object.keys(app.state.keys[storageType]).length > 0
     const hasMaps = Object.keys(app.state.maps[storageType]).length > 0
     if (!hasKeys && !hasMaps) continue
+    const stateNames = getStateNames(sanitizer, app.state.keys[storageType], app.state.maps[storageType])
 
     yield* jsDoc(`Methods to access ${storageType} state for the current ${app.name} app`)
     yield `${storageType}${storageType === 'local' ? ': (address: string | Address) => {' : ': {'}`
@@ -403,21 +405,21 @@ function* getStateMethods({ app, sanitizer }: GeneratorContext): DocumentParts {
       `const result = await this.appClient.state.${storageType}${storageType === 'local' ? '(encodedAddress)' : ''}.getAll()`,
       `return {`,
       ...Object.keys(app.state.keys[storageType]).map((n) => {
-        return `  ${sanitizer.makeSafePropertyIdentifier(n)}: ${app.state.keys[storageType][n].valueType === 'AVMBytes' ? `new BinaryStateValue(result${sanitizer.getSafeMemberAccessor(n)})` : `result${sanitizer.getSafeMemberAccessor(n)}`},`
+        return `  ${renderPropertyIdentifier(stateNames.keys[n], sanitizer)}: ${app.state.keys[storageType][n].valueType === 'AVMBytes' ? `new BinaryStateValue(result${sanitizer.getSafeMemberAccessor(n)})` : `result${sanitizer.getSafeMemberAccessor(n)}`},`
       }),
       `}`,
     )
     yield `},`
 
     for (const n of Object.keys(app.state.keys[storageType])) {
-      const name = sanitizer.makeSafePropertyIdentifier(n)
+      const name = renderPropertyIdentifier(stateNames.keys[n], sanitizer)
       const k = app.state.keys[storageType][n]
       yield* jsDoc(`Get the current value of the ${n} key in ${storageType} state`)
       yield `${name}: async (): Promise<${k.valueType === 'AVMBytes' ? 'BinaryState' : `${getEquivalentType(k.valueType, 'output', { app, sanitizer })} | undefined`}> => { return ${k.valueType === 'AVMBytes' ? 'new BinaryStateValue(' : ''}(await this.appClient.state.${storageType}${storageType === 'local' ? '(encodedAddress)' : ''}.getValue(${toLiteral(n)}))${k.valueType === 'AVMBytes' ? ' as Uint8Array | undefined)' : ` as ${getEquivalentType(k.valueType, 'output', { app, sanitizer })} | undefined`} },`
     }
 
     for (const n of Object.keys(app.state.maps[storageType])) {
-      const name = sanitizer.makeSafePropertyIdentifier(app.state.keys[storageType][n] ? `${n}Map` : n)
+      const name = renderPropertyIdentifier(stateNames.maps[n], sanitizer)
       const m = app.state.maps[storageType][n]
       yield* jsDoc(`Get values from the ${n} map in ${storageType} state`)
       yield `${name}: {`

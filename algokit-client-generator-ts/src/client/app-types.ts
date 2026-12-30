@@ -6,6 +6,7 @@ import { Arc56Contract, Method, StorageKey, StorageMap, StructField } from '@alg
 import { Sanitizer } from '../util/sanitization'
 import { Expand } from '@algorandfoundation/algokit-utils/types/expand'
 import { containsNonVoidMethod } from './helpers/contains-non-void-method'
+import { getStateNames, renderPropertyIdentifier } from './helpers/state-names'
 
 function getMethodMetadata(method: Method, ctx: GeneratorContext) {
   const { methodSignatureToUniqueName } = ctx
@@ -289,6 +290,7 @@ function* keysAndMaps(
     [name: string]: StorageMap
   },
 ): DocumentParts {
+  const stateNames = getStateNames(sanitizer, keys ?? {}, maps ?? {})
   if (keys && Object.keys(keys).length) {
     yield 'keys: {'
     yield IncIndent
@@ -297,7 +299,7 @@ function* keysAndMaps(
       if (prop.desc) {
         yield* jsDoc(prop.desc)
       }
-      const keySafe = sanitizer.makeSafePropertyIdentifier(name)
+      const keySafe = renderPropertyIdentifier(stateNames.keys[name], sanitizer)
 
       yield `${keySafe}: ${prop.valueType === 'AVMBytes' ? 'BinaryState' : getEquivalentType(prop.valueType, 'output', { app, sanitizer })}`
     }
@@ -314,7 +316,7 @@ function* keysAndMaps(
       if (prop.desc) {
         yield* jsDoc(prop.desc)
       }
-      const keySafe = sanitizer.makeSafePropertyIdentifier(name)
+      const keySafe = renderPropertyIdentifier(stateNames.maps[name], sanitizer)
 
       yield `${keySafe}: Map<${getEquivalentType(prop.keyType, 'input', { app, sanitizer })}, ${getEquivalentType(prop.valueType, 'output', { app, sanitizer })}>`
     }
