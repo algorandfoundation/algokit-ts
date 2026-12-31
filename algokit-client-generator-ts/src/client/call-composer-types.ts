@@ -93,7 +93,7 @@ function* callComposerTypeNoops(ctx: GeneratorContext): DocumentParts {
   for (const method of app.methods) {
     const methodSig = new ABIMethod(method).getSignature()
     const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(methodSig)
-    const methodName = getMethodNames(ctx, methodSig).propertyName
+    const methodName = getMethodNames(ctx, methodSig).declarationName
     // Skip methods which don't support a no_op call config
     if (!callConfig.callMethods.includes(methodSig)) continue
 
@@ -146,7 +146,7 @@ function* callComposerOperationMethodType(
           returns: `The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions`,
         })
         const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(methodSig)
-        yield `${getMethodNames(ctx, methodSig).propertyName}(params${
+        yield `${getMethodNames(ctx, methodSig).declarationName}(params${
           onComplete?.isOptional !== false ? '?' : ''
         }: CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]>${includeCompilation ? ' & AppClientCompilationParams' : ''}${
           onComplete?.type ? ` & ${onComplete.type}` : ''

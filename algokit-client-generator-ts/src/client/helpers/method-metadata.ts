@@ -22,7 +22,7 @@ export type MethodArgMetadata = Expand<
 
 export type MethodNames = {
   /** Method name rendered for a declaration */
-  propertyName: string
+  declarationName: string
   /** Dot or bracket accessor for the declared member */
   accessor: string
 }
@@ -34,7 +34,7 @@ export const getMethodNames = (
 ): MethodNames => {
   const safeName = ctx.methodSignatureToSafeMethodName[methodSignature]
   return {
-    propertyName: renderMethodIdentifier(safeName),
+    declarationName: renderMethodIdentifier(safeName),
     accessor: ctx.sanitizer.getSafeMemberAccessor(safeName),
   }
 }

@@ -34,56 +34,56 @@ function* opMethods(ctx: GeneratorContext, asObject: boolean): DocumentParts {
   const { app, callConfig } = ctx
 
   if (ctx.mode === 'full') {
-    yield* operationMethod(
-      ctx,
-      `Constructs create ABI call params for the ${app.name} smart contract`,
-      callConfig.createMethods,
-      'create',
-      true,
+    yield* operationMethod(ctx, {
+      description: `Constructs create ABI call params for the ${app.name} smart contract`,
+      methods: callConfig.createMethods,
+      verb: 'create',
+      includeCompilation: true,
       asObject,
-    )
-    yield* operationMethod(
-      ctx,
-      `Constructs update ABI call params for the ${app.name} smart contract`,
-      callConfig.updateMethods,
-      'update',
-      true,
+    })
+    yield* operationMethod(ctx, {
+      description: `Constructs update ABI call params for the ${app.name} smart contract`,
+      methods: callConfig.updateMethods,
+      verb: 'update',
+      includeCompilation: true,
       asObject,
-    )
-    yield* operationMethod(
-      ctx,
-      `Constructs delete ABI call params for the ${app.name} smart contract`,
-      callConfig.deleteMethods,
-      'delete',
-      undefined,
+    })
+    yield* operationMethod(ctx, {
+      description: `Constructs delete ABI call params for the ${app.name} smart contract`,
+      methods: callConfig.deleteMethods,
+      verb: 'delete',
       asObject,
-    )
+    })
   }
-  yield* operationMethod(
-    ctx,
-    `Constructs opt-in ABI call params for the ${app.name} smart contract`,
-    callConfig.optInMethods,
-    'optIn',
-    undefined,
+  yield* operationMethod(ctx, {
+    description: `Constructs opt-in ABI call params for the ${app.name} smart contract`,
+    methods: callConfig.optInMethods,
+    verb: 'optIn',
     asObject,
-  )
-  yield* operationMethod(
-    ctx,
-    `Constructs close out ABI call params for the ${app.name} smart contract`,
-    callConfig.closeOutMethods,
-    'closeOut',
-    undefined,
+  })
+  yield* operationMethod(ctx, {
+    description: `Constructs close out ABI call params for the ${app.name} smart contract`,
+    methods: callConfig.closeOutMethods,
+    verb: 'closeOut',
     asObject,
-  )
+  })
 }
 
 function* operationMethod(
   ctx: GeneratorContext,
-  description: string,
-  methods: MethodList,
-  verb: 'create' | 'update' | 'optIn' | 'closeOut' | 'delete',
-  includeCompilation: boolean | undefined,
-  asObject: boolean,
+  {
+    description,
+    methods,
+    verb,
+    includeCompilation = false,
+    asObject,
+  }: {
+    description: string
+    methods: MethodList
+    verb: 'create' | 'update' | 'optIn' | 'closeOut' | 'delete'
+    includeCompilation?: boolean
+    asObject: boolean
+  },
 ): DocumentParts {
   const { app, methodSignatureToUniqueName, sanitizer, name } = ctx
   if (methods.length > 0 && methods.some((m) => m !== BARE_CALL)) {
@@ -130,9 +130,9 @@ function* operationMethod(
           returns: 'An `AppClientMethodCallParams` object for the call',
         })
         yield* factoryMethod({
-          kind: 'nested',
+          staticMethod: false,
           sanitizer,
-          name: getMethodNames(ctx, methodSig).propertyName,
+          name: getMethodNames(ctx, methodSig).declarationName,
           signature: methodSig,
           args: method.args,
           additionalParamTypes: `${includeCompilation ? ' & AppClientCompilationParams' : ''}${
@@ -168,9 +168,9 @@ function* callFactoryMethod(ctx: GeneratorContext, method: Method, asObject: boo
     returns: 'An `AppClientMethodCallParams` object for the call',
   })
   yield* factoryMethod({
-    kind: asObject ? 'object' : 'static',
+    staticMethod: !asObject,
     sanitizer,
-    name: getMethodNames(ctx, methodSignature).propertyName,
+    name: getMethodNames(ctx, methodSignature).declarationName,
     signature: methodSignature,
     args: method.args,
     additionalParamTypes: ' & CallOnComplete',
@@ -178,10 +178,8 @@ function* callFactoryMethod(ctx: GeneratorContext, method: Method, asObject: boo
   })
 }
 
-type FactoryMethodKind = 'nested' | 'static' | 'object'
-
 function* factoryMethod(m: {
-  kind: FactoryMethodKind
+  staticMethod: boolean
   name?: string
   signature: string
   args: Array<{ name?: string }>
@@ -189,10 +187,10 @@ function* factoryMethod(m: {
   sanitizer: Sanitizer
   contractName: string
 }) {
-  const { kind, name, signature, args, additionalParamTypes, sanitizer, contractName } = m
+  const { staticMethod, name, signature, args, additionalParamTypes, sanitizer, contractName } = m
   const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(signature)
   const argPropertyNames = getMethodArgPropertyNames(args, sanitizer)
-  yield `${kind === 'static' ? 'static ' : ''}${name}(params: CallParams<${contractName}Args['obj'][${methodSigSafe}] | ${contractName}Args['tuple'][${methodSigSafe}]>${additionalParamTypes}): AppClientMethodCallParams${additionalParamTypes} {`
+  yield `${staticMethod ? 'static ' : ''}${name}(params: CallParams<${contractName}Args['obj'][${methodSigSafe}] | ${contractName}Args['tuple'][${methodSigSafe}]>${additionalParamTypes}): AppClientMethodCallParams${additionalParamTypes} {`
   yield IncIndent
   yield `return {`
   yield IncIndent
@@ -204,5 +202,5 @@ function* factoryMethod(m: {
   yield DecIndent
   yield '}'
   yield DecIndent
-  yield `}${kind === 'static' ? '' : ','}`
+  yield `}${staticMethod ? '' : ','}`
 }

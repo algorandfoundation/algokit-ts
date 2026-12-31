@@ -379,6 +379,25 @@ describe('Unicode identifiers', () => {
     expect(() => generateClient(spec, { preserveNames: true, mode: 'full' })).toThrow(error)
   })
 
+  test.each([false, true])('overloaded methods without usable characters are rejected with preserveNames %s', (preserveNames) => {
+    const spec = {
+      arcs: [],
+      name: 'OverloadedInvalidMethod',
+      structs: {},
+      methods: [
+        { name: '!!!', args: [{ name: 'a', type: 'uint64' }], returns: { type: 'void' }, actions: { create: [], call: ['NoOp'] } },
+        { name: '!!!', args: [{ name: 'b', type: 'string' }], returns: { type: 'void' }, actions: { create: [], call: ['NoOp'] } },
+      ],
+      state: {
+        schema: { global: { ints: 0, bytes: 0 }, local: { ints: 0, bytes: 0 } },
+        keys: { global: {}, local: {}, box: {} },
+        maps: { global: {}, local: {}, box: {} },
+      },
+      bareActions: { create: [], call: [] },
+    } as unknown as Arc56Contract
+    expect(() => generateClient(spec, { preserveNames, mode: 'full' })).toThrow('has no characters that can be used in an identifier')
+  })
+
   test('contract names without usable characters leave the generated names unprefixed', () => {
     const spec = structuredClone(unicodeSpec)
     spec.name = '!!!'

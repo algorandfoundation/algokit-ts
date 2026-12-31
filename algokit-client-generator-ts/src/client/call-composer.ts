@@ -82,7 +82,7 @@ function* callComposerNoops(ctx: GeneratorContext): DocumentParts {
   }
 
   for (const methodSignature of callConfig.callMethods.filter((m) => m !== BARE_CALL).map((m) => m as string)) {
-    const { propertyName: methodName, accessor: methodNameAccessor } = getMethodNames(ctx, methodSignature)
+    const { declarationName: methodName, accessor: methodNameAccessor } = getMethodNames(ctx, methodSignature)
     const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(methodSignature)
     // Skip methods which don't support a no_op call config
     if (!callConfig.callMethods.includes(methodSignature)) continue
@@ -130,7 +130,7 @@ function* callComposerOperationMethods(
         yield DecIndent
         yield '},'
       } else {
-        const { propertyName: methodName, accessor: methodNameAccessor } = getMethodNames(ctx, methodSig)
+        const { declarationName: methodName, accessor: methodNameAccessor } = getMethodNames(ctx, methodSig)
         const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(methodSig)
         yield `${methodName}: (params: CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]>${includeCompilation ? ' & AppClientCompilationParams' : ''}) => {`
         yield IncIndent

@@ -252,7 +252,7 @@ function* abiMethodCall({
     },
     returns: `The ${verb} ${type === 'params' ? 'params' : type === 'createTransaction' ? 'transaction' : 'result'}${method?.returns?.desc ? `: ${method.returns.desc}` : ''}`,
   })
-  const { propertyName: methodName, accessor: methodNameAccessor } = getMethodNames(generator, methodSig)
+  const { declarationName: methodName, accessor: methodNameAccessor } = getMethodNames(generator, methodSig)
   const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(methodSig)
   yield `${!readonly ? `${methodName}: ` : ''}${type === 'send' ? 'async ' : ''}${readonly ? `${methodName}` : ''}(params: CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]>${
     includeCompilation ? ' &' + ' AppClientCompilationParams' : ''
