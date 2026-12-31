@@ -5,13 +5,18 @@ import { GeneratorContext } from '../generator-context'
 import { getEquivalentType } from './get-equivalent-type'
 import { getUniquePropertyNames, getUniqueVariableNames, renderPropertyIdentifier, Sanitizer } from '../../util/sanitization'
 
-export type MethodArgMetadata = Expand<
+type MethodArgBase = Expand<
   Omit<Method['args'][number], 'name'> & {
     name: string
-    propertyName: string
-    tupleName: string
     isOptional: boolean
     tsType: string
+  }
+>
+
+export type MethodArgMetadata = Expand<
+  MethodArgBase & {
+    propertyName: string
+    tupleName: string
   }
 >
 
@@ -46,7 +51,7 @@ export function getMethodMetadata(method: Method, ctx: GeneratorContext) {
   const uniqueName = ctx.methodSignatureToUniqueName[methodSig]
 
   let hasAppCallArgToTheRight = false
-  const args = new Array<Expand<Omit<Method['args'][number], 'name'> & { name: string; isOptional: boolean; tsType: string }>>()
+  const args = new Array<MethodArgBase>()
   const methodArgs = method.args ?? []
 
   for (let i = methodArgs.length - 1; i >= 0; i--) {

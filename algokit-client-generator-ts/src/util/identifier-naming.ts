@@ -177,7 +177,7 @@ const toCasedIdentifier = (value: string, casing: Casing, options?: { allowEmpty
   if (replaced === '') return ''
   const prefix = getLeadingUnderscorePrefix(normalized, replaced)
   const result = (casing === 'camel' ? camelCaseIdentifier : pascalCaseIdentifier)(replaced, prefix)
-  return ensureIdentifierStart(result === '' ? '_' : result)
+  return ensureIdentifierStart(normalizeIdentifier(result === '' ? '_' : result))
 }
 
 /** Converts a value to a camelCase TypeScript identifier; reserved words are valid property and method names, so they are not suffixed */

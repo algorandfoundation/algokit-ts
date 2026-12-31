@@ -45,12 +45,9 @@ export interface Sanitizer {
   makeSafeStringTypeLiteral(value: string): string
   /** Returns an accessor for the property with exactly the given name */
   getSafeMemberAccessor(value: string): string
-  /** True if value can be emitted unquoted as a property name or dot accessor (reserved words are valid property names) */
-  isValidIdentifier(value: string): boolean
 }
 
-const sharedSanitizer: Pick<Sanitizer, 'isValidIdentifier' | 'makeSafeStringTypeLiteral' | 'getSafeMemberAccessor'> = {
-  isValidIdentifier,
+const sharedSanitizer: Pick<Sanitizer, 'makeSafeStringTypeLiteral' | 'getSafeMemberAccessor'> = {
   makeSafeStringTypeLiteral: toSingleQuotedLiteral,
   getSafeMemberAccessor: (value: string) => (isValidIdentifier(value) ? `.${value}` : `[${toSingleQuotedLiteral(value)}]`),
 }

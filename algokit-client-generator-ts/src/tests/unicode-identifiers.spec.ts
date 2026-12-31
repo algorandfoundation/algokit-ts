@@ -2,8 +2,13 @@ import ts from 'typescript'
 import { describe, expect, test } from 'vitest'
 import { Arc56Contract } from '@algorandfoundation/algokit-utils/types/app-arc56'
 import { getStateNames } from '../client/helpers/state-names'
-import { isSafeVariableIdentifier, toPreservedVariableIdentifier } from '../util/identifier-naming'
-import { getSanitizer, renderPropertyIdentifier } from '../util/sanitization'
+import {
+  isSafeVariableIdentifier,
+  isValidIdentifier,
+  toCamelCaseIdentifier,
+  toPreservedVariableIdentifier,
+} from '../util/identifier-naming'
+import { getSanitizer, getUniqueTypeNames, renderPropertyIdentifier } from '../util/sanitization'
 import { generateClient, optionCombinations, transpileClient } from './generation-helpers'
 
 const unicodeSpec = {
@@ -141,6 +146,36 @@ describe('Unicode identifiers', () => {
     expect(sanitizer.makeSafePropertyIdentifier('café_arg')).toBe('caféArg')
     expect(sanitizer.makeSafePropertyIdentifier('किताब')).toBe('किताब')
     expect(sanitizer.makeSafePropertyIdentifier('ПриветМир')).toBe('приветМир')
+    for (const value of ['café_struct', 'café_arg', 'किताब', 'ПриветМир']) {
+      expect(isValidIdentifier(sanitizer.makeSafePropertyIdentifier(value))).toBe(true)
+      expect(isValidIdentifier(sanitizer.makeSafeTypeIdentifier(value))).toBe(true)
+    }
+  })
+
+  test('casing re-normalizes combining marks exposed by separator removal', () => {
+    const camel = toCamelCaseIdentifier('a_\u0300')
+    expect(camel).toBe('\u00e0')
+    expect(isValidIdentifier(camel)).toBe(true)
+    expect(renderPropertyIdentifier(camel)).toBe('\u00e0')
+
+    const sanitizer = getSanitizer({ mode: 'full', preserveNames: false })
+    const pascal = sanitizer.makeSafeTypeIdentifier('a_\u0300')
+    expect(pascal).toBe('\u00c0')
+    expect(isValidIdentifier(pascal)).toBe(true)
+  })
+
+  test('casing normalizes decomposed case mappings and disambiguates NFKC-equivalent names', () => {
+    const sanitizer = getSanitizer({ mode: 'full', preserveNames: false })
+    const typeName = sanitizer.makeSafeTypeIdentifier('\u0390')
+    expect(typeName).toBe('\u03aa\u0301')
+    expect(typeName.normalize('NFKC')).toBe(typeName)
+    expect(isValidIdentifier(typeName)).toBe(true)
+    expect(sanitizer.makeSafeTypeIdentifier('\u03aa\u0301')).toBe(typeName)
+
+    const unique = getUniqueTypeNames(['\u0390', '\u03aa\u0301'], sanitizer)
+    expect(new Set(unique).size).toBe(2)
+    expect(unique).toEqual([`${typeName}1`, typeName])
+    for (const name of unique) expect(isValidIdentifier(name)).toBe(true)
   })
 
   test('camel/pascal casing keeps the previous behavior for ASCII names with digits', () => {
