@@ -3,6 +3,7 @@ import ts from 'typescript'
 import { describe, expect, test } from 'vitest'
 import { Arc56Contract, Method } from '@algorandfoundation/algokit-utils/types/app-arc56'
 import { validateApplicationJson } from '../schema/load'
+import { toLiteral } from '../util/source-escaping'
 import { generateClient, optionCombinations, transpileClient } from './generation-helpers'
 
 const payloads = [
@@ -39,6 +40,37 @@ const payloads = [
 ]
 
 const BIDI_CONTROLS = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/
+
+test('toLiteral emits __proto__ object keys as computed properties', () => {
+  const value = JSON.parse('{"__proto__":{"x":1},"nested":{"__proto__":[1,2]}}') as { nested: object }
+  const literal = toLiteral(value)
+  expect(literal).toContain("['__proto__']:")
+  const evaluated = new Function(`return (${literal})`)() as { nested: object }
+  expect(Object.getPrototypeOf(evaluated)).toBe(Object.prototype)
+  expect(Object.getOwnPropertyDescriptor(evaluated, '__proto__')?.value).toEqual({ x: 1 })
+  expect(Object.getPrototypeOf(evaluated.nested)).toBe(Object.prototype)
+  expect(Object.getOwnPropertyDescriptor(evaluated.nested, '__proto__')?.value).toEqual([1, 2])
+})
+
+test('toLiteral emits keys containing __proto__ without corrupting string literals or allowing injection', () => {
+  const dangerousKey = 'a"__proto__'
+  const payload = ':1}; sandbox.pwned = true; //'
+  const value = {
+    [dangerousKey]: payload,
+    'benign__proto__': 3,
+    nested: { ['"__proto__']: payload },
+  }
+  const literal = toLiteral(value)
+  expect(literal).toContain('"a\\"__proto__"')
+
+  const sandbox = { pwned: false }
+  const evaluated = new Function('sandbox', `return (${literal})`)(sandbox) as Record<string, unknown>
+  expect(sandbox.pwned).toBe(false)
+  expect(evaluated[dangerousKey]).toBe(payload)
+  expect(evaluated['benign__proto__']).toBe(3)
+  expect((evaluated.nested as Record<string, unknown>)['"__proto__']).toBe(payload)
+  expect(Object.getPrototypeOf(evaluated)).toBe(Object.prototype)
+})
 
 function hasLoneSurrogate(value: string) {
   for (let i = 0; i < value.length; i++) {
@@ -353,6 +385,11 @@ describe.each([
     const { exports: generated, AppClient } = load(parsed.outputText)
     const find = (suffix: string) => Object.entries(generated).find(([name]) => name.endsWith(suffix))![1]
     const Client = find('Client')
+
+    const appSpecStateKeys = (generated.APP_SPEC as { state: { keys: { global: Record<string, unknown> } } }).state.keys.global
+    expect(Object.getPrototypeOf(appSpecStateKeys)).toBe(Object.prototype)
+    expect(Object.keys(appSpecStateKeys)).toContain(protoName)
+    expect(Object.getOwnPropertyDescriptor(appSpecStateKeys, protoName)?.value).toEqual(spec.state.keys.global[protoName])
 
     const storage = {
       getAll: async () => ({ [protoName]: 1n }),

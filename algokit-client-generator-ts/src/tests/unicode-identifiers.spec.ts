@@ -1,6 +1,9 @@
+import ts from 'typescript'
 import { describe, expect, test } from 'vitest'
 import { Arc56Contract } from '@algorandfoundation/algokit-utils/types/app-arc56'
-import { getSanitizer, isSafeIdentifier, toSafeIdentifier } from '../util/sanitization'
+import { getStateNames } from '../client/helpers/state-names'
+import { isSafeIdentifier, toPreservedVariableIdentifier } from '../util/identifier-naming'
+import { getSanitizer, renderPropertyIdentifier } from '../util/sanitization'
 import { generateClient, optionCombinations, transpileClient } from './generation-helpers'
 
 const unicodeSpec = {
@@ -36,6 +39,76 @@ const unicodeSpec = {
   bareActions: { create: ['NoOp'], call: [] },
 } as unknown as Arc56Contract
 
+const canonicalEquivalentNamesSpec = {
+  arcs: [],
+  name: 'CanonicalNames',
+  structs: {
+    'caf\u00e9': [{ name: 'value', type: 'uint64' }],
+    'cafe\u0301': [{ name: 'value', type: 'string' }],
+  },
+  methods: [
+    {
+      name: 'getCaf\u00e9',
+      args: [
+        { name: 'a\u0301rg', type: 'uint64' },
+        { name: '\u00e1rg', type: 'string' },
+      ],
+      returns: { type: 'void' },
+      actions: { create: [], call: ['NoOp'] },
+    },
+    {
+      name: 'getCafe\u0301',
+      args: [],
+      returns: { type: 'void' },
+      actions: { create: [], call: ['NoOp'] },
+    },
+  ],
+  state: {
+    schema: { global: { ints: 0, bytes: 0 }, local: { ints: 0, bytes: 0 } },
+    keys: { global: {}, local: {}, box: {} },
+    maps: { global: {}, local: {}, box: {} },
+  },
+  bareActions: { create: [], call: [] },
+} as unknown as Arc56Contract
+
+function getDuplicateDeclarationNames(code: string) {
+  const sourceFile = ts.createSourceFile('client.ts', code, ts.ScriptTarget.Latest)
+  const duplicates: string[] = []
+  const check = (context: string, names: Array<string | undefined>) => {
+    const seen = new Set<string>()
+    for (const name of names) {
+      if (!name) continue
+      if (seen.has(name)) duplicates.push(`${context}: ${name}`)
+      seen.add(name)
+    }
+  }
+  check(
+    'top-level',
+    sourceFile.statements
+      .filter(
+        (statement) => ts.isTypeAliasDeclaration(statement) || ts.isFunctionDeclaration(statement) || ts.isClassDeclaration(statement),
+      )
+      .map((statement) => statement.name?.text),
+  )
+  const visit = (node: ts.Node) => {
+    if (ts.isClassDeclaration(node)) {
+      check(
+        `class ${node.name?.text}`,
+        node.members.map((member) => ('name' in member && member.name ? member.name.getText(sourceFile) : undefined)),
+      )
+    }
+    if (ts.isTypeLiteralNode(node)) {
+      check(
+        'type literal',
+        node.members.filter((member) => ts.isPropertySignature(member)).map((member) => member.name.getText(sourceFile)),
+      )
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(sourceFile)
+  return duplicates
+}
+
 describe('Unicode identifiers', () => {
   test.each([
     ['valid_name', 'valid_name'],
@@ -52,22 +125,51 @@ describe('Unicode identifiers', () => {
     ['\u00b2', '_2'],
     ['变量', '变量'],
     ['___', '___'],
-  ])('toSafeIdentifier(%j) is %j', (value, expected) => {
-    const result = toSafeIdentifier(value)
+  ])('toPreservedVariableIdentifier(%j) is %j', (value, expected) => {
+    const result = toPreservedVariableIdentifier(value)
     expect(result).toBe(expected)
     expect(isSafeIdentifier(result)).toBe(true)
   })
 
-  test.each(['', '!!!', ' ', '\u{1f600}'])('toSafeIdentifier rejects %j', (value) => {
-    expect(() => toSafeIdentifier(value)).toThrow('has no characters that can be used in an identifier')
+  test.each(['', '!!!', ' ', '\u{1f600}'])('toPreservedVariableIdentifier rejects %j', (value) => {
+    expect(() => toPreservedVariableIdentifier(value)).toThrow('has no characters that can be used in an identifier')
   })
 
   test('camel/pascal casing supports Unicode case and combining marks', () => {
-    const sanitiser = getSanitizer({ mode: 'full', preserveNames: false })
-    expect(sanitiser.makeSafeTypeIdentifier('café_struct')).toBe('CaféStruct')
-    expect(sanitiser.makeSafePropertyIdentifier('café_arg')).toBe('caféArg')
-    expect(sanitiser.makeSafePropertyIdentifier('किताब')).toBe('किताब')
-    expect(sanitiser.makeSafePropertyIdentifier('ПриветМир')).toBe('приветМир')
+    const sanitizer = getSanitizer({ mode: 'full', preserveNames: false })
+    expect(sanitizer.makeSafeTypeIdentifier('café_struct')).toBe('CaféStruct')
+    expect(sanitizer.makeSafePropertyIdentifier('café_arg')).toBe('caféArg')
+    expect(sanitizer.makeSafePropertyIdentifier('किताब')).toBe('किताब')
+    expect(sanitizer.makeSafePropertyIdentifier('ПриветМир')).toBe('приветМир')
+  })
+
+  test('camel/pascal casing keeps the previous behavior for ASCII names with digits', () => {
+    const sanitizer = getSanitizer({ mode: 'full', preserveNames: false })
+    expect(sanitizer.makeSafePropertyIdentifier('Foo2')).toBe('foo2')
+    expect(sanitizer.makeSafeTypeIdentifier('Foo2')).toBe('Foo2')
+    expect(sanitizer.makeSafePropertyIdentifier('Uint64')).toBe('uint64')
+    expect(sanitizer.makeSafeTypeIdentifier('Uint64')).toBe('Uint64')
+    expect(sanitizer.makeSafePropertyIdentifier('foo_2')).toBe('foo_2')
+    expect(sanitizer.makeSafeTypeIdentifier('foo_2')).toBe('Foo_2')
+    expect(sanitizer.makeSafePropertyIdentifier('A1B2')).toBe('a1B2')
+    expect(sanitizer.makeSafeTypeIdentifier('A1B2')).toBe('A1B2')
+  })
+
+  test('preserveNames keeps exact names, rendered separately from their accessors', () => {
+    const sanitizer = getSanitizer({ mode: 'full', preserveNames: true })
+    const propertyName = sanitizer.makeSafePropertyIdentifier('foo bar')
+    expect(propertyName).toBe('foo bar')
+    expect(renderPropertyIdentifier(propertyName)).toBe('"foo bar"')
+    expect(sanitizer.getSafeMemberAccessor(propertyName)).toBe("['foo bar']")
+    expect(renderPropertyIdentifier('__proto__')).toBe("['__proto__']")
+    expect(sanitizer.getSafeMemberAccessor('__proto__')).toBe('.__proto__')
+  })
+
+  test('state key and map names remain unique when the map suffix collides', () => {
+    const sanitizer = getSanitizer({ mode: 'full', preserveNames: false })
+    const names = getStateNames(sanitizer, { foo: {}, fooMap: {} }, { foo: {} })
+    expect(Object.values(names.keys)).toEqual(['foo', 'fooMap'])
+    expect(Object.values(names.maps)).toEqual(['fooMap1'])
   })
 
   test('names without usable characters are rejected', () => {
@@ -99,9 +201,18 @@ describe('Unicode identifiers', () => {
     expect(code).toContain('变量:')
     expect(code).toContain('caféArg:')
     if (options.preserveNames) {
-      expect(code).toContain("'cafe\u0301':")
+      expect(code).toContain('"cafe\u0301":')
     } else {
       expect(code).toContain('café1:')
     }
   })
+
+  test.each(optionCombinations)(
+    'canonical-equivalent struct, method and argument names stay distinct with $mode/$preserveNames',
+    (options) => {
+      const code = generateClient(canonicalEquivalentNamesSpec, options)
+      expect(transpileClient(code).syntaxErrors).toEqual([])
+      expect(getDuplicateDeclarationNames(code)).toEqual([])
+    },
+  )
 })

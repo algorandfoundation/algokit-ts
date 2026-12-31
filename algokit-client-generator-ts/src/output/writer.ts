@@ -1,4 +1,4 @@
-import { escapeBidiControls, escapeUnpairedSurrogates } from '../util/sanitization'
+import { escapeBidiControls, escapeUnpairedSurrogates } from '../util/source-escaping'
 
 export const IncIndent = Symbol('Increase Indent')
 export const DecIndent = Symbol('Decrease Indent')
@@ -95,7 +95,8 @@ function* jsDocLines(text: string | string[]) {
       .split(/\r\n|[\n\r\u2028\u2029]/),
   )
   for (const line of lines) {
-    yield ` * ${line}`
+    const content = line.trimEnd()
+    yield content ? ` * ${content}` : ' *'
   }
 }
 

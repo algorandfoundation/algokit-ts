@@ -4,6 +4,7 @@ import { GeneratorContext } from './generator-context'
 import { BARE_CALL, MethodList } from './helpers/get-call-config-summary'
 import { getCreateOnCompleteOptions } from './deploy-types'
 import { ABIMethod } from 'algosdk'
+import { getMethodNames } from './helpers/method-metadata'
 
 export function* callComposerType(ctx: GeneratorContext): DocumentParts {
   const { name, callConfig, app } = ctx
@@ -87,11 +88,12 @@ function* callComposerTypeClearState({ app, name }: GeneratorContext): DocumentP
   yield NewLine
 }
 
-function* callComposerTypeNoops({ app, name, callConfig, methodSignatureToUniqueName, sanitizer }: GeneratorContext): DocumentParts {
+function* callComposerTypeNoops(ctx: GeneratorContext): DocumentParts {
+  const { app, name, callConfig, sanitizer } = ctx
   for (const method of app.methods) {
     const methodSig = new ABIMethod(method).getSignature()
     const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(methodSig)
-    const methodName = sanitizer.makeSafeMethodIdentifier(methodSignatureToUniqueName[methodSig])
+    const methodName = getMethodNames(ctx, methodSig).propertyName
     // Skip methods which don't support a no_op call config
     if (!callConfig.callMethods.includes(methodSig)) continue
 
@@ -110,12 +112,13 @@ function* callComposerTypeNoops({ app, name, callConfig, methodSignatureToUnique
 }
 
 function* callComposerOperationMethodType(
-  { app, methodSignatureToUniqueName, name, sanitizer }: GeneratorContext,
+  ctx: GeneratorContext,
   description: string,
   methods: MethodList,
   verb: 'create' | 'update' | 'optIn' | 'closeOut' | 'delete',
   includeCompilation?: boolean,
 ): DocumentParts {
+  const { app, name, sanitizer } = ctx
   if (methods.length) {
     yield* jsDoc(`Gets available ${verb} methods`)
     yield `readonly ${verb}: {`
@@ -134,7 +137,6 @@ function* callComposerOperationMethodType(
           includeCompilation ? '& AppClientCompilationParams' : ''
         }): ${name}Composer<[...TReturns, undefined]>`
       } else {
-        const uniqueName = methodSignatureToUniqueName[methodSig]
         yield* jsDoc({
           description: `${description} using the ${methodSig} ABI method.`,
           params: {
@@ -144,7 +146,7 @@ function* callComposerOperationMethodType(
           returns: `The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions`,
         })
         const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(methodSig)
-        yield `${sanitizer.makeSafeMethodIdentifier(uniqueName)}(params${
+        yield `${getMethodNames(ctx, methodSig).propertyName}(params${
           onComplete?.isOptional !== false ? '?' : ''
         }: CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]>${includeCompilation ? ' & AppClientCompilationParams' : ''}${
           onComplete?.type ? ` & ${onComplete.type}` : ''

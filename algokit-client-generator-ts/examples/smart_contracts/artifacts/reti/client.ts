@@ -1264,8 +1264,8 @@ export abstract class ValidatorRegistryParamsFactory {
    *
    * Adds a new pool to a validator's pool set, returning the 'key' to reference the pool in the future for staking, etc.
    * The caller must pay the cost of the validators MBR increase as well as the MBR that will be needed for the pool itself.
-   * 
-   * 
+   *
+   *
    * [ ONLY OWNER OR MANAGER CAN call ]
    *
    * @param params Parameters for the call
@@ -1303,8 +1303,8 @@ export abstract class ValidatorRegistryParamsFactory {
    * It would be 60/40% in the poolPctOfWhole values.  The token reward payouts then use these values instead of
    * their 'current' stake which changes as part of the payouts themselves (and people could be changing stake
    * during the epoch updates across pools)
-   * 
-   * 
+   *
+   *
    * Multiple pools will call us via pool 1 (pool2-pool1-validator, etc.) so don't assert on pool1 calling multiple
    * times in same epoch.  Just return.
    *
@@ -1693,7 +1693,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getMbrAmounts()(uint64,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Returns the MBR amounts needed for various actions:
@@ -1713,7 +1713,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Returns the protocol constraints so that UIs can limit what users specify for validator configuration parameters.
@@ -1727,7 +1727,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getNumValidators()uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Returns the current number of validators
@@ -1741,7 +1741,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1753,7 +1753,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getValidatorState(uint64)(uint16,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1765,7 +1765,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getValidatorOwnerAndManager(uint64)(address,address)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1777,7 +1777,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getPools(uint64)(uint64,uint16,uint64)[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Return list of all pools for this validator.
@@ -1791,7 +1791,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getPoolAppId(uint64,uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * getPoolAppId is useful for callers to determine app to call for removing stake if they don't have staking or
@@ -1807,7 +1807,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1819,7 +1819,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getCurMaxStakePerPool(uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Calculate the maximum stake per pool for a given validator.
@@ -1835,7 +1835,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `doesStakerNeedToPayMBR(address)bool` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Helper callers can call w/ simulate to determine if 'AddStaker' MBR should be included w/ staking amount
@@ -1849,7 +1849,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Retrieves the staked pools for an account.
@@ -1863,7 +1863,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getTokenPayoutRatio(uint64)(uint64[24],uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Retrieves the token payout ratio for a given validator - returning the pool ratios of whole so that token
@@ -1878,7 +1878,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getNodePoolAssignments(uint64)((uint64[3])[8])` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1890,7 +1890,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getNFDRegistryID()uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1983,8 +1983,8 @@ export class ValidatorRegistryClient {
      *
      * Adds a new pool to a validator's pool set, returning the 'key' to reference the pool in the future for staking, etc.
      * The caller must pay the cost of the validators MBR increase as well as the MBR that will be needed for the pool itself.
-     * 
-     * 
+     *
+     *
      * [ ONLY OWNER OR MANAGER CAN call ]
      *
      * @param params The params for the smart contract call
@@ -2016,8 +2016,8 @@ export class ValidatorRegistryClient {
      * It would be 60/40% in the poolPctOfWhole values.  The token reward payouts then use these values instead of
      * their 'current' stake which changes as part of the payouts themselves (and people could be changing stake
      * during the epoch updates across pools)
-     * 
-     * 
+     *
+     *
      * Multiple pools will call us via pool 1 (pool2-pool1-validator, etc.) so don't assert on pool1 calling multiple
      * times in same epoch.  Just return.
      *
@@ -2059,7 +2059,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Finds the pool for a staker based on the provided validator id, staker address, and amount to stake.
@@ -2166,7 +2166,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getMbrAmounts()(uint64,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Returns the MBR amounts needed for various actions:
@@ -2186,7 +2186,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Returns the protocol constraints so that UIs can limit what users specify for validator configuration parameters.
@@ -2200,7 +2200,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getNumValidators()uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Returns the current number of validators
@@ -2214,7 +2214,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2226,7 +2226,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getValidatorState(uint64)(uint16,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2238,7 +2238,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getValidatorOwnerAndManager(uint64)(address,address)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2250,7 +2250,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getPools(uint64)(uint64,uint16,uint64)[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Return list of all pools for this validator.
@@ -2264,7 +2264,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getPoolAppId(uint64,uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * getPoolAppId is useful for callers to determine app to call for removing stake if they don't have staking or
@@ -2280,7 +2280,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2292,7 +2292,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getCurMaxStakePerPool(uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Calculate the maximum stake per pool for a given validator.
@@ -2308,7 +2308,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `doesStakerNeedToPayMBR(address)bool` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Helper callers can call w/ simulate to determine if 'AddStaker' MBR should be included w/ staking amount
@@ -2322,7 +2322,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Retrieves the staked pools for an account.
@@ -2336,7 +2336,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getTokenPayoutRatio(uint64)(uint64[24],uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Retrieves the token payout ratio for a given validator - returning the pool ratios of whole so that token
@@ -2351,7 +2351,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getNodePoolAssignments(uint64)((uint64[3])[8])` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2363,7 +2363,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getNFDRegistryID()uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2456,8 +2456,8 @@ export class ValidatorRegistryClient {
      *
      * Adds a new pool to a validator's pool set, returning the 'key' to reference the pool in the future for staking, etc.
      * The caller must pay the cost of the validators MBR increase as well as the MBR that will be needed for the pool itself.
-     * 
-     * 
+     *
+     *
      * [ ONLY OWNER OR MANAGER CAN call ]
      *
      * @param params The params for the smart contract call
@@ -2489,8 +2489,8 @@ export class ValidatorRegistryClient {
      * It would be 60/40% in the poolPctOfWhole values.  The token reward payouts then use these values instead of
      * their 'current' stake which changes as part of the payouts themselves (and people could be changing stake
      * during the epoch updates across pools)
-     * 
-     * 
+     *
+     *
      * Multiple pools will call us via pool 1 (pool2-pool1-validator, etc.) so don't assert on pool1 calling multiple
      * times in same epoch.  Just return.
      *
@@ -2532,7 +2532,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Finds the pool for a staker based on the provided validator id, staker address, and amount to stake.
@@ -2643,7 +2643,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getMbrAmounts()(uint64,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Returns the MBR amounts needed for various actions:
@@ -2664,7 +2664,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Returns the protocol constraints so that UIs can limit what users specify for validator configuration parameters.
@@ -2679,7 +2679,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getNumValidators()uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Returns the current number of validators
@@ -2694,7 +2694,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2707,7 +2707,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getValidatorState(uint64)(uint16,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2720,7 +2720,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getValidatorOwnerAndManager(uint64)(address,address)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2733,7 +2733,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getPools(uint64)(uint64,uint16,uint64)[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Return list of all pools for this validator.
@@ -2748,7 +2748,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getPoolAppId(uint64,uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * getPoolAppId is useful for callers to determine app to call for removing stake if they don't have staking or
@@ -2765,7 +2765,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2778,7 +2778,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getCurMaxStakePerPool(uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Calculate the maximum stake per pool for a given validator.
@@ -2795,7 +2795,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `doesStakerNeedToPayMBR(address)bool` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Helper callers can call w/ simulate to determine if 'AddStaker' MBR should be included w/ staking amount
@@ -2810,7 +2810,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Retrieves the staked pools for an account.
@@ -2825,7 +2825,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getTokenPayoutRatio(uint64)(uint64[24],uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Retrieves the token payout ratio for a given validator - returning the pool ratios of whole so that token
@@ -2841,7 +2841,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getNodePoolAssignments(uint64)((uint64[3])[8])` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2854,7 +2854,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getNFDRegistryID()uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2954,8 +2954,8 @@ export class ValidatorRegistryClient {
      *
      * Adds a new pool to a validator's pool set, returning the 'key' to reference the pool in the future for staking, etc.
      * The caller must pay the cost of the validators MBR increase as well as the MBR that will be needed for the pool itself.
-     * 
-     * 
+     *
+     *
      * [ ONLY OWNER OR MANAGER CAN call ]
      *
      * @param params The params for the smart contract call
@@ -2989,8 +2989,8 @@ export class ValidatorRegistryClient {
      * It would be 60/40% in the poolPctOfWhole values.  The token reward payouts then use these values instead of
      * their 'current' stake which changes as part of the payouts themselves (and people could be changing stake
      * during the epoch updates across pools)
-     * 
-     * 
+     *
+     *
      * Multiple pools will call us via pool 1 (pool2-pool1-validator, etc.) so don't assert on pool1 calling multiple
      * times in same epoch.  Just return.
      *
@@ -3035,7 +3035,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Finds the pool for a staker based on the provided validator id, staker address, and amount to stake.
@@ -3099,7 +3099,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getMbrAmounts()(uint64,uint64,uint64,uint64)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Returns the MBR amounts needed for various actions:
@@ -3120,7 +3120,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Returns the protocol constraints so that UIs can limit what users specify for validator configuration parameters.
@@ -3135,7 +3135,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getNumValidators()uint64` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Returns the current number of validators
@@ -3150,7 +3150,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -3163,7 +3163,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getValidatorState(uint64)(uint16,uint64,uint64,uint64)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -3176,7 +3176,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getValidatorOwnerAndManager(uint64)(address,address)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -3189,7 +3189,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getPools(uint64)(uint64,uint16,uint64)[]` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Return list of all pools for this validator.
@@ -3204,7 +3204,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getPoolAppId(uint64,uint64)uint64` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * getPoolAppId is useful for callers to determine app to call for removing stake if they don't have staking or
@@ -3221,7 +3221,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -3234,7 +3234,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getCurMaxStakePerPool(uint64)uint64` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Calculate the maximum stake per pool for a given validator.
@@ -3251,7 +3251,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `doesStakerNeedToPayMBR(address)bool` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Helper callers can call w/ simulate to determine if 'AddStaker' MBR should be included w/ staking amount
@@ -3266,7 +3266,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Retrieves the staked pools for an account.
@@ -3281,7 +3281,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getTokenPayoutRatio(uint64)(uint64[24],uint64)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Retrieves the token payout ratio for a given validator - returning the pool ratios of whole so that token
@@ -3297,7 +3297,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getNodePoolAssignments(uint64)((uint64[3])[8])` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -3310,7 +3310,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getNFDRegistryID()uint64` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -3323,7 +3323,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Finds the pool for a staker based on the provided validator id, staker address, and amount to stake.
@@ -4006,8 +4006,8 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    *
    * Adds a new pool to a validator's pool set, returning the 'key' to reference the pool in the future for staking, etc.
    * The caller must pay the cost of the validators MBR increase as well as the MBR that will be needed for the pool itself.
-   * 
-   * 
+   *
+   *
    * [ ONLY OWNER OR MANAGER CAN call ]
    *
    * @param args The arguments for the contract call
@@ -4037,8 +4037,8 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
    * It would be 60/40% in the poolPctOfWhole values.  The token reward payouts then use these values instead of
    * their 'current' stake which changes as part of the payouts themselves (and people could be changing stake
    * during the epoch updates across pools)
-   * 
-   * 
+   *
+   *
    * Multiple pools will call us via pool 1 (pool2-pool1-validator, etc.) so don't assert on pool1 calling multiple
    * times in same epoch.  Just return.
    *

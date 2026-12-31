@@ -21,9 +21,9 @@ const bytesOrStringType = 'Uint8Array | string'
 export function getEquivalentType(
   abiTypeStr: string,
   ioType: 'input' | 'output',
-  ctx: { app: Arc56Contract; sanitizer: Sanitizer },
+  ctx: { app: Arc56Contract; sanitizer: Sanitizer; structNameToSafeName?: Record<string, string> },
 ): string {
-  const { app, sanitizer } = ctx
+  const { app, sanitizer, structNameToSafeName } = ctx
   if (abiTypeStr == 'void') {
     return 'void'
   }
@@ -46,7 +46,7 @@ export function getEquivalentType(
     return 'bigint'
   }
   if (Object.keys(app.structs).includes(abiTypeStr)) {
-    return sanitizer.makeSafeTypeIdentifier(abiTypeStr)
+    return structNameToSafeName?.[abiTypeStr] ?? sanitizer.makeSafeTypeIdentifier(abiTypeStr)
   }
 
   const abiType = ABIType.from(abiTypeStr)

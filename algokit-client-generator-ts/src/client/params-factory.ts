@@ -2,9 +2,10 @@ import { DecIndent, DecIndentAndCloseBlock, DocumentParts, IncIndent, indent, js
 import { GeneratorContext } from './generator-context'
 import { BARE_CALL, MethodList } from './helpers/get-call-config-summary'
 import { getCreateOnCompleteOptions } from './deploy-types'
-import { getSafeMemberAccessorForIdentifier, Sanitizer } from '../util/sanitization'
+import { Sanitizer } from '../util/sanitization'
 import { Method } from '@algorandfoundation/algokit-utils/types/app-arc56'
 import { ABIMethod } from 'algosdk'
+import { getMethodArgPropertyNames, getMethodNames } from './helpers/method-metadata'
 
 export function* paramsFactory(ctx: GeneratorContext): DocumentParts {
   yield* jsDoc(`Exposes methods for constructing \`AppClient\` params objects for ABI calls to the ${ctx.name} smart contract`)
@@ -80,9 +81,7 @@ function* operationMethod(
           yield `case ${sanitizer.makeSafeStringTypeLiteral(uniqueName)}:`
         }
         yield `case ${sanitizer.makeSafeStringTypeLiteral(methodSig)}:`
-        yield* indent(
-          `return ${ctx.name}ParamsFactory.${verb}${getSafeMemberAccessorForIdentifier(sanitizer, sanitizer.makeSafeMethodIdentifier(uniqueName))}(params)`,
-        )
+        yield* indent(`return ${ctx.name}ParamsFactory.${verb}${getMethodNames(ctx, methodSig).accessor}(params)`)
       }
       yield DecIndentAndCloseBlock
 
@@ -97,7 +96,6 @@ function* operationMethod(
       const onComplete = verb === 'create' ? getCreateOnCompleteOptions(methodSig, app) : undefined
       if (methodSig !== BARE_CALL) {
         const method = app.methods.find((m) => new ABIMethod(m).getSignature() === methodSig)!
-        const uniqueName = methodSignatureToUniqueName[methodSig]
         yield* jsDoc({
           description: `${description} using the ${methodSig} ABI method`,
           params: {
@@ -108,7 +106,7 @@ function* operationMethod(
         yield* factoryMethod({
           isNested: true,
           sanitizer,
-          name: sanitizer.makeSafeMethodIdentifier(uniqueName),
+          name: getMethodNames(ctx, methodSig).propertyName,
           signature: methodSig,
           args: method.args,
           additionalParamTypes: `${includeCompilation ? ' & AppClientCompilationParams' : ''}${
@@ -124,7 +122,8 @@ function* operationMethod(
   }
 }
 
-function* callFactoryMethod({ methodSignatureToUniqueName, callConfig, sanitizer, name }: GeneratorContext, method: Method) {
+function* callFactoryMethod(ctx: GeneratorContext, method: Method) {
+  const { callConfig, sanitizer, name } = ctx
   const methodSignature = new ABIMethod(method).getSignature()
   if (!callConfig.callMethods.includes(methodSignature)) return
 
@@ -139,7 +138,7 @@ function* callFactoryMethod({ methodSignatureToUniqueName, callConfig, sanitizer
   yield* factoryMethod({
     isNested: false,
     sanitizer,
-    name: sanitizer.makeSafeMethodIdentifier(methodSignatureToUniqueName[methodSignature]),
+    name: getMethodNames(ctx, methodSignature).propertyName,
     signature: methodSignature,
     args: method.args,
     additionalParamTypes: ' & CallOnComplete',
@@ -158,6 +157,7 @@ function* factoryMethod(m: {
 }) {
   const { isNested, name, signature, args, additionalParamTypes, sanitizer, contractName } = m
   const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(signature)
+  const argPropertyNames = getMethodArgPropertyNames(args, sanitizer)
   yield `${isNested ? '' : 'static '}${name}(params: CallParams<${contractName}Args['obj'][${methodSigSafe}] | ${contractName}Args['tuple'][${methodSigSafe}]>${additionalParamTypes}): AppClientMethodCallParams${additionalParamTypes} {`
   yield IncIndent
   yield `return {`
@@ -165,10 +165,7 @@ function* factoryMethod(m: {
   yield '...params,'
   yield `method: ${methodSigSafe} as const,`
   yield `args: Array.isArray(params.args) ? params.args : [${args
-    .map(
-      (a, i) =>
-        `params.args${getSafeMemberAccessorForIdentifier(sanitizer, sanitizer.makeSafePropertyIdentifier(a.name ?? `arg${i + 1}`))}`,
-    )
+    .map((_, i) => `params.args${sanitizer.getSafeMemberAccessor(argPropertyNames[i])}`)
     .join(', ')}],`
   yield DecIndent
   yield '}'

@@ -648,7 +648,7 @@ export class VotingRoundClient {
 
     /**
      * Makes a call to the VotingRound smart contract using the `get_preconditions(byte[])(uint64,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -721,7 +721,7 @@ export class VotingRoundClient {
 
     /**
      * Makes a call to the VotingRound smart contract using the `get_preconditions(byte[])(uint64,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -794,7 +794,7 @@ export class VotingRoundClient {
 
     /**
      * Makes a call to the VotingRound smart contract using the `get_preconditions(byte[])(uint64,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -852,7 +852,7 @@ export class VotingRoundClient {
 
   /**
    * Makes a readonly (simulated) call to the VotingRound smart contract using the `get_preconditions(byte[])(uint64,uint64,uint64,uint64)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
