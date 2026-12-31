@@ -3,7 +3,7 @@ import { Expand } from '@algorandfoundation/algokit-utils/types/expand'
 import { Method } from '@algorandfoundation/algokit-utils/types/app-arc56'
 import { GeneratorContext } from '../generator-context'
 import { getEquivalentType } from './get-equivalent-type'
-import { getUniquePropertyNames, getUniqueVariableNames, renderPropertyIdentifier, Sanitizer } from '../../util/sanitization'
+import { getUniquePropertyNames, getUniqueVariableNames, renderMethodIdentifier, Sanitizer } from '../../util/sanitization'
 
 type MethodArgBase = Expand<
   Omit<Method['args'][number], 'name'> & {
@@ -34,15 +34,17 @@ export const getMethodNames = (
 ): MethodNames => {
   const safeName = ctx.methodSignatureToSafeMethodName[methodSignature]
   return {
-    propertyName: renderPropertyIdentifier(safeName),
+    propertyName: renderMethodIdentifier(safeName),
     accessor: ctx.sanitizer.getSafeMemberAccessor(safeName),
   }
 }
 
+const defaultArgName = (index: number) => `arg${index + 1}`
+
 /** Converts method arguments to their unique sanitized property names, using argN for unnamed arguments */
 export const getMethodArgPropertyNames = (args: ReadonlyArray<{ name?: string }>, sanitizer: Sanitizer) =>
   getUniquePropertyNames(
-    args.map((arg, index) => arg.name ?? `arg${index + 1}`),
+    args.map((arg, index) => arg.name ?? defaultArgName(index)),
     sanitizer,
   )
 
@@ -59,7 +61,7 @@ export function getMethodMetadata(method: Method, ctx: GeneratorContext) {
 
     args.push({
       ...arg,
-      name: arg.name ?? `arg${i + 1}`,
+      name: arg.name ?? defaultArgName(i),
       isOptional: !!arg.defaultValue || (hasAppCallArgToTheRight && algosdk.abiTypeIsTransaction(arg.type)),
       tsType: getEquivalentType(arg.struct ?? arg.type, 'input', ctx),
     })

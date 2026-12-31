@@ -1,3 +1,4 @@
+import path from 'path'
 import ts from 'typescript'
 import { describe, expect, test } from 'vitest'
 import { Arc56Contract } from '@algorandfoundation/algokit-utils/types/app-arc56'
@@ -8,7 +9,7 @@ import {
   toCamelCaseIdentifier,
   toPreservedVariableIdentifier,
 } from '../util/identifier-naming'
-import { getSanitizer, getUniqueTypeNames, renderPropertyIdentifier } from '../util/sanitization'
+import { getSanitizer, getUniqueTypeNames, renderMethodIdentifier, renderPropertyIdentifier } from '../util/sanitization'
 import { generateClient, optionCombinations, transpileClient } from './generation-helpers'
 
 const unicodeSpec = {
@@ -75,6 +76,159 @@ const canonicalEquivalentNamesSpec = {
   },
   bareActions: { create: [], call: [] },
 } as unknown as Arc56Contract
+
+const grammarSpecialMethodNames = ['constructor', 'prototype', 'new']
+
+function makeGrammarSpecialMethodsSpec(readonly: boolean) {
+  return {
+    arcs: [],
+    name: 'SpecialMethods',
+    structs: {
+      S: [{ name: 'value', type: 'uint64' }],
+    },
+    methods: grammarSpecialMethodNames.map((name) => ({
+      name,
+      args: [{ name: 'value', type: 'uint64' }],
+      returns: { type: 'void' },
+      readonly,
+      actions: { create: ['NoOp'], call: ['NoOp'] },
+    })),
+    state: {
+      schema: { global: { ints: 0, bytes: 0 }, local: { ints: 0, bytes: 0 } },
+      keys: { global: {}, local: {}, box: {} },
+      maps: { global: {}, local: {}, box: {} },
+    },
+    bareActions: { create: ['NoOp'], call: [] },
+  } as unknown as Arc56Contract
+}
+
+function makeObjectPrototypeMemberSpec() {
+  return {
+    arcs: [],
+    name: 'PrototypeMembers',
+    structs: {
+      constructor: [{ name: 'value', type: 'uint64' }],
+      toString: [{ name: 'value', type: 'string' }],
+    },
+    methods: [
+      {
+        name: 'ping',
+        args: [
+          { name: 'constructor', type: 'uint64' },
+          { name: 'toString', type: 'string' },
+        ],
+        returns: { type: 'void' },
+        actions: { create: [], call: ['NoOp'] },
+      },
+    ],
+    state: {
+      schema: { global: { ints: 2, bytes: 0 }, local: { ints: 0, bytes: 0 } },
+      keys: {
+        global: {
+          constructor: { keyType: 'AVMString', valueType: 'AVMUint64', key: 'YQ==' },
+          toString: { keyType: 'AVMString', valueType: 'AVMUint64', key: 'Yg==' },
+        },
+        local: {},
+        box: {},
+      },
+      maps: { global: {}, local: {}, box: {} },
+    },
+    bareActions: { create: ['NoOp'], call: [] },
+  } as unknown as Arc56Contract
+}
+
+function makeClassParamsFactorySpec() {
+  const spec = makeGrammarSpecialMethodsSpec(false)
+  spec.methods = [
+    {
+      name: 'constructor',
+      args: [{ name: 'value', type: 'uint64' }],
+      returns: { type: 'void' },
+      actions: { create: ['NoOp'], call: ['NoOp'] },
+    },
+    {
+      name: 'new',
+      args: [],
+      returns: { type: 'void' },
+      readonly: true,
+      actions: { create: [], call: ['NoOp'] },
+    },
+  ]
+  return spec
+}
+
+function getMethodDeclarationName(node: ts.PropertyName): { name: string; computed: boolean } | undefined {
+  if (ts.isIdentifier(node)) return { name: node.text, computed: false }
+  if (ts.isStringLiteral(node)) return { name: node.text, computed: false }
+  if (ts.isComputedPropertyName(node) && ts.isStringLiteral(node.expression)) {
+    return { name: node.expression.text, computed: true }
+  }
+  return undefined
+}
+
+function getGrammarSpecialDeclarationInfo(code: string) {
+  const sourceFile = ts.createSourceFile('client.ts', code, ts.ScriptTarget.Latest, true)
+  const names = new Set<string>()
+  const nonComputed: string[] = []
+  let constructSignatures = 0
+  let paramsFactoryConstructors = 0
+  const visit = (node: ts.Node) => {
+    if (ts.isConstructSignatureDeclaration(node)) constructSignatures++
+    if (ts.isConstructorDeclaration(node)) {
+      const parent = node.parent
+      if (ts.isClassDeclaration(parent) && parent.name?.text.endsWith('ParamsFactory')) paramsFactoryConstructors++
+    }
+    if (ts.isMethodDeclaration(node) || ts.isMethodSignature(node) || ts.isPropertyAssignment(node)) {
+      const name = getMethodDeclarationName(node.name)
+      if (name && grammarSpecialMethodNames.includes(name.name)) {
+        names.add(name.name)
+        if (!name.computed) nonComputed.push(`${name.name} at ${node.getText(sourceFile)}`)
+      }
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(sourceFile)
+  return { names, nonComputed, constructSignatures, paramsFactoryConstructors }
+}
+
+function typeCheckGeneratedClients(clients: Record<string, string>) {
+  const compilerOptions: ts.CompilerOptions = {
+    noEmit: true,
+    strict: true,
+    skipLibCheck: true,
+    target: ts.ScriptTarget.ES2022,
+    module: ts.ModuleKind.ESNext,
+    moduleResolution: ts.ModuleResolutionKind.Bundler,
+    esModuleInterop: true,
+    lib: ['lib.es2022.d.ts', 'lib.dom.d.ts'],
+    types: ['node'],
+  }
+  const entries = Object.entries(clients).map(([label, source]) => ({
+    fileName: path.join(__dirname, `__generated_${label}.ts`),
+    source,
+  }))
+  const fileNames = entries.map((entry) => entry.fileName)
+  const sources = new Map(entries.map((entry) => [entry.fileName, entry.source]))
+  const host = ts.createCompilerHost(compilerOptions)
+  const defaultFileExists = host.fileExists.bind(host)
+  const defaultReadFile = host.readFile.bind(host)
+  const defaultGetSourceFile = host.getSourceFile.bind(host)
+  host.fileExists = (fileName) => sources.has(fileName) || defaultFileExists(fileName)
+  host.readFile = (fileName) => sources.get(fileName) ?? defaultReadFile(fileName)
+  host.getSourceFile = (fileName, languageVersion, onError, shouldCreateNewSourceFile) => {
+    const source = sources.get(fileName)
+    if (source !== undefined) return ts.createSourceFile(fileName, source, languageVersion, true)
+    return defaultGetSourceFile(fileName, languageVersion, onError, shouldCreateNewSourceFile)
+  }
+  const program = ts.createProgram(fileNames, compilerOptions, host)
+  return ts
+    .getPreEmitDiagnostics(program)
+    .filter((diagnostic) => diagnostic.file && sources.has(diagnostic.file.fileName))
+    .map(
+      (diagnostic) =>
+        `${path.basename(diagnostic.file!.fileName)}:${diagnostic.file!.getLineAndCharacterOfPosition(diagnostic.start ?? 0).line + 1}: TS${diagnostic.code} ${ts.flattenDiagnosticMessageText(diagnostic.messageText, ' ')}`,
+    )
+}
 
 function getDuplicateDeclarationNames(code: string) {
   const sourceFile = ts.createSourceFile('client.ts', code, ts.ScriptTarget.Latest)
@@ -197,7 +351,16 @@ describe('Unicode identifiers', () => {
     expect(renderPropertyIdentifier(propertyName)).toBe('"foo bar"')
     expect(sanitizer.getSafeMemberAccessor(propertyName)).toBe("['foo bar']")
     expect(renderPropertyIdentifier('__proto__')).toBe("['__proto__']")
-    expect(sanitizer.getSafeMemberAccessor('__proto__')).toBe('.__proto__')
+    expect(sanitizer.getSafeMemberAccessor('__proto__')).toBe("['__proto__']")
+    expect(sanitizer.getSafeMemberAccessor('constructor')).toBe("['constructor']")
+    expect(sanitizer.getSafeMemberAccessor('toString')).toBe("['toString']")
+    expect(sanitizer.getSafeMemberAccessor('normalName')).toBe('.normalName')
+    expect(renderMethodIdentifier('constructor')).toBe("['constructor']")
+    expect(renderMethodIdentifier('prototype')).toBe("['prototype']")
+    expect(renderMethodIdentifier('new')).toBe("['new']")
+    expect(renderMethodIdentifier('__proto__')).toBe("['__proto__']")
+    expect(renderMethodIdentifier('normalName')).toBe('normalName')
+    expect(renderMethodIdentifier('foo bar')).toBe('"foo bar"')
   })
 
   test('state key and map names remain unique when the map suffix collides', () => {
@@ -249,5 +412,49 @@ describe('Unicode identifiers', () => {
       expect(transpileClient(code).syntaxErrors).toEqual([])
       expect(getDuplicateDeclarationNames(code)).toEqual([])
     },
+  )
+
+  test.each([false, true])(
+    'grammar-special method and Object.prototype names generate type-checkable clients with preserveNames %s',
+    (preserveNames) => {
+      const clients: Record<string, string> = {}
+
+      for (const readonly of [false, true]) {
+        const label = `${readonly ? 'readonly' : 'normal'}_${preserveNames ? 'pn' : 'default'}`
+        const code = generateClient(makeGrammarSpecialMethodsSpec(readonly), { mode: 'full', preserveNames })
+        expect(transpileClient(code).syntaxErrors).toEqual([])
+        const info = getGrammarSpecialDeclarationInfo(code)
+        expect(info.names).toEqual(new Set(grammarSpecialMethodNames))
+        expect(info.nonComputed).toEqual([])
+        expect(info.constructSignatures).toBe(0)
+        expect(info.paramsFactoryConstructors).toBe(0)
+        expect(code).toContain('export const SpecialMethodsParamsFactory = {')
+        clients[label] = code
+      }
+
+      const classCode = generateClient(makeClassParamsFactorySpec(), { mode: 'full', preserveNames })
+      expect(transpileClient(classCode).syntaxErrors).toEqual([])
+      expect(classCode).toContain('export abstract class SpecialMethodsParamsFactory {')
+      expect(classCode).toContain("static ['constructor'](params:")
+      expect(classCode).toContain("static ['new'](params:")
+      const classInfo = getGrammarSpecialDeclarationInfo(classCode)
+      expect(classInfo.nonComputed).toEqual([])
+      expect(classInfo.constructSignatures).toBe(0)
+      expect(classInfo.paramsFactoryConstructors).toBe(0)
+      clients[`class_${preserveNames ? 'pn' : 'default'}`] = classCode
+
+      const protoCode = generateClient(makeObjectPrototypeMemberSpec(), { mode: 'full', preserveNames })
+      expect(transpileClient(protoCode).syntaxErrors).toEqual([])
+      expect(protoCode).toContain("APP_SPEC.structs['constructor']")
+      expect(protoCode).toContain("APP_SPEC.structs['toString']")
+      expect(protoCode).toContain("result['constructor']")
+      expect(protoCode).toContain("result['toString']")
+      expect(protoCode).toContain("params.args['constructor']")
+      expect(protoCode).toContain("params.args['toString']")
+      clients[`proto_${preserveNames ? 'pn' : 'default'}`] = protoCode
+
+      expect(typeCheckGeneratedClients(clients)).toEqual([])
+    },
+    30_000,
   )
 })

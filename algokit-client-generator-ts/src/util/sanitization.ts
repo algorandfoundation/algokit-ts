@@ -18,6 +18,17 @@ export const renderPropertyIdentifier = (name: string) => {
   return isValidIdentifier(name) ? name : toLiteral(name)
 }
 
+const GRAMMAR_SPECIAL_METHOD_NAMES: ReadonlySet<string> = new Set([PROTO, 'constructor', 'new', 'prototype'])
+
+/**
+ * Renders an exact method name for use in declarations. Grammar-special names are emitted as computed keys so
+ * they remain ordinary methods rather than constructors, construct signatures or prototype setters.
+ */
+export const renderMethodIdentifier = (name: string) => {
+  if (GRAMMAR_SPECIAL_METHOD_NAMES.has(name)) return `[${toSingleQuotedLiteral(name)}]`
+  return renderPropertyIdentifier(name)
+}
+
 /** Converts a list of raw property names to unique exact property names */
 export const getUniquePropertyNames = (names: string[], sanitizer: Sanitizer) =>
   getUniqueNames(names, (name) => sanitizer.makeSafePropertyIdentifier(name))
@@ -36,7 +47,7 @@ export const getUniqueVariableNames = (names: string[], sanitizer: Sanitizer) =>
 
 export interface Sanitizer {
   makeSafeTypeIdentifier(value: string, options?: { allowEmpty?: boolean }): string
-  /** Returns the exact method name to declare; render it with `renderPropertyIdentifier` and access it via `getSafeMemberAccessor` */
+  /** Returns the exact method name to declare; render it with `renderMethodIdentifier` and access it via `getSafeMemberAccessor` */
   makeSafeMethodIdentifier(value: string): string
   makeSafeVariableIdentifier(value: string): string
   /** Returns the exact property name to declare; render it with `renderPropertyIdentifier` and access it via `getSafeMemberAccessor` */
@@ -49,7 +60,8 @@ export interface Sanitizer {
 
 const sharedSanitizer: Pick<Sanitizer, 'makeSafeStringTypeLiteral' | 'getSafeMemberAccessor'> = {
   makeSafeStringTypeLiteral: toSingleQuotedLiteral,
-  getSafeMemberAccessor: (value: string) => (isValidIdentifier(value) ? `.${value}` : `[${toSingleQuotedLiteral(value)}]`),
+  getSafeMemberAccessor: (value: string) =>
+    isValidIdentifier(value) && !(value in Object.prototype) ? `.${value}` : `[${toSingleQuotedLiteral(value)}]`,
 }
 
 const defaultSanitizer: Sanitizer = {

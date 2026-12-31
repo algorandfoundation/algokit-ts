@@ -5,4 +5,6 @@
 ## Fixes
 
 - Escape bidi control characters and unpaired surrogates in generated comments and literals, and declare members named `__proto__` with computed keys so they cannot alter object prototypes
+- Render grammar-special spec method names (`constructor`, `prototype`, `new`) with computed keys so they remain ordinary methods rather than constructors or construct signatures
+- Bracket-quote generated member accessors whose names collide with `Object.prototype` members (`constructor`, `toString`, etc.) so they resolve declared own properties
 - Disambiguate method, struct, field, argument, state key and map names consistently in generated types and clients when different names sanitize to the same identifier
