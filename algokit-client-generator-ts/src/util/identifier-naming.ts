@@ -26,14 +26,14 @@ const isReservedName = (value: string) => RESERVED_WORDS.has(value)
 const normalizeIdentifier = (value: string) => value.normalize('NFKC')
 
 /** True if value is a valid, NFKC-normalized TypeScript identifier, even if it is a reserved word */
-export const isSafeVariableIdentifier = (value: string): boolean => {
+export const isValidIdentifier = (value: string): boolean => {
   if (!value || normalizeIdentifier(value) !== value) return false
   const chars = [...value]
   return isIdentifierStart(chars[0]) && chars.slice(1).every(isIdentifierContinue)
 }
 
 /** True if value is a valid, NFKC-normalized TypeScript identifier and not a reserved word */
-export const isSafeIdentifier = (value: string): boolean => isSafeVariableIdentifier(value) && !isReservedName(value)
+export const isSafeVariableIdentifier = (value: string): boolean => isValidIdentifier(value) && !isReservedName(value)
 
 const hasUsableIdentifierCharacters = (normalized: string) => [...normalized].some(isIdentifierContinue)
 
@@ -79,7 +79,7 @@ const avoidReservedTypeName = (value: string): string => (RESERVED_TYPE_NAMES.ha
 
 /** Converts a value to a valid TypeScript variable identifier without changing the casing of valid characters, suffixing reserved words with an underscore */
 export const toPreservedVariableIdentifier = (value: string): string => {
-  if (isSafeIdentifier(value)) return value
+  if (isSafeVariableIdentifier(value)) return value
   const { replaced } = normalizeAndReplaceInvalid(value)
   return avoidReservedWord(ensureIdentifierStart(replaced))
 }
@@ -191,7 +191,7 @@ export const toSafePascalCaseTypeIdentifier = (value: string, options?: { allowE
 }
 
 export const toPreservedPropertyIdentifier = (value: string) => {
-  if (isSafeVariableIdentifier(value)) return value
+  if (isValidIdentifier(value)) return value
   if (!hasUsableIdentifierCharacters(normalizeIdentifier(value))) throw invalidNameError(value)
   return value
 }
@@ -212,7 +212,7 @@ export const getUniqueNames = (names: string[], getBaseName: (name: string) => s
   const result = new Array<string | undefined>(names.length)
 
   entries.forEach(({ raw, base }, index) => {
-    if (raw === base && isSafeVariableIdentifier(raw) && !used.has(base)) {
+    if (raw === base && isValidIdentifier(raw) && !used.has(base)) {
       used.add(base)
       result[index] = base
     }

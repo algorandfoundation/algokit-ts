@@ -1,7 +1,7 @@
 import { GeneratorOptions } from '../client/generator-context'
 import {
   getUniqueNames,
-  isSafeVariableIdentifier,
+  isValidIdentifier,
   toCamelCaseIdentifier,
   toPreservedPropertyIdentifier,
   toPreservedTypeIdentifier,
@@ -15,7 +15,7 @@ import { PROTO, PROTO_DECLARATION, toLiteral, toSingleQuotedLiteral } from './so
 export const renderPropertyIdentifier = (name: string) => {
   // Object literal properties named __proto__ set the prototype even when quoted, so a computed key is required
   if (name === PROTO) return PROTO_DECLARATION
-  return isSafeVariableIdentifier(name) ? name : toLiteral(name)
+  return isValidIdentifier(name) ? name : toLiteral(name)
 }
 
 /** Converts a list of raw property names to unique exact property names */
@@ -45,13 +45,14 @@ export interface Sanitizer {
   makeSafeStringTypeLiteral(value: string): string
   /** Returns an accessor for the property with exactly the given name */
   getSafeMemberAccessor(value: string): string
-  isSafeVariableIdentifier(value: string): boolean
+  /** True if value can be emitted unquoted as a property name or dot accessor (reserved words are valid property names) */
+  isValidIdentifier(value: string): boolean
 }
 
-const sharedSanitizer: Pick<Sanitizer, 'isSafeVariableIdentifier' | 'makeSafeStringTypeLiteral' | 'getSafeMemberAccessor'> = {
-  isSafeVariableIdentifier,
+const sharedSanitizer: Pick<Sanitizer, 'isValidIdentifier' | 'makeSafeStringTypeLiteral' | 'getSafeMemberAccessor'> = {
+  isValidIdentifier,
   makeSafeStringTypeLiteral: toSingleQuotedLiteral,
-  getSafeMemberAccessor: (value: string) => (isSafeVariableIdentifier(value) ? `.${value}` : `[${toSingleQuotedLiteral(value)}]`),
+  getSafeMemberAccessor: (value: string) => (isValidIdentifier(value) ? `.${value}` : `[${toSingleQuotedLiteral(value)}]`),
 }
 
 const defaultSanitizer: Sanitizer = {

@@ -2,7 +2,7 @@ import ts from 'typescript'
 import { describe, expect, test } from 'vitest'
 import { Arc56Contract } from '@algorandfoundation/algokit-utils/types/app-arc56'
 import { getStateNames } from '../client/helpers/state-names'
-import { isSafeIdentifier, toPreservedVariableIdentifier } from '../util/identifier-naming'
+import { isSafeVariableIdentifier, toPreservedVariableIdentifier } from '../util/identifier-naming'
 import { getSanitizer, renderPropertyIdentifier } from '../util/sanitization'
 import { generateClient, optionCombinations, transpileClient } from './generation-helpers'
 
@@ -128,7 +128,7 @@ describe('Unicode identifiers', () => {
   ])('toPreservedVariableIdentifier(%j) is %j', (value, expected) => {
     const result = toPreservedVariableIdentifier(value)
     expect(result).toBe(expected)
-    expect(isSafeIdentifier(result)).toBe(true)
+    expect(isSafeVariableIdentifier(result)).toBe(true)
   })
 
   test.each(['', '!!!', ' ', '\u{1f600}'])('toPreservedVariableIdentifier rejects %j', (value) => {
