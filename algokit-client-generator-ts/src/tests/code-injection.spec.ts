@@ -40,6 +40,7 @@ const payloads = [
 ]
 
 const BIDI_CONTROLS = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/
+const payloadCases = payloads.map((payload): [string, string] => [JSON.stringify(payload), payload])
 
 test('toLiteral emits __proto__ object keys as computed properties', () => {
   const value = JSON.parse('{"__proto__":{"x":1},"nested":{"__proto__":[1,2]}}') as { nested: object }
@@ -57,7 +58,7 @@ test('toLiteral emits keys containing __proto__ without corrupting string litera
   const payload = ':1}; sandbox.pwned = true; //'
   const value = {
     [dangerousKey]: payload,
-    'benign__proto__': 3,
+    benign__proto__: 3,
     nested: { ['"__proto__']: payload },
   }
   const literal = toLiteral(value)
@@ -188,7 +189,20 @@ function getMalformedJsDocLines(code: string) {
   return malformed
 }
 
+function createStorageStub(getAll: () => Promise<Record<string, unknown>>) {
+  return {
+    getAll,
+    getValue: async (name: string) => name,
+    getMap: async (name: string) => name,
+    getMapValue: async (name: string) => name,
+  }
+}
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
+function findExport(exports: Record<string, any>, suffix: string) {
+  return Object.entries(exports).find(([name]) => name.endsWith(suffix))![1]
+}
+
 /** Runs a generated client with its imports stubbed */
 function load(outputText: string) {
   class AppClient {}
@@ -207,7 +221,7 @@ describe.each(optionCombinations)('When generating a $mode client from a hostile
   // Has the same shape as the hostile specs, and also needs its names to be quoted
   const benign = parse(generateClient(buildSpec(' x'), options))
 
-  test.each(payloads.map((payload) => [JSON.stringify(payload), payload]))('%s cannot inject code', (_, payload) => {
+  test.each(payloadCases)('%s cannot inject code', (_, payload) => {
     const code = generateClient(buildSpec(payload), options)
     const hostile = parse(code)
 
@@ -223,10 +237,9 @@ describe.each(optionCombinations)('When generating a $mode client from a hostile
     expect(hostile.nodeKinds).toEqual(benign.nodeKinds)
   })
 
-  test.each(payloads.map((payload) => [JSON.stringify(payload), payload]))('%s keeps its value at runtime', async (_, payload) => {
+  test.each(payloadCases)('%s keeps its value at runtime', async (_, payload) => {
     const spec = buildSpec(payload)
     const { exports: generated, AppClient } = load(parse(generateClient(spec, options)).outputText)
-    const find = (suffix: string) => Object.entries(generated).find(([name]) => name.endsWith(suffix))![1]
     const { APP_SPEC } = generated
 
     // The embedded spec only differs by the documented field name conversion and the parts which are stripped
@@ -242,13 +255,9 @@ describe.each(optionCombinations)('When generating a $mode client from a hostile
 
     // Every method accessor must find its params factory, which must pass on the original signature
     const identity = (value: unknown) => value
-    const storage = (type: 'global' | 'local' | 'box') => ({
-      getAll: async () => Object.fromEntries(Object.keys(spec.state.keys[type]).map((name) => [name, name])),
-      getValue: async (name: string) => name,
-      getMap: async (name: string) => name,
-      getMapValue: async (name: string) => name,
-    })
-    const Client = find('Client')
+    const storage = (type: 'global' | 'local' | 'box') =>
+      createStorageStub(async () => Object.fromEntries(Object.keys(spec.state.keys[type]).map((name) => [name, name])))
+    const Client = findExport(generated, 'Client')
     const client = new Client(
       Object.assign(new AppClient(), {
         params: { call: identity, optIn: identity, closeOut: identity, update: identity, delete: identity },
@@ -272,7 +281,7 @@ describe.each(optionCombinations)('When generating a $mode client from a hostile
       expect(callAll(client.params[verb]).map((c) => c.method)).toEqual(lifecycle.map(signature))
     }
     if (options.mode === 'full') {
-      const { create } = find('ParamsFactory')
+      const { create } = findExport(generated, 'ParamsFactory')
       for (const method of [lifecycle[0].name, signature(lifecycle[0])]) {
         expect(create._resolveByMethod({ ...callArgs, method }).method).toBe(signature(lifecycle[0]))
       }
@@ -383,20 +392,14 @@ describe.each([
     expect(hasLoneSurrogate(code)).toBe(false)
 
     const { exports: generated, AppClient } = load(parsed.outputText)
-    const find = (suffix: string) => Object.entries(generated).find(([name]) => name.endsWith(suffix))![1]
-    const Client = find('Client')
+    const Client = findExport(generated, 'Client')
 
     const appSpecStateKeys = (generated.APP_SPEC as { state: { keys: { global: Record<string, unknown> } } }).state.keys.global
     expect(Object.getPrototypeOf(appSpecStateKeys)).toBe(Object.prototype)
     expect(Object.keys(appSpecStateKeys)).toContain(protoName)
     expect(Object.getOwnPropertyDescriptor(appSpecStateKeys, protoName)?.value).toEqual(spec.state.keys.global[protoName])
 
-    const storage = {
-      getAll: async () => ({ [protoName]: 1n }),
-      getValue: async (name: string) => name,
-      getMap: async (name: string) => name,
-      getMapValue: async (name: string) => name,
-    }
+    const storage = createStorageStub(async () => ({ [protoName]: 1n }))
     const client = new Client(
       Object.assign(new AppClient(), {
         params: {},
@@ -459,14 +462,8 @@ test.each([true, false])('canonical-equivalent duplicate names stay distinct wit
     expect(fieldNames).toEqual(['caf\u00e9', 'caf\u00e91'])
   }
 
-  const find = (suffix: string) => Object.entries(generated).find(([name]) => name.endsWith(suffix))![1]
-  const Client = find('Client')
-  const storage = {
-    getAll: async () => ({ ['caf\u00e9']: 1n, ['cafe\u0301']: 2n }),
-    getValue: async (name: string) => name,
-    getMap: async (name: string) => name,
-    getMapValue: async (name: string) => name,
-  }
+  const Client = findExport(generated, 'Client')
+  const storage = createStorageStub(async () => ({ ['caf\u00e9']: 1n, ['cafe\u0301']: 2n }))
   const client = new Client(
     Object.assign(new AppClient(), {
       params: {},

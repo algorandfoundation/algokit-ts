@@ -16,22 +16,19 @@ export type MethodArgMetadata = Expand<
 >
 
 export type MethodNames = {
-  /** Exact method name used for declarations and accessors */
-  safeName: string
-  /** Exact method name rendered for a declaration */
+  /** Method name rendered for a declaration */
   propertyName: string
   /** Dot or bracket accessor for the declared member */
   accessor: string
 }
 
-/** Resolves the exact name, declaration rendering and member accessor for a method signature */
+/** Resolves the declaration rendering and member accessor for a method signature */
 export const getMethodNames = (
   ctx: Pick<GeneratorContext, 'methodSignatureToSafeMethodName' | 'sanitizer'>,
   methodSignature: string,
 ): MethodNames => {
   const safeName = ctx.methodSignatureToSafeMethodName[methodSignature]
   return {
-    safeName,
     propertyName: renderPropertyIdentifier(safeName),
     accessor: ctx.sanitizer.getSafeMemberAccessor(safeName),
   }

@@ -31,43 +31,43 @@ export function getCallOnCompleteOptions(method: MethodIdentifier, app: Arc56Con
 }
 
 export function* deployTypes({ app, name, callConfig, sanitizer, methodSignatureToUniqueName }: GeneratorContext): DocumentParts {
+  function* emitCallParamLines(
+    methods: MethodIdentifier[],
+    getBareLine: (method: MethodIdentifier) => string,
+    getNonBareSuffix: (method: MethodIdentifier) => string = () => '',
+  ) {
+    for (const method of methods) {
+      if (method === BARE_CALL) {
+        yield getBareLine(method)
+        continue
+      }
+      const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(method)
+      const uniqueName = methodSignatureToUniqueName[method]
+      const suffix = getNonBareSuffix(method)
+      if (uniqueName !== method) {
+        const methodName = sanitizer.makeSafeStringTypeLiteral(uniqueName)
+        yield `| Expand<CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]> & {method: ${methodName}}${suffix}>`
+      }
+      yield `| Expand<CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]> & {method: ${methodSigSafe}}${suffix}>`
+    }
+  }
+
   if (callConfig.createMethods.length > 0) {
     yield* jsDoc('Defines supported create method params for this smart contract')
     yield `export type ${name}CreateCallParams =`
     yield IncIndent
-    for (const method of callConfig.createMethods) {
-      const onComplete = getCreateOnCompleteOptions(method, app)
-      if (method === BARE_CALL) {
-        yield `| Expand<AppClientBareCallParams & {method?: never} & ${onComplete.type} & CreateSchema>`
-      } else {
-        const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(method)
-        const uniqueName = methodSignatureToUniqueName[method]
-        if (uniqueName !== method) {
-          const methodName = sanitizer.makeSafeStringTypeLiteral(uniqueName)
-          yield `| Expand<CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]> & {method: ${methodName}} & ${onComplete.type} & CreateSchema>`
-        }
-        yield `| Expand<CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]> & {method: ${methodSigSafe}} & ${onComplete.type} & CreateSchema>`
-      }
-    }
+    yield* emitCallParamLines(
+      callConfig.createMethods,
+      (method) => `| Expand<AppClientBareCallParams & {method?: never} & ${getCreateOnCompleteOptions(method, app).type} & CreateSchema>`,
+      (method) => ` & ${getCreateOnCompleteOptions(method, app).type} & CreateSchema`,
+    )
     yield DecIndent
   }
   if (callConfig.updateMethods.length > 0) {
     yield* jsDoc('Defines supported update method params for this smart contract')
     yield `export type ${name}UpdateCallParams =`
     yield IncIndent
-    for (const method of callConfig.updateMethods) {
-      if (method === BARE_CALL) {
-        yield `| Expand<AppClientBareCallParams> & {method?: never}`
-      } else {
-        const uniqueName = methodSignatureToUniqueName[method]
-        const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(method)
-        if (uniqueName !== method) {
-          const methodName = sanitizer.makeSafeStringTypeLiteral(uniqueName)
-          yield `| Expand<CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]> & {method: ${methodName}}>`
-        }
-        yield `| Expand<CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]> & {method: ${methodSigSafe}}>`
-      }
-    }
+    yield* emitCallParamLines(callConfig.updateMethods, () => `| Expand<AppClientBareCallParams> & {method?: never}`)
     yield DecIndent
   }
 
@@ -75,19 +75,7 @@ export function* deployTypes({ app, name, callConfig, sanitizer, methodSignature
     yield* jsDoc('Defines supported delete method params for this smart contract')
     yield `export type ${name}DeleteCallParams =`
     yield IncIndent
-    for (const method of callConfig.deleteMethods) {
-      if (method === BARE_CALL) {
-        yield `| Expand<AppClientBareCallParams> & {method?: never}`
-      } else {
-        const uniqueName = methodSignatureToUniqueName[method]
-        const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(method)
-        if (uniqueName !== method) {
-          const methodName = sanitizer.makeSafeStringTypeLiteral(uniqueName)
-          yield `| Expand<CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]> & {method: ${methodName}}>`
-        }
-        yield `| Expand<CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]> & {method: ${methodSigSafe}}>`
-      }
-    }
+    yield* emitCallParamLines(callConfig.deleteMethods, () => `| Expand<AppClientBareCallParams> & {method?: never}`)
     yield DecIndent
   }
 
