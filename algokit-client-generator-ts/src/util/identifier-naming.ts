@@ -40,6 +40,11 @@ const hasUsableIdentifierCharacters = (normalized: string) => [...normalized].so
 const invalidNameError = (value: string) =>
   new Error(`Invalid app spec: name ${JSON.stringify(value)} has no characters that can be used in an identifier`)
 
+/** Rejects a name that has no characters usable in an identifier */
+export const assertUsableIdentifierName = (value: string): void => {
+  if (!hasUsableIdentifierCharacters(normalizeIdentifier(value))) throw invalidNameError(value)
+}
+
 /**
  * NFKC-normalizes value and replaces each run of characters which can't continue an identifier with an underscore.
  * Names without any usable characters are rejected, unless `allowEmpty` is set.
@@ -192,7 +197,7 @@ export const toSafePascalCaseTypeIdentifier = (value: string, options?: { allowE
 
 export const toPreservedPropertyIdentifier = (value: string) => {
   if (isValidIdentifier(value)) return value
-  if (!hasUsableIdentifierCharacters(normalizeIdentifier(value))) throw invalidNameError(value)
+  assertUsableIdentifierName(value)
   return value
 }
 

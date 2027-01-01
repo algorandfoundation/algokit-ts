@@ -1,5 +1,6 @@
 import { CallConfigSummary, getCallConfigSummary } from './helpers/get-call-config-summary'
 import { getSanitizer, getUniqueMethodNames, getUniqueTypeNames, Sanitizer } from '../util/sanitization'
+import { assertUsableIdentifierName } from '../util/identifier-naming'
 import { Arc56Contract } from '@algorandfoundation/algokit-utils/types/app-arc56'
 import { ABIMethod } from 'algosdk'
 
@@ -32,7 +33,7 @@ export const createGeneratorContext = (app: Arc56Contract, options: GeneratorOpt
   const sanitizer = getSanitizer(options)
   // Validate raw method names before overloads replace them with ABI signatures
   for (const method of app.methods) {
-    sanitizer.makeSafeMethodIdentifier(method.name)
+    assertUsableIdentifierName(method.name)
   }
   const methodSignatures = app.methods.map((method) => new ABIMethod(method).getSignature())
   const methodSignatureToUniqueName = app.methods.reduce(
