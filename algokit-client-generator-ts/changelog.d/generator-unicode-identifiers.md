@@ -8,4 +8,4 @@
 - Render grammar-special spec method names (`constructor`, `prototype`, `new`) with computed keys so they remain ordinary methods rather than constructors or construct signatures, and fall back to an object-based `ParamsFactory` when a call method is named `prototype` because classes cannot declare static `prototype` methods
 - Bracket-quote generated member accessors whose names collide with `Object.prototype` members (`constructor`, `toString`, etc.) so they resolve declared own properties
 - Disambiguate method, struct, field, argument, state key and map names consistently in generated types and clients when different names sanitize to the same identifier
-- Suffix reserved words and built-in type names with `_` in generated type, variable and argument names (e.g. `class` -> `class_`, `any` -> `any_`) so generated identifiers are valid TypeScript
+- Suffix reserved words in generated variable and argument tuple names (`class` -> `class_`), and reserved words and built-in type names in generated type names when `preserveNames` is enabled (`any` -> `any_`), so generated identifiers are valid TypeScript

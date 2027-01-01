@@ -74,8 +74,8 @@ export function* appTypes(ctx: GeneratorContext): DocumentParts {
   }
   yield IncIndent
   for (const method of app.methods) {
-    const { methodSig, uniqueName } = getMethodMetadata(method, ctx)
-    yield `& Record<${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}${methodSig !== uniqueName ? ` | ${ctx.sanitizer.makeSafeStringTypeLiteral(uniqueName)}` : ''}, {`
+    const { methodSig, rawUniqueName } = getMethodMetadata(method, ctx)
+    yield `& Record<${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}${methodSig !== rawUniqueName ? ` | ${ctx.sanitizer.makeSafeStringTypeLiteral(rawUniqueName)}` : ''}, {`
     yield IncIndent
     yield `argsObj: ${name}Args['obj'][${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}]`
     yield `argsTuple: ${name}Args['tuple'][${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}]`
