@@ -34,7 +34,6 @@ export const escapeUnpairedSurrogates = (value: string) => {
 
 /** Object literal property name which would set the prototype instead of defining an own property */
 export const PROTO = '__proto__'
-export const PROTO_DECLARATION = `['${PROTO}']`
 
 const escapeSourceString = (value: string) => escapeBidiControls(value).replace(LINE_SEPARATORS, escapeSourceCharacter)
 
@@ -86,3 +85,8 @@ export const toLiteral = (value: unknown) => {
 
 /** Same as `toLiteral`, but for a string in single quotes */
 export const toSingleQuotedLiteral = (value: string) => `'${toLiteral(value).slice(1, -1).replaceAll("'", "\\'")}'`
+
+/** Renders a property name as a computed string key, e.g. `['__proto__']` */
+export const bracketPropertyKey = (name: string) => `[${toSingleQuotedLiteral(name)}]`
+
+export const PROTO_DECLARATION = bracketPropertyKey(PROTO)

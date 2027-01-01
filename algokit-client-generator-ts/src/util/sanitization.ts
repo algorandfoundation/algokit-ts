@@ -9,7 +9,7 @@ import {
   toSafePascalCaseTypeIdentifier,
   toSafeVariableIdentifier,
 } from './identifier-naming'
-import { PROTO, PROTO_DECLARATION, toLiteral, toSingleQuotedLiteral } from './source-escaping'
+import { bracketPropertyKey, PROTO, PROTO_DECLARATION, toLiteral, toSingleQuotedLiteral } from './source-escaping'
 
 /** Renders an exact property or method name for use in generated types and objects */
 export const renderPropertyIdentifier = (name: string) => {
@@ -25,7 +25,7 @@ const GRAMMAR_SPECIAL_METHOD_NAMES: ReadonlySet<string> = new Set([PROTO, 'const
  * they remain ordinary methods rather than constructors, construct signatures or prototype setters.
  */
 export const renderMethodIdentifier = (name: string) => {
-  if (GRAMMAR_SPECIAL_METHOD_NAMES.has(name)) return `[${toSingleQuotedLiteral(name)}]`
+  if (GRAMMAR_SPECIAL_METHOD_NAMES.has(name)) return bracketPropertyKey(name)
   return renderPropertyIdentifier(name)
 }
 
@@ -61,7 +61,7 @@ export interface Sanitizer {
 const sharedSanitizer: Pick<Sanitizer, 'makeSafeStringTypeLiteral' | 'getSafeMemberAccessor'> = {
   makeSafeStringTypeLiteral: toSingleQuotedLiteral,
   getSafeMemberAccessor: (value: string) =>
-    isValidIdentifier(value) && !(value in Object.prototype) ? `.${value}` : `[${toSingleQuotedLiteral(value)}]`,
+    isValidIdentifier(value) && !(value in Object.prototype) ? `.${value}` : bracketPropertyKey(value),
 }
 
 const defaultSanitizer: Sanitizer = {
