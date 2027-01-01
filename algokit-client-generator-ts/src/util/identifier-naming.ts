@@ -195,12 +195,6 @@ export const toSafePascalCaseTypeIdentifier = (value: string, options?: { allowE
   return result === '' ? '' : avoidReservedTypeName(result)
 }
 
-export const toPreservedPropertyIdentifier = (value: string) => {
-  if (isValidIdentifier(value)) return value
-  assertUsableIdentifierName(value)
-  return value
-}
-
 export const toPreservedTypeIdentifier = (value: string, options?: { allowEmpty?: boolean }) => {
   const { replaced } = normalizeAndReplaceInvalid(value, options)
   if (replaced === '') return ''

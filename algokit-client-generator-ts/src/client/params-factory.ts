@@ -26,7 +26,7 @@ export function* paramsFactory(ctx: GeneratorContext): DocumentParts {
 
 /** A class cannot declare a static method named `prototype`, so fall back to an object with the same API */
 const usesObjectParamsFactory = (ctx: GeneratorContext) =>
-  Object.entries(ctx.methodSignatureToSafeMethodName).some(
+  Object.entries(ctx.methodSignatureToSanitizedMethodName).some(
     ([signature, name]) => ctx.callConfig.callMethods.includes(signature) && name === 'prototype',
   )
 
@@ -85,7 +85,7 @@ function* operationMethod(
     asObject: boolean
   },
 ): DocumentParts {
-  const { app, methodSignatureToUniqueName, sanitizer, name } = ctx
+  const { app, methodSignatureToRawUniqueName, sanitizer, name } = ctx
   if (methods.length > 0 && methods.some((m) => m !== BARE_CALL)) {
     yield* jsDoc(`Gets available ${verb} ABI call param factories`)
     yield `${asObject ? '' : 'static '}get ${verb}() {`
@@ -102,9 +102,9 @@ function* operationMethod(
       for (const methodSig of methods) {
         if (methodSig === BARE_CALL) continue
 
-        const uniqueName = methodSignatureToUniqueName[methodSig]
-        if (uniqueName !== methodSig) {
-          yield `case ${sanitizer.makeSafeStringTypeLiteral(uniqueName)}:`
+        const rawName = methodSignatureToRawUniqueName[methodSig]
+        if (rawName !== methodSig) {
+          yield `case ${sanitizer.makeSafeStringTypeLiteral(rawName)}:`
         }
         yield `case ${sanitizer.makeSafeStringTypeLiteral(methodSig)}:`
         yield* indent(`return ${ctx.name}ParamsFactory.${verb}${getMethodNames(ctx, methodSig).accessor}(params)`)

@@ -5,12 +5,23 @@ export function getStateNames(
   keys: Record<string, unknown>,
   maps: Record<string, unknown>,
 ): { keys: Record<string, string>; maps: Record<string, string> } {
-  const rawKeyNames = Object.keys(keys)
-  const rawMapNames = Object.keys(maps)
-  const adjustedMapNames = rawMapNames.map((name) => (Object.prototype.hasOwnProperty.call(keys, name) ? `${name}Map` : name))
-  const allNames = getUniquePropertyNames([...rawKeyNames, ...adjustedMapNames], sanitizer)
-  return {
-    keys: Object.fromEntries(rawKeyNames.map((name, index) => [name, allNames[index]])),
-    maps: Object.fromEntries(rawMapNames.map((name, index) => [name, allNames[rawKeyNames.length + index]])),
-  }
+  const entries = [
+    ...Object.keys(keys).map((raw) => ({ kind: 'key' as const, raw, adjusted: raw })),
+    ...Object.keys(maps).map((raw) => ({
+      kind: 'map' as const,
+      raw,
+      adjusted: Object.prototype.hasOwnProperty.call(keys, raw) ? `${raw}Map` : raw,
+    })),
+  ]
+  const uniqueNames = getUniquePropertyNames(
+    entries.map((entry) => entry.adjusted),
+    sanitizer,
+  )
+  const keyEntries: Array<[string, string]> = []
+  const mapEntries: Array<[string, string]> = []
+  entries.forEach(({ kind, raw }, index) => {
+    const target = kind === 'key' ? keyEntries : mapEntries
+    target.push([raw, uniqueNames[index]])
+  })
+  return { keys: Object.fromEntries(keyEntries), maps: Object.fromEntries(mapEntries) }
 }

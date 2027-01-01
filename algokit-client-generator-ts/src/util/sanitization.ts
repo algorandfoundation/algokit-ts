@@ -1,9 +1,9 @@
 import { GeneratorOptions } from '../client/generator-context'
 import {
+  assertUsableIdentifierName,
   getUniqueNames,
   isValidIdentifier,
   toCamelCaseIdentifier,
-  toPreservedPropertyIdentifier,
   toPreservedTypeIdentifier,
   toPreservedVariableIdentifier,
   toSafePascalCaseTypeIdentifier,
@@ -72,10 +72,16 @@ const defaultSanitizer: Sanitizer = {
   makeSafeVariableIdentifier: toSafeVariableIdentifier,
 }
 
+/** Validates an exact method or property name being preserved, returning it unchanged */
+const validatePreservedIdentifier = (value: string) => {
+  assertUsableIdentifierName(value)
+  return value
+}
+
 const preservingSanitizer: Sanitizer = {
   ...sharedSanitizer,
-  makeSafeMethodIdentifier: toPreservedPropertyIdentifier,
-  makeSafePropertyIdentifier: toPreservedPropertyIdentifier,
+  makeSafeMethodIdentifier: validatePreservedIdentifier,
+  makeSafePropertyIdentifier: validatePreservedIdentifier,
   makeSafeTypeIdentifier: toPreservedTypeIdentifier,
   makeSafeVariableIdentifier: toPreservedVariableIdentifier,
 }

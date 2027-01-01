@@ -29,10 +29,10 @@ export type MethodNames = {
 
 /** Resolves the declaration rendering and member accessor for a method signature */
 export const getMethodNames = (
-  ctx: Pick<GeneratorContext, 'methodSignatureToSafeMethodName' | 'sanitizer'>,
+  ctx: Pick<GeneratorContext, 'methodSignatureToSanitizedMethodName' | 'sanitizer'>,
   methodSignature: string,
 ): MethodNames => {
-  const safeName = ctx.methodSignatureToSafeMethodName[methodSignature]
+  const safeName = ctx.methodSignatureToSanitizedMethodName[methodSignature]
   return {
     declarationName: renderMethodIdentifier(safeName),
     accessor: ctx.sanitizer.getSafeMemberAccessor(safeName),
@@ -50,7 +50,7 @@ export const getMethodArgPropertyNames = (args: ReadonlyArray<{ name?: string }>
 
 export function getMethodMetadata(method: Method, ctx: GeneratorContext) {
   const methodSig = new ABIMethod(method).getSignature()
-  const uniqueName = ctx.methodSignatureToUniqueName[methodSig]
+  const uniqueName = ctx.methodSignatureToRawUniqueName[methodSig]
 
   let hasAppCallArgToTheRight = false
   const args = new Array<MethodArgBase>()

@@ -10,6 +10,7 @@ packages:
 # Replaces the per-package `.npmrc` `min-release-age=7`.
 minimumReleaseAge: 10080
 # Security fixes that are newer than the 7-day release-age window. Remove these once the versions are old enough.
+# Review 2027-02-01.
 minimumReleaseAgeExclude:
   - minimatch
   - '@isaacs/nonrecursive-glob-match'

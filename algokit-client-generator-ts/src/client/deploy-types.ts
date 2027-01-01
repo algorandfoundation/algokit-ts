@@ -30,7 +30,7 @@ export function getCallOnCompleteOptions(method: MethodIdentifier, app: Arc56Con
   }
 }
 
-export function* deployTypes({ app, name, callConfig, sanitizer, methodSignatureToUniqueName }: GeneratorContext): DocumentParts {
+export function* deployTypes({ app, name, callConfig, sanitizer, methodSignatureToRawUniqueName }: GeneratorContext): DocumentParts {
   function* emitCallParamLines(
     methods: MethodIdentifier[],
     getBareLine: (method: MethodIdentifier) => string,
@@ -42,10 +42,10 @@ export function* deployTypes({ app, name, callConfig, sanitizer, methodSignature
         continue
       }
       const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(method)
-      const uniqueName = methodSignatureToUniqueName[method]
+      const rawName = methodSignatureToRawUniqueName[method]
       const suffix = getNonBareSuffix(method)
-      if (uniqueName !== method) {
-        const methodName = sanitizer.makeSafeStringTypeLiteral(uniqueName)
+      if (rawName !== method) {
+        const methodName = sanitizer.makeSafeStringTypeLiteral(rawName)
         yield `| Expand<CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]> & {method: ${methodName}}${suffix}>`
       }
       yield `| Expand<CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]> & {method: ${methodSigSafe}}${suffix}>`

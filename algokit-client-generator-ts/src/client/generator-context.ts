@@ -15,9 +15,10 @@ export type GeneratorContext = {
   app: Arc56Contract
   name: string
   callConfig: CallConfigSummary
-  methodSignatureToUniqueName: Record<string, string>
-  /** Unique exact method names keyed by method signature */
-  methodSignatureToSafeMethodName: Record<string, string>
+  /** Raw method names keyed by method signature; overloaded method names use the ABI signature */
+  methodSignatureToRawUniqueName: Record<string, string>
+  /** Unique sanitized method names keyed by method signature */
+  methodSignatureToSanitizedMethodName: Record<string, string>
   /** Unique sanitized type names keyed by raw struct name */
   structNameToSafeName: Record<string, string>
   sanitizer: Sanitizer
@@ -36,7 +37,7 @@ export const createGeneratorContext = (app: Arc56Contract, options: GeneratorOpt
     assertUsableIdentifierName(method.name)
   }
   const methodSignatures = app.methods.map((method) => new ABIMethod(method).getSignature())
-  const methodSignatureToUniqueName = app.methods.reduce(
+  const methodSignatureToRawUniqueName = app.methods.reduce(
     (acc, method, index) => {
       const signature = methodSignatures[index]
       acc[signature] = app.methods.some((other) => other.name === method.name && other !== method) ? signature : method.name
@@ -44,8 +45,8 @@ export const createGeneratorContext = (app: Arc56Contract, options: GeneratorOpt
     },
     {} as Record<string, string>,
   )
-  const uniqueMethodNames = getUniqueMethodNames(
-    methodSignatures.map((signature) => methodSignatureToUniqueName[signature]),
+  const sanitizedMethodNames = getUniqueMethodNames(
+    methodSignatures.map((signature) => methodSignatureToRawUniqueName[signature]),
     sanitizer,
   )
   const structNames = Object.keys(app.structs)
@@ -56,8 +57,10 @@ export const createGeneratorContext = (app: Arc56Contract, options: GeneratorOpt
     app,
     name: sanitizer.makeSafeTypeIdentifier(app.name, { allowEmpty: true }),
     callConfig: getCallConfigSummary(app),
-    methodSignatureToUniqueName,
-    methodSignatureToSafeMethodName: Object.fromEntries(methodSignatures.map((signature, index) => [signature, uniqueMethodNames[index]])),
+    methodSignatureToRawUniqueName,
+    methodSignatureToSanitizedMethodName: Object.fromEntries(
+      methodSignatures.map((signature, index) => [signature, sanitizedMethodNames[index]]),
+    ),
     structNameToSafeName: Object.fromEntries(structNames.map((name, index) => [name, uniqueStructNames[index]])),
     mode: options.mode,
   }
