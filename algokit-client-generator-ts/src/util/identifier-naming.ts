@@ -197,6 +197,7 @@ export const toSafePascalCaseTypeIdentifier = (value: string, options?: { allowE
 }
 
 export const toPreservedTypeIdentifier = (value: string, options?: { allowEmpty?: boolean }) => {
+  if (!hasUsableIdentifierCharacters(normalizeIdentifier(value))) return options?.allowEmpty ? '' : '_'
   const { replaced } = normalizeAndReplaceInvalid(value, options)
   if (replaced === '') return ''
   return avoidReservedTypeName(ensureIdentifierStart(replaced))

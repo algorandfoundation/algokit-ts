@@ -3,6 +3,7 @@ import ts from 'typescript'
 import { describe, expect, test } from 'vitest'
 import { Arc56Contract } from '@algorandfoundation/algokit-utils/types/app-arc56'
 import { getStateNames } from '../client/helpers/state-names'
+import { validateApplicationJson } from '../schema/load'
 import {
   isSafeVariableIdentifier,
   isValidIdentifier,
@@ -396,6 +397,41 @@ describe('Unicode identifiers', () => {
       expect(code).toContain('"???"')
       expect(transpileClient(code).syntaxErrors).toEqual([])
       expect(typeCheckGeneratedClients({ punctuation: code })).toEqual([])
+    },
+    30_000,
+  )
+
+  test.each(['full', 'minimal'] as const)(
+    'preserves punctuation-only struct names without type collisions in %s mode',
+    (mode) => {
+      const input = structuredClone(unicodeSpec)
+      input.structs = {
+        '!!!': [{ name: 'value', type: 'uint64' }],
+        '???': [{ name: 'value', type: 'string' }],
+        _: [{ name: 'value', type: 'bool' }],
+      }
+      input.methods = [
+        {
+          name: 'get',
+          args: [
+            { name: 'first', type: '(uint64)', struct: '!!!' },
+            { name: 'second', type: '(string)', struct: '???' },
+          ],
+          returns: { type: '(bool)', struct: '_' },
+          actions: { create: [], call: ['NoOp'] },
+        },
+      ]
+      const spec = validateApplicationJson(input, 'punctuation.arc56.json')
+      const code = generateClient(spec, { preserveNames: true, mode })
+      expect(code).toContain('export type _ =')
+      expect(code).toContain('export type _1 =')
+      expect(code).toContain('export type _2 =')
+      expect(code).toContain('first: _1')
+      expect(code).toContain('second: _2')
+      expect(code).toContain("APP_SPEC.structs['!!!']")
+      expect(code).toContain("APP_SPEC.structs['???']")
+      expect(getDuplicateDeclarationNames(code)).toEqual([])
+      expect(typeCheckGeneratedClients({ struct_names: code })).toEqual([])
     },
     30_000,
   )
