@@ -85,6 +85,7 @@ const avoidReservedTypeName = (value: string): string => (RESERVED_TYPE_NAMES.ha
 /** Converts a value to a valid TypeScript variable identifier without changing the casing of valid characters, suffixing reserved words with an underscore */
 export const toPreservedVariableIdentifier = (value: string): string => {
   if (isSafeVariableIdentifier(value)) return value
+  if (!hasUsableIdentifierCharacters(normalizeIdentifier(value))) return '_'
   const { replaced } = normalizeAndReplaceInvalid(value)
   return avoidReservedWord(ensureIdentifierStart(replaced))
 }

@@ -290,8 +290,8 @@ describe('Unicode identifiers', () => {
     expect(isSafeVariableIdentifier(result)).toBe(true)
   })
 
-  test.each(['', '!!!', ' ', '\u{1f600}'])('toPreservedVariableIdentifier rejects %j', (value) => {
-    expect(() => toPreservedVariableIdentifier(value)).toThrow('has no characters that can be used in an identifier')
+  test.each(['', '!!!', ' ', '\u{1f600}'])('toPreservedVariableIdentifier gives %j a safe fallback', (value) => {
+    expect(toPreservedVariableIdentifier(value)).toBe('_')
   })
 
   test('camel/pascal casing supports Unicode case and combining marks', () => {
@@ -370,16 +370,45 @@ describe('Unicode identifiers', () => {
     expect(Object.values(names.maps)).toEqual(['fooMap1'])
   })
 
-  test('names without usable characters are rejected', () => {
+  test.each(['full', 'minimal'] as const)(
+    'preserves punctuation-only method, argument and struct field names in %s mode',
+    (mode) => {
+      const spec = structuredClone(unicodeSpec)
+      spec.structs = {
+        S: [
+          { name: '!!!', type: 'uint64' },
+          { name: '???', type: 'string' },
+        ],
+      }
+      spec.methods = [
+        {
+          name: '!!!',
+          args: [
+            { name: '!!!', type: '(uint64,string)', struct: 'S' },
+            { name: '???', type: 'uint64' },
+          ],
+          returns: { type: 'void' },
+          actions: { create: [], call: ['NoOp'] },
+        },
+      ]
+      const code = generateClient(spec, { preserveNames: true, mode })
+      expect(code).toContain('"!!!"')
+      expect(code).toContain('"???"')
+      expect(transpileClient(code).syntaxErrors).toEqual([])
+      expect(typeCheckGeneratedClients({ punctuation: code })).toEqual([])
+    },
+    30_000,
+  )
+
+  test('default mode rejects struct field names without usable characters', () => {
     const spec = structuredClone(unicodeSpec)
     spec.structs = { S: [{ name: '!', type: 'uint64' }] }
     spec.methods = []
     const error = 'has no characters that can be used in an identifier'
     expect(() => generateClient(spec, { preserveNames: false, mode: 'full' })).toThrow(error)
-    expect(() => generateClient(spec, { preserveNames: true, mode: 'full' })).toThrow(error)
   })
 
-  test.each([false, true])('overloaded methods without usable characters are rejected with preserveNames %s', (preserveNames) => {
+  test.each([false, true])('overloaded punctuation-only method names with preserveNames %s', (preserveNames) => {
     const spec = {
       arcs: [],
       name: 'OverloadedInvalidMethod',
@@ -395,7 +424,14 @@ describe('Unicode identifiers', () => {
       },
       bareActions: { create: [], call: [] },
     } as unknown as Arc56Contract
-    expect(() => generateClient(spec, { preserveNames, mode: 'full' })).toThrow('has no characters that can be used in an identifier')
+    if (!preserveNames) {
+      expect(() => generateClient(spec, { preserveNames, mode: 'full' })).toThrow('has no characters that can be used in an identifier')
+    } else {
+      const code = generateClient(spec, { preserveNames, mode: 'full' })
+      expect(code).toContain('"!!!(uint64)void"')
+      expect(code).toContain('"!!!(string)void"')
+      expect(typeCheckGeneratedClients({ overloaded: code })).toEqual([])
+    }
   })
 
   test('contract names without usable characters leave the generated names unprefixed', () => {

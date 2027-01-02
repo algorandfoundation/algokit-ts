@@ -33,8 +33,10 @@ export type GeneratorOptions = {
 export const createGeneratorContext = (app: Arc56Contract, options: GeneratorOptions): GeneratorContext => {
   const sanitizer = getSanitizer(options)
   // Validate raw method names before overloads replace them with ABI signatures
-  for (const method of app.methods) {
-    assertUsableIdentifierName(method.name)
+  if (!options.preserveNames) {
+    for (const method of app.methods) {
+      assertUsableIdentifierName(method.name)
+    }
   }
   const methodSignatures = app.methods.map((method) => new ABIMethod(method).getSignature())
   const methodSignatureToRawUniqueName = app.methods.reduce(
