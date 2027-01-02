@@ -1,6 +1,6 @@
 ## Features
 
-- Support valid Unicode TypeScript identifiers (NFKC-normalized, including combining marks) across structs, fields, methods, arguments and state names, and reject names without any usable identifier characters. Contract names are only used as a prefix and template-variable keys are kept verbatim, so those are exempt from rejection.
+- Support valid Unicode TypeScript identifiers (NFKC-normalized, including combining marks) across structs, fields, methods, arguments and state names. Default sanitization rejects names without usable identifier characters; with `preserveNames`, property and method names are preserved and struct type names use a safe fallback. Contract names are only used as a prefix and template-variable keys are kept verbatim, so those are exempt from rejection.
 
 ## Fixes
 
