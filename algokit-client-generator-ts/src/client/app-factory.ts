@@ -4,6 +4,7 @@ import { GeneratorContext } from './generator-context'
 import { getCreateOnCompleteOptions } from './deploy-types'
 import { ABIMethod } from 'algosdk'
 import { Method } from '@algorandfoundation/algokit-utils/types/app-arc56'
+import { getMethodNames } from './helpers/method-metadata'
 
 export function* appFactory(ctx: GeneratorContext): DocumentParts {
   const { app, name } = ctx
@@ -230,7 +231,7 @@ function* bareMethodCallParams({
 }
 
 function* abiMethodCallParams({
-  generator: { app, methodSignatureToUniqueName, name, sanitizer },
+  generator,
   method,
   description,
   verb,
@@ -244,8 +245,8 @@ function* abiMethodCallParams({
   type: 'params' | 'createTransaction' | 'send'
   includeCompilation?: boolean
 }) {
+  const { app, name, sanitizer } = generator
   const methodSig = new ABIMethod(method).getSignature()
-  const uniqueName = methodSignatureToUniqueName[methodSig]
   const onComplete = verb === 'create' ? getCreateOnCompleteOptions(methodSig, app) : undefined
   yield* jsDoc({
     description: `${description} using the ${methodSig} ABI method.`,
@@ -255,10 +256,9 @@ function* abiMethodCallParams({
     },
     returns: `The ${verb} ${type === 'params' ? 'params' : type === 'createTransaction' ? 'transaction' : 'result'}${method?.returns?.desc ? `: ${method.returns.desc}` : ''}`,
   })
-  const methodName = sanitizer.makeSafeMethodIdentifier(uniqueName)
-  const methodNameAccessor = sanitizer.getSafeMemberAccessor(methodName)
+  const { declarationName: methodName, accessor: methodNameAccessor } = getMethodNames(generator, methodSig)
   const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(methodSig)
-  yield `${methodName}: ${type === 'send' ? 'async ' : ''}(params: CallParams<${name}Args['obj']['${methodSigSafe}'] | ${name}Args['tuple']['${methodSigSafe}']>${
+  yield `${methodName}: ${type === 'send' ? 'async ' : ''}(params: CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]>${
     includeCompilation ? ' &' + ' AppClientCompilationParams' : ''
   }${
     verb === 'create' ? ' & CreateSchema' : ''
@@ -270,7 +270,7 @@ function* abiMethodCallParams({
   } else {
     yield* indent(
       `const result = await this.appFactory.send.create(${name}ParamsFactory.${verb}${methodNameAccessor}(params))`,
-      `return { result: { ...result.result, return: result.result.return as unknown as (undefined | ${name}Returns['${methodSigSafe}']) }, appClient: new ${name}Client(result.appClient) }`,
+      `return { result: { ...result.result, return: result.result.return as unknown as (undefined | ${name}Returns[${methodSigSafe}]) }, appClient: new ${name}Client(result.appClient) }`,
     )
   }
   yield '},'

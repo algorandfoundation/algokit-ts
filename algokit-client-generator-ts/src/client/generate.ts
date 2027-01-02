@@ -9,13 +9,18 @@ import { appTypes } from './app-types'
 import { callComposerType } from './call-composer-types'
 import { Arc56Contract, ProgramSourceInfo, StructField } from '@algorandfoundation/algokit-utils/types/app-arc56'
 import { appFactory } from './app-factory'
-import { Sanitizer } from '../util/sanitization'
+import { getUniquePropertyNames, Sanitizer } from '../util/sanitization'
+import { toLiteral } from '../util/source-escaping'
 
 function convertStructs(s: StructField[], sanitizer: Sanitizer): StructField[] {
+  const names = getUniquePropertyNames(
+    s.map((field) => field.name),
+    sanitizer,
+  )
   return s.map(
-    ({ name, type }) =>
+    ({ type }, index) =>
       ({
-        name: sanitizer.makeSafePropertyIdentifier(name),
+        name: names[index],
         type: typeof type === 'string' ? type : convertStructs(type, sanitizer),
       }) satisfies StructField,
   )
@@ -90,7 +95,7 @@ export function* generate(app: Arc56Contract, options?: Partial<GeneratorOptions
   reduceAppSpec.structs = Object.fromEntries(
     Object.keys(reduceAppSpec.structs).map((key) => [key, convertStructs(reduceAppSpec.structs[key], ctx.sanitizer)]),
   )
-  yield* inline('export const APP_SPEC: Arc56Contract = ', JSON.stringify(reduceAppSpec), ' as unknown as Arc56Contract')
+  yield* inline('export const APP_SPEC: Arc56Contract = ', toLiteral(reduceAppSpec), ' as unknown as Arc56Contract')
   yield NewLine
 
   yield* utilityTypes()

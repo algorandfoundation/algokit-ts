@@ -3,6 +3,7 @@ import { GeneratorContext } from './generator-context'
 import { BARE_CALL, MethodList } from './helpers/get-call-config-summary'
 import { getCallOnCompleteOptions } from './deploy-types'
 import { ABIMethod, ABIMethodParams } from 'algosdk'
+import { getMethodNames } from './helpers/method-metadata'
 
 export function* composeMethod(ctx: GeneratorContext): DocumentParts {
   const { name, callConfig } = ctx
@@ -68,7 +69,8 @@ export function* composeMethod(ctx: GeneratorContext): DocumentParts {
   yield DecIndentAndCloseBlock
 }
 
-function* callComposerNoops({ app, name, callConfig, methodSignatureToUniqueName, sanitizer }: GeneratorContext): DocumentParts {
+function* callComposerNoops(ctx: GeneratorContext): DocumentParts {
+  const { app, name, callConfig, sanitizer } = ctx
   if (callConfig.callMethods.includes(BARE_CALL)) {
     yield* jsDoc(`Add a bare method call to the ${app.name} contract`)
     yield `bare(params: AppClientBareCallParams & ${getCallOnCompleteOptions(BARE_CALL, app).type}) {`
@@ -80,17 +82,16 @@ function* callComposerNoops({ app, name, callConfig, methodSignatureToUniqueName
   }
 
   for (const methodSignature of callConfig.callMethods.filter((m) => m !== BARE_CALL).map((m) => m as string)) {
-    const methodName = sanitizer.makeSafeMethodIdentifier(methodSignatureToUniqueName[methodSignature])
+    const { declarationName: methodName, accessor: methodNameAccessor } = getMethodNames(ctx, methodSignature)
     const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(methodSignature)
-    const methodNameAccessor = sanitizer.getSafeMemberAccessor(methodName)
     // Skip methods which don't support a no_op call config
     if (!callConfig.callMethods.includes(methodSignature)) continue
     yield* jsDoc(`Add a ${methodSignature} method call against the ${app.name} contract`)
-    yield `${methodName}(params: CallParams<${name}Args['obj']['${methodSigSafe}'] | ${name}Args['tuple']['${methodSigSafe}']> & ${getCallOnCompleteOptions(methodSignature, app).type}) {`
+    yield `${methodName}(params: CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]> & ${getCallOnCompleteOptions(methodSignature, app).type}) {`
     yield IncIndent
     yield `promiseChain = promiseChain.then(async () => composer.addAppCallMethodCall(await client.params${methodNameAccessor}(params)))`
     const outputTypeName = app.methods.find((m: ABIMethodParams) => new ABIMethod(m).getSignature() === methodSignature)?.returns.type
-    yield `resultMappers.push(${outputTypeName && outputTypeName !== 'void' ? `(v) => client.decodeReturnValue('${methodSigSafe}', v)` : 'undefined'})`
+    yield `resultMappers.push(${outputTypeName && outputTypeName !== 'void' ? `(v) => client.decodeReturnValue(${methodSigSafe}, v)` : 'undefined'})`
     yield `return this`
     yield DecIndent
     yield '},'
@@ -108,11 +109,12 @@ function* callComposerClearState({ app }: GeneratorContext): DocumentParts {
 }
 
 function* callComposerOperationMethods(
-  { app, name, methodSignatureToUniqueName, sanitizer }: GeneratorContext,
+  ctx: GeneratorContext,
   methods: MethodList,
   verb: 'update' | 'optIn' | 'closeOut' | 'delete',
   includeCompilation?: boolean,
 ): DocumentParts {
+  const { app, name, sanitizer } = ctx
   const callType = verb === 'update' ? 'Update' : verb === 'delete' ? 'Delete' : 'Call'
   if (methods.length) {
     yield `get ${verb}() {`
@@ -128,15 +130,13 @@ function* callComposerOperationMethods(
         yield DecIndent
         yield '},'
       } else {
-        const uniqueName = methodSignatureToUniqueName[methodSig]
-        const methodName = sanitizer.makeSafeMethodIdentifier(uniqueName)
-        const methodNameAccessor = sanitizer.getSafeMemberAccessor(methodName)
+        const { declarationName: methodName, accessor: methodNameAccessor } = getMethodNames(ctx, methodSig)
         const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(methodSig)
-        yield `${methodName}: (params: CallParams<${name}Args['obj']['${methodSigSafe}'] | ${name}Args['tuple']['${methodSigSafe}']>${includeCompilation ? ' & AppClientCompilationParams' : ''}) => {`
+        yield `${methodName}: (params: CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]>${includeCompilation ? ' & AppClientCompilationParams' : ''}) => {`
         yield IncIndent
         yield `promiseChain = promiseChain.then(async () => composer.addApp${callType}MethodCall(await client.params.${verb}${methodNameAccessor}(params)))`
         const outputTypeName = app.methods.find((m: ABIMethodParams) => new ABIMethod(m).getSignature() === methodSig)?.returns.type
-        yield `resultMappers.push(${outputTypeName && outputTypeName !== 'void' ? `(v) => client.decodeReturnValue('${methodSigSafe}', v)` : 'undefined'})`
+        yield `resultMappers.push(${outputTypeName && outputTypeName !== 'void' ? `(v) => client.decodeReturnValue(${methodSigSafe}, v)` : 'undefined'})`
         yield `return this`
         yield DecIndent
         yield '},'

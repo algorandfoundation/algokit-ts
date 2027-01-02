@@ -1,3 +1,5 @@
+import { escapeBidiControls, escapeUnpairedSurrogates } from '../util/source-escaping'
+
 export const IncIndent = Symbol('Increase Indent')
 export const DecIndent = Symbol('Decrease Indent')
 export const DecIndentAndCloseBlock = Symbol('Decrease Indent and write a closing brace')
@@ -81,31 +83,42 @@ export function* indent(...parts: Array<Part | DocumentParts>) {
   yield DecIndent
 }
 
+/** Escapes invisible source characters and unpaired surrogates so comments cannot obscure or corrupt generated code. */
+function escapeCommentText(value: string) {
+  return escapeUnpairedSurrogates(escapeBidiControls(value))
+}
+
+function* jsDocLines(text: string | string[]) {
+  const lines = (Array.isArray(text) ? text : [text]).flatMap((t) =>
+    escapeCommentText(t)
+      .replaceAll('*/', '*\\/')
+      .split(/\r\n|[\n\r\u2028\u2029]/),
+  )
+  for (const line of lines) {
+    const content = line.trimEnd()
+    yield content ? ` * ${content}` : ' *'
+  }
+}
+
 export function* jsDoc(
   docs: string | string[] | { description: string | string[]; abiDescription?: string; params?: Record<string, string>; returns?: string },
 ) {
   yield `/**`
   if (typeof docs === 'string' || Array.isArray(docs)) {
-    const description = typeof docs === 'string' ? [docs] : docs
-    for (const line of description) {
-      yield ` * ${line}`
-    }
+    yield* jsDocLines(docs)
   } else {
-    const description = typeof docs.description === 'string' ? [docs.description] : docs.description
-    for (const line of description) {
-      yield ` * ${line}`
-    }
+    yield* jsDocLines(docs.description)
     if (docs.abiDescription) {
       yield ' *'
-      yield ` * ${docs.abiDescription}`
+      yield* jsDocLines(docs.abiDescription)
     }
     if (docs.params || docs.returns) {
       yield ' *'
     }
     for (const [paramName, paramDesc] of Object.entries(docs.params ?? {})) {
-      yield ` * @param ${paramName} ${paramDesc}`
+      yield* jsDocLines(`@param ${paramName} ${paramDesc}`)
     }
-    if (docs.returns) yield ` * @returns ${docs.returns}`
+    if (docs.returns) yield* jsDocLines(`@returns ${docs.returns}`)
   }
   yield ' */'
 }

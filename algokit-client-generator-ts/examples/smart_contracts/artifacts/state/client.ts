@@ -1163,7 +1163,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `error()void` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1175,7 +1175,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `call_abi(string)string` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1197,7 +1197,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `call_abi_uint32_readonly(uint32)uint32` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1219,7 +1219,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `call_abi_uint64_readonly(uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1231,7 +1231,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `call_abi_txn(pay,string)string` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1253,7 +1253,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `default_value(string)string` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1265,7 +1265,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `default_value_int(uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1277,7 +1277,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `default_value_from_abi(string)string` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1289,7 +1289,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `default_value_from_global_state(uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1301,7 +1301,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `default_value_from_local_state(string)string` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1435,7 +1435,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `error()void` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1447,7 +1447,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `call_abi(string)string` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1469,7 +1469,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `call_abi_uint32_readonly(uint32)uint32` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1491,7 +1491,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `call_abi_uint64_readonly(uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1503,7 +1503,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `call_abi_txn(pay,string)string` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1525,7 +1525,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `default_value(string)string` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1537,7 +1537,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `default_value_int(uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1549,7 +1549,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `default_value_from_abi(string)string` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1561,7 +1561,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `default_value_from_global_state(uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1573,7 +1573,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `default_value_from_local_state(string)string` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1710,7 +1710,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `error()void` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1723,7 +1723,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `call_abi(string)string` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1747,7 +1747,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `call_abi_uint32_readonly(uint32)uint32` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1771,7 +1771,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `call_abi_uint64_readonly(uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1784,7 +1784,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `call_abi_txn(pay,string)string` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1808,7 +1808,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `default_value(string)string` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1821,7 +1821,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `default_value_int(uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1834,7 +1834,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `default_value_from_abi(string)string` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1847,7 +1847,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `default_value_from_global_state(uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1860,7 +1860,7 @@ export class StateClient {
 
     /**
      * Makes a call to the State smart contract using the `default_value_from_local_state(string)string` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1929,7 +1929,7 @@ export class StateClient {
 
   /**
    * Makes a readonly (simulated) call to the State smart contract using the `error()void` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -1942,7 +1942,7 @@ export class StateClient {
 
   /**
    * Makes a readonly (simulated) call to the State smart contract using the `call_abi(string)string` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -1955,7 +1955,7 @@ export class StateClient {
 
   /**
    * Makes a readonly (simulated) call to the State smart contract using the `call_abi_uint32_readonly(uint32)uint32` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -1968,7 +1968,7 @@ export class StateClient {
 
   /**
    * Makes a readonly (simulated) call to the State smart contract using the `call_abi_uint64_readonly(uint64)uint64` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -1981,7 +1981,7 @@ export class StateClient {
 
   /**
    * Makes a readonly (simulated) call to the State smart contract using the `call_abi_txn(pay,string)string` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -1994,7 +1994,7 @@ export class StateClient {
 
   /**
    * Makes a readonly (simulated) call to the State smart contract using the `default_value(string)string` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -2007,7 +2007,7 @@ export class StateClient {
 
   /**
    * Makes a readonly (simulated) call to the State smart contract using the `default_value_int(uint64)uint64` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -2020,7 +2020,7 @@ export class StateClient {
 
   /**
    * Makes a readonly (simulated) call to the State smart contract using the `default_value_from_abi(string)string` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -2033,7 +2033,7 @@ export class StateClient {
 
   /**
    * Makes a readonly (simulated) call to the State smart contract using the `default_value_from_global_state(uint64)uint64` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -2046,7 +2046,7 @@ export class StateClient {
 
   /**
    * Makes a readonly (simulated) call to the State smart contract using the `default_value_from_local_state(string)string` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call

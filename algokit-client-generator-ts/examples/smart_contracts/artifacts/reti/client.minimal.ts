@@ -275,9 +275,8 @@ export type ValidatorRegistryArgs = {
     }
     'getPools(uint64)(uint64,uint16,uint64)[]': {
       /**
-      * PoolInfo[] - array of pools
-      Not callable from other contracts because 1K return but can be called w/ simulate which bumps log returns
-
+       * PoolInfo[] - array of pools
+       * Not callable from other contracts because 1K return but can be called w/ simulate which bumps log returns
        */
       validatorId: bigint | number
     }
@@ -299,17 +298,15 @@ export type ValidatorRegistryArgs = {
     }
     'getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]': {
       /**
-      * The account to retrieve staked pools for.
-      ValidatorPoolKey[] - The array of staked pools for the account.
-
+       * The account to retrieve staked pools for.
+       *  ValidatorPoolKey[] - The array of staked pools for the account.
        */
       staker: string
     }
     'getTokenPayoutRatio(uint64)(uint64[24],uint64)': {
       /**
-      * The id of the validator.
-      PoolTokenPayoutRatio - The token payout ratio for the validator.
-
+       * The id of the validator.
+       *  PoolTokenPayoutRatio - The token payout ratio for the validator.
        */
       validatorId: bigint | number
     }
@@ -405,10 +402,9 @@ export type ValidatorRegistryArgs = {
        */
       validatorId: bigint | number
       /**
-      * only if validator has gating to enter - this is asset id or nfd id that corresponds to gating.
-      Txn sender is factored in as well if that is part of gating.
-      *
-
+       * only if validator has gating to enter - this is asset id or nfd id that corresponds to gating.
+       * Txn sender is factored in as well if that is part of gating.
+       * *
        */
       valueToVerify: bigint | number
     }
@@ -436,9 +432,8 @@ export type ValidatorRegistryArgs = {
        */
       validatorCommission: bigint | number
       /**
-      * if the pool was in saturated state, the amount sent back to the fee sink.
-      seen as 'accounted for/pending spent')
-
+       * if the pool was in saturated state, the amount sent back to the fee sink.
+       * seen as 'accounted for/pending spent')
        */
       saturatedBurnToFeeSink: bigint | number
     }
@@ -751,9 +746,8 @@ export type ValidatorRegistryTypes = {
       argsObj: ValidatorRegistryArgs['obj']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)']
       argsTuple: ValidatorRegistryArgs['tuple']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)']
       /**
-      * ValidatorPoolKey, boolean, boolean - The pool for the staker, true/false on whether the staker is 'new'
-      to this VALIDATOR, and true/false if staker is new to the protocol.
-
+       * ValidatorPoolKey, boolean, boolean - The pool for the staker, true/false on whether the staker is 'new'
+       * to this VALIDATOR, and true/false if staker is new to the protocol.
        */
       returns: ValidatorRegistryReturns['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)']
     }>
@@ -895,14 +889,13 @@ export abstract class ValidatorRegistryParamsFactory {
   /**
    * Constructs a no op call for the getMbrAmounts()(uint64,uint64,uint64,uint64) ABI method
    *
-  * Returns the MBR amounts needed for various actions:
-  [
-  addValidatorMbr: uint64 - mbr needed to add a new validator - paid to validator contract
-  addPoolMbr: uint64 - mbr needed to add a new pool - paid to validator
-  poolInitMbr: uint64 - mbr needed to initStorage() of pool - paid to pool itself
-  addStakerMbr: uint64 - mbr staker needs to add to first staking payment (stays w/ validator)
-  ]
-
+   * Returns the MBR amounts needed for various actions:
+   * [
+   *  addValidatorMbr: uint64 - mbr needed to add a new validator - paid to validator contract
+   *  addPoolMbr: uint64 - mbr needed to add a new pool - paid to validator
+   *  poolInitMbr: uint64 - mbr needed to initStorage() of pool - paid to pool itself
+   *  addStakerMbr: uint64 - mbr staker needs to add to first staking payment (stays w/ validator)
+   * ]
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
@@ -1001,10 +994,9 @@ export abstract class ValidatorRegistryParamsFactory {
   /**
    * Constructs a no op call for the getPoolAppId(uint64,uint64)uint64 ABI method
    *
-  * getPoolAppId is useful for callers to determine app to call for removing stake if they don't have staking or
-  want to get staker list for an account.  The staking pool also uses it to get the app id of staking pool 1
-  (which contains reward tokens if being used) so that the amount available can be determined.
-
+   * getPoolAppId is useful for callers to determine app to call for removing stake if they don't have staking or
+   * want to get staker list for an account.  The staking pool also uses it to get the app id of staking pool 1
+   * (which contains reward tokens if being used) so that the amount available can be determined.
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
@@ -1032,10 +1024,9 @@ export abstract class ValidatorRegistryParamsFactory {
   /**
    * Constructs a no op call for the getCurMaxStakePerPool(uint64)uint64 ABI method
    *
-  * Calculate the maximum stake per pool for a given validator.
-  Normally this would be maxAlgoPerPool, but it should also never go above MaxAllowedStake / numPools so
-  as pools are added the max allowed per pool can reduce.
-
+   * Calculate the maximum stake per pool for a given validator.
+   * Normally this would be maxAlgoPerPool, but it should also never go above MaxAllowedStake / numPools so
+   * as pools are added the max allowed per pool can reduce.
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
@@ -1080,9 +1071,8 @@ export abstract class ValidatorRegistryParamsFactory {
   /**
    * Constructs a no op call for the getTokenPayoutRatio(uint64)(uint64[24],uint64) ABI method
    *
-  * Retrieves the token payout ratio for a given validator - returning the pool ratios of whole so that token
-  payouts across pools can be based on a stable snaphost of stake.
-
+   * Retrieves the token payout ratio for a given validator - returning the pool ratios of whole so that token
+   * payouts across pools can be based on a stable snaphost of stake.
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
@@ -1123,9 +1113,8 @@ export abstract class ValidatorRegistryParamsFactory {
   /**
    * Constructs a no op call for the addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64 ABI method
    *
-  * Adds a new validator
-  Requires at least 10 ALGO as the 'fee' for the transaction to help dissuade spammed validator adds.
-
+   * Adds a new validator
+   * Requires at least 10 ALGO as the 'fee' for the transaction to help dissuade spammed validator adds.
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
@@ -1140,9 +1129,8 @@ export abstract class ValidatorRegistryParamsFactory {
   /**
    * Constructs a no op call for the changeValidatorManager(uint64,address)void ABI method
    *
-  * Changes the Validator manager for a specific Validator id.
-  [ ONLY OWNER CAN CHANGE ]
-
+   * Changes the Validator manager for a specific Validator id.
+   * [ ONLY OWNER CAN CHANGE ]
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
@@ -1157,9 +1145,8 @@ export abstract class ValidatorRegistryParamsFactory {
   /**
    * Constructs a no op call for the changeValidatorSunsetInfo(uint64,uint64,uint64)void ABI method
    *
-  * Updates the sunset information for a given validator.
-  [ ONLY OWNER CAN CHANGE ]
-
+   * Updates the sunset information for a given validator.
+   * [ ONLY OWNER CAN CHANGE ]
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
@@ -1174,9 +1161,8 @@ export abstract class ValidatorRegistryParamsFactory {
   /**
    * Constructs a no op call for the changeValidatorNFD(uint64,uint64,string)void ABI method
    *
-  * Changes the NFD for a validator in the validatorList contract.
-  [ ONLY OWNER CAN CHANGE ]
-
+   * Changes the NFD for a validator in the validatorList contract.
+   * [ ONLY OWNER CAN CHANGE ]
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
@@ -1191,9 +1177,8 @@ export abstract class ValidatorRegistryParamsFactory {
   /**
    * Constructs a no op call for the changeValidatorCommissionAddress(uint64,address)void ABI method
    *
-  * Change the commission address that validator rewards are sent to.
-      [ ONLY OWNER CAN CHANGE ]
-
+   * Change the commission address that validator rewards are sent to.
+   *      [ ONLY OWNER CAN CHANGE ]
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
@@ -1208,9 +1193,8 @@ export abstract class ValidatorRegistryParamsFactory {
   /**
    * Constructs a no op call for the changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void ABI method
    *
-  * Allow the additional rewards (gating entry, additional token rewards) information be changed at will.
-  [ ONLY OWNER CAN CHANGE ]
-
+   * Allow the additional rewards (gating entry, additional token rewards) information be changed at will.
+   * [ ONLY OWNER CAN CHANGE ]
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
@@ -1225,12 +1209,11 @@ export abstract class ValidatorRegistryParamsFactory {
   /**
    * Constructs a no op call for the addPool(pay,uint64,uint64)(uint64,uint64,uint64) ABI method
    *
-  * Adds a new pool to a validator's pool set, returning the 'key' to reference the pool in the future for staking, etc.
-  The caller must pay the cost of the validators MBR increase as well as the MBR that will be needed for the pool itself.
-  
-  
-  [ ONLY OWNER OR MANAGER CAN call ]
-
+   * Adds a new pool to a validator's pool set, returning the 'key' to reference the pool in the future for staking, etc.
+   * The caller must pay the cost of the validators MBR increase as well as the MBR that will be needed for the pool itself.
+   *
+   *
+   * [ ONLY OWNER OR MANAGER CAN call ]
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
@@ -1260,18 +1243,17 @@ export abstract class ValidatorRegistryParamsFactory {
   /**
    * Constructs a no op call for the setTokenPayoutRatio(uint64)(uint64[24],uint64) ABI method
    *
-  * setTokenPayoutRatio is called by Staking Pool # 1 (ONLY) to ask the validator (us) to calculate the ratios
-  of stake in the pools for subsequent token payouts (ie: 2 pools, '100' algo total staked, 60 in pool 1, and 40
-  in pool 2)  This is done so we have a stable snapshot of stake - taken once per epoch - only triggered by
-  pool 1 doing payout.  pools other than 1 doing payout call pool 1 to ask it do it first.
-  It would be 60/40% in the poolPctOfWhole values.  The token reward payouts then use these values instead of
-  their 'current' stake which changes as part of the payouts themselves (and people could be changing stake
-  during the epoch updates across pools)
-  
-  
-  Multiple pools will call us via pool 1 (pool2-pool1-validator, etc.) so don't assert on pool1 calling multiple
-  times in same epoch.  Just return.
-
+   * setTokenPayoutRatio is called by Staking Pool # 1 (ONLY) to ask the validator (us) to calculate the ratios
+   * of stake in the pools for subsequent token payouts (ie: 2 pools, '100' algo total staked, 60 in pool 1, and 40
+   * in pool 2)  This is done so we have a stable snapshot of stake - taken once per epoch - only triggered by
+   * pool 1 doing payout.  pools other than 1 doing payout call pool 1 to ask it do it first.
+   * It would be 60/40% in the poolPctOfWhole values.  The token reward payouts then use these values instead of
+   * their 'current' stake which changes as part of the payouts themselves (and people could be changing stake
+   * during the epoch updates across pools)
+   *
+   *
+   * Multiple pools will call us via pool 1 (pool2-pool1-validator, etc.) so don't assert on pool1 calling multiple
+   * times in same epoch.  Just return.
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
@@ -1286,10 +1268,9 @@ export abstract class ValidatorRegistryParamsFactory {
   /**
    * Constructs a no op call for the stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void ABI method
    *
-  * stakeUpdatedViaRewards is called by Staking pools to inform the validator (us) that a particular amount of total
-  stake has been added to the specified pool.  This is used to update the stats we have in our PoolInfo storage.
-  The calling App id is validated against our pool list as well.
-
+   * stakeUpdatedViaRewards is called by Staking pools to inform the validator (us) that a particular amount of total
+   * stake has been added to the specified pool.  This is used to update the stats we have in our PoolInfo storage.
+   * The calling App id is validated against our pool list as well.
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
@@ -1304,11 +1285,10 @@ export abstract class ValidatorRegistryParamsFactory {
   /**
    * Constructs a no op call for the stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void ABI method
    *
-  * stakeRemoved is called by Staking pools to inform the validator (us) that a particular amount of total stake has been removed
-  from the specified pool.  This is used to update the stats we have in our PoolInfo storage.
-  If any amount of rewardRemoved is specified, then that amount of reward is sent to the use
-  The calling App id is validated against our pool list as well.
-
+   * stakeRemoved is called by Staking pools to inform the validator (us) that a particular amount of total stake has been removed
+   * from the specified pool.  This is used to update the stats we have in our PoolInfo storage.
+   * If any amount of rewardRemoved is specified, then that amount of reward is sent to the use
+   * The calling App id is validated against our pool list as well.
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
@@ -1323,10 +1303,9 @@ export abstract class ValidatorRegistryParamsFactory {
   /**
    * Constructs a no op call for the findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool) ABI method
    *
-  * Finds the pool for a staker based on the provided validator id, staker address, and amount to stake.
-  First checks the stakers 'already staked list' for the validator preferring those (adding if possible) then adds
-  to new pool if necessary.
-
+   * Finds the pool for a staker based on the provided validator id, staker address, and amount to stake.
+   * First checks the stakers 'already staked list' for the validator preferring those (adding if possible) then adds
+   * to new pool if necessary.
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
@@ -1341,12 +1320,11 @@ export abstract class ValidatorRegistryParamsFactory {
   /**
    * Constructs a no op call for the movePoolToNode(uint64,uint64,uint64)void ABI method
    *
-  * Find the specified pool (in any node number) and move it to the specified node.
-  The pool account is forced offline if moved so prior node will still run for 320 rounds but
-  new key goes online on new node soon after (320 rounds after it goes online)
-  No-op if success, asserts if not found or can't move  (no space in target)
-  [ ONLY OWNER OR MANAGER CAN CHANGE ]
-
+   * Find the specified pool (in any node number) and move it to the specified node.
+   * The pool account is forced offline if moved so prior node will still run for 320 rounds but
+   * new key goes online on new node soon after (320 rounds after it goes online)
+   * No-op if success, asserts if not found or can't move  (no space in target)
+   * [ ONLY OWNER OR MANAGER CAN CHANGE ]
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
@@ -1361,12 +1339,11 @@ export abstract class ValidatorRegistryParamsFactory {
   /**
    * Constructs a no op call for the emptyTokenRewards(uint64,address)uint64 ABI method
    *
-  * Sends the reward tokens held in pool 1 to specified receiver.
-  This is intended to be used by the owner when they want to get reward tokens 'back' which they sent to
-  the first pool (likely because validator is sunsetting.  Any tokens currently 'reserved' for stakers to claim will
-  NOT be sent as they must be held back for stakers to later claim.
-  [ ONLY OWNER CAN CALL]
-
+   * Sends the reward tokens held in pool 1 to specified receiver.
+   * This is intended to be used by the owner when they want to get reward tokens 'back' which they sent to
+   * the first pool (likely because validator is sunsetting.  Any tokens currently 'reserved' for stakers to claim will
+   * NOT be sent as they must be held back for stakers to later claim.
+   * [ ONLY OWNER CAN CALL]
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
@@ -1521,17 +1498,16 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getMbrAmounts()(uint64,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
-    * Returns the MBR amounts needed for various actions:
-    [
-    addValidatorMbr: uint64 - mbr needed to add a new validator - paid to validator contract
-    addPoolMbr: uint64 - mbr needed to add a new pool - paid to validator
-    poolInitMbr: uint64 - mbr needed to initStorage() of pool - paid to pool itself
-    addStakerMbr: uint64 - mbr staker needs to add to first staking payment (stays w/ validator)
-    ]
-
+     * Returns the MBR amounts needed for various actions:
+     * [
+     *  addValidatorMbr: uint64 - mbr needed to add a new validator - paid to validator contract
+     *  addPoolMbr: uint64 - mbr needed to add a new pool - paid to validator
+     *  poolInitMbr: uint64 - mbr needed to initStorage() of pool - paid to pool itself
+     *  addStakerMbr: uint64 - mbr staker needs to add to first staking payment (stays w/ validator)
+     * ]
      *
      * @param params The params for the smart contract call
      * @returns The call params
@@ -1542,7 +1518,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Returns the protocol constraints so that UIs can limit what users specify for validator configuration parameters.
@@ -1556,7 +1532,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getNumValidators()uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Returns the current number of validators
@@ -1570,7 +1546,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1582,7 +1558,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getValidatorState(uint64)(uint16,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1594,7 +1570,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getValidatorOwnerAndManager(uint64)(address,address)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1606,7 +1582,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getPools(uint64)(uint64,uint16,uint64)[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Return list of all pools for this validator.
@@ -1620,13 +1596,12 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getPoolAppId(uint64,uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
-    * getPoolAppId is useful for callers to determine app to call for removing stake if they don't have staking or
-    want to get staker list for an account.  The staking pool also uses it to get the app id of staking pool 1
-    (which contains reward tokens if being used) so that the amount available can be determined.
-
+     * getPoolAppId is useful for callers to determine app to call for removing stake if they don't have staking or
+     * want to get staker list for an account.  The staking pool also uses it to get the app id of staking pool 1
+     * (which contains reward tokens if being used) so that the amount available can be determined.
      *
      * @param params The params for the smart contract call
      * @returns The call params
@@ -1637,7 +1612,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1649,13 +1624,12 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getCurMaxStakePerPool(uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
-    * Calculate the maximum stake per pool for a given validator.
-    Normally this would be maxAlgoPerPool, but it should also never go above MaxAllowedStake / numPools so
-    as pools are added the max allowed per pool can reduce.
-
+     * Calculate the maximum stake per pool for a given validator.
+     * Normally this would be maxAlgoPerPool, but it should also never go above MaxAllowedStake / numPools so
+     * as pools are added the max allowed per pool can reduce.
      *
      * @param params The params for the smart contract call
      * @returns The call params
@@ -1666,7 +1640,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `doesStakerNeedToPayMBR(address)bool` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Helper callers can call w/ simulate to determine if 'AddStaker' MBR should be included w/ staking amount
@@ -1680,7 +1654,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Retrieves the staked pools for an account.
@@ -1694,12 +1668,11 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getTokenPayoutRatio(uint64)(uint64[24],uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
-    * Retrieves the token payout ratio for a given validator - returning the pool ratios of whole so that token
-    payouts across pools can be based on a stable snaphost of stake.
-
+     * Retrieves the token payout ratio for a given validator - returning the pool ratios of whole so that token
+     * payouts across pools can be based on a stable snaphost of stake.
      *
      * @param params The params for the smart contract call
      * @returns The call params
@@ -1710,7 +1683,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getNodePoolAssignments(uint64)((uint64[3])[8])` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1722,7 +1695,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getNFDRegistryID()uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1735,9 +1708,8 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64` ABI method.
      *
-    * Adds a new validator
-    Requires at least 10 ALGO as the 'fee' for the transaction to help dissuade spammed validator adds.
-
+     * Adds a new validator
+     * Requires at least 10 ALGO as the 'fee' for the transaction to help dissuade spammed validator adds.
      *
      * @param params The params for the smart contract call
      * @returns The call params: uint64 validator id
@@ -1749,9 +1721,8 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `changeValidatorManager(uint64,address)void` ABI method.
      *
-    * Changes the Validator manager for a specific Validator id.
-    [ ONLY OWNER CAN CHANGE ]
-
+     * Changes the Validator manager for a specific Validator id.
+     * [ ONLY OWNER CAN CHANGE ]
      *
      * @param params The params for the smart contract call
      * @returns The call params
@@ -1763,9 +1734,8 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `changeValidatorSunsetInfo(uint64,uint64,uint64)void` ABI method.
      *
-    * Updates the sunset information for a given validator.
-    [ ONLY OWNER CAN CHANGE ]
-
+     * Updates the sunset information for a given validator.
+     * [ ONLY OWNER CAN CHANGE ]
      *
      * @param params The params for the smart contract call
      * @returns The call params
@@ -1777,9 +1747,8 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `changeValidatorNFD(uint64,uint64,string)void` ABI method.
      *
-    * Changes the NFD for a validator in the validatorList contract.
-    [ ONLY OWNER CAN CHANGE ]
-
+     * Changes the NFD for a validator in the validatorList contract.
+     * [ ONLY OWNER CAN CHANGE ]
      *
      * @param params The params for the smart contract call
      * @returns The call params
@@ -1791,9 +1760,8 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `changeValidatorCommissionAddress(uint64,address)void` ABI method.
      *
-    * Change the commission address that validator rewards are sent to.
-        [ ONLY OWNER CAN CHANGE ]
-
+     * Change the commission address that validator rewards are sent to.
+     *      [ ONLY OWNER CAN CHANGE ]
      *
      * @param params The params for the smart contract call
      * @returns The call params
@@ -1805,9 +1773,8 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void` ABI method.
      *
-    * Allow the additional rewards (gating entry, additional token rewards) information be changed at will.
-    [ ONLY OWNER CAN CHANGE ]
-
+     * Allow the additional rewards (gating entry, additional token rewards) information be changed at will.
+     * [ ONLY OWNER CAN CHANGE ]
      *
      * @param params The params for the smart contract call
      * @returns The call params
@@ -1819,12 +1786,11 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `addPool(pay,uint64,uint64)(uint64,uint64,uint64)` ABI method.
      *
-    * Adds a new pool to a validator's pool set, returning the 'key' to reference the pool in the future for staking, etc.
-    The caller must pay the cost of the validators MBR increase as well as the MBR that will be needed for the pool itself.
-    
-    
-    [ ONLY OWNER OR MANAGER CAN call ]
-
+     * Adds a new pool to a validator's pool set, returning the 'key' to reference the pool in the future for staking, etc.
+     * The caller must pay the cost of the validators MBR increase as well as the MBR that will be needed for the pool itself.
+     *
+     *
+     * [ ONLY OWNER OR MANAGER CAN call ]
      *
      * @param params The params for the smart contract call
      * @returns The call params: ValidatorPoolKey pool key to created pool
@@ -1848,18 +1814,17 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `setTokenPayoutRatio(uint64)(uint64[24],uint64)` ABI method.
      *
-    * setTokenPayoutRatio is called by Staking Pool # 1 (ONLY) to ask the validator (us) to calculate the ratios
-    of stake in the pools for subsequent token payouts (ie: 2 pools, '100' algo total staked, 60 in pool 1, and 40
-    in pool 2)  This is done so we have a stable snapshot of stake - taken once per epoch - only triggered by
-    pool 1 doing payout.  pools other than 1 doing payout call pool 1 to ask it do it first.
-    It would be 60/40% in the poolPctOfWhole values.  The token reward payouts then use these values instead of
-    their 'current' stake which changes as part of the payouts themselves (and people could be changing stake
-    during the epoch updates across pools)
-    
-    
-    Multiple pools will call us via pool 1 (pool2-pool1-validator, etc.) so don't assert on pool1 calling multiple
-    times in same epoch.  Just return.
-
+     * setTokenPayoutRatio is called by Staking Pool # 1 (ONLY) to ask the validator (us) to calculate the ratios
+     * of stake in the pools for subsequent token payouts (ie: 2 pools, '100' algo total staked, 60 in pool 1, and 40
+     * in pool 2)  This is done so we have a stable snapshot of stake - taken once per epoch - only triggered by
+     * pool 1 doing payout.  pools other than 1 doing payout call pool 1 to ask it do it first.
+     * It would be 60/40% in the poolPctOfWhole values.  The token reward payouts then use these values instead of
+     * their 'current' stake which changes as part of the payouts themselves (and people could be changing stake
+     * during the epoch updates across pools)
+     *
+     *
+     * Multiple pools will call us via pool 1 (pool2-pool1-validator, etc.) so don't assert on pool1 calling multiple
+     * times in same epoch.  Just return.
      *
      * @param params The params for the smart contract call
      * @returns The call params: PoolTokenPayoutRatio - the finished ratio data
@@ -1871,10 +1836,9 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void` ABI method.
      *
-    * stakeUpdatedViaRewards is called by Staking pools to inform the validator (us) that a particular amount of total
-    stake has been added to the specified pool.  This is used to update the stats we have in our PoolInfo storage.
-    The calling App id is validated against our pool list as well.
-
+     * stakeUpdatedViaRewards is called by Staking pools to inform the validator (us) that a particular amount of total
+     * stake has been added to the specified pool.  This is used to update the stats we have in our PoolInfo storage.
+     * The calling App id is validated against our pool list as well.
      *
      * @param params The params for the smart contract call
      * @returns The call params
@@ -1886,11 +1850,10 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void` ABI method.
      *
-    * stakeRemoved is called by Staking pools to inform the validator (us) that a particular amount of total stake has been removed
-    from the specified pool.  This is used to update the stats we have in our PoolInfo storage.
-    If any amount of rewardRemoved is specified, then that amount of reward is sent to the use
-    The calling App id is validated against our pool list as well.
-
+     * stakeRemoved is called by Staking pools to inform the validator (us) that a particular amount of total stake has been removed
+     * from the specified pool.  This is used to update the stats we have in our PoolInfo storage.
+     * If any amount of rewardRemoved is specified, then that amount of reward is sent to the use
+     * The calling App id is validated against our pool list as well.
      *
      * @param params The params for the smart contract call
      * @returns The call params
@@ -1901,18 +1864,16 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
-    * Finds the pool for a staker based on the provided validator id, staker address, and amount to stake.
-    First checks the stakers 'already staked list' for the validator preferring those (adding if possible) then adds
-    to new pool if necessary.
-
+     * Finds the pool for a staker based on the provided validator id, staker address, and amount to stake.
+     * First checks the stakers 'already staked list' for the validator preferring those (adding if possible) then adds
+     * to new pool if necessary.
      *
      * @param params The params for the smart contract call
-    * @returns The call params: ValidatorPoolKey, boolean, boolean - The pool for the staker, true/false on whether the staker is 'new'
-    to this VALIDATOR, and true/false if staker is new to the protocol.
-
+     * @returns The call params: ValidatorPoolKey, boolean, boolean - The pool for the staker, true/false on whether the staker is 'new'
+     * to this VALIDATOR, and true/false if staker is new to the protocol.
      */
     findPoolForStaker: (params: CallParams<ValidatorRegistryArgs['obj']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)'] | ValidatorRegistryArgs['tuple']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.params.call(ValidatorRegistryParamsFactory.findPoolForStaker(params))
@@ -1921,12 +1882,11 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `movePoolToNode(uint64,uint64,uint64)void` ABI method.
      *
-    * Find the specified pool (in any node number) and move it to the specified node.
-    The pool account is forced offline if moved so prior node will still run for 320 rounds but
-    new key goes online on new node soon after (320 rounds after it goes online)
-    No-op if success, asserts if not found or can't move  (no space in target)
-    [ ONLY OWNER OR MANAGER CAN CHANGE ]
-
+     * Find the specified pool (in any node number) and move it to the specified node.
+     * The pool account is forced offline if moved so prior node will still run for 320 rounds but
+     * new key goes online on new node soon after (320 rounds after it goes online)
+     * No-op if success, asserts if not found or can't move  (no space in target)
+     * [ ONLY OWNER OR MANAGER CAN CHANGE ]
      *
      * @param params The params for the smart contract call
      * @returns The call params
@@ -1938,12 +1898,11 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `emptyTokenRewards(uint64,address)uint64` ABI method.
      *
-    * Sends the reward tokens held in pool 1 to specified receiver.
-    This is intended to be used by the owner when they want to get reward tokens 'back' which they sent to
-    the first pool (likely because validator is sunsetting.  Any tokens currently 'reserved' for stakers to claim will
-    NOT be sent as they must be held back for stakers to later claim.
-    [ ONLY OWNER CAN CALL]
-
+     * Sends the reward tokens held in pool 1 to specified receiver.
+     * This is intended to be used by the owner when they want to get reward tokens 'back' which they sent to
+     * the first pool (likely because validator is sunsetting.  Any tokens currently 'reserved' for stakers to claim will
+     * NOT be sent as they must be held back for stakers to later claim.
+     * [ ONLY OWNER CAN CALL]
      *
      * @param params The params for the smart contract call
      * @returns The call params: uint64 the amount of reward token sent
@@ -2012,17 +1971,16 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getMbrAmounts()(uint64,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
-    * Returns the MBR amounts needed for various actions:
-    [
-    addValidatorMbr: uint64 - mbr needed to add a new validator - paid to validator contract
-    addPoolMbr: uint64 - mbr needed to add a new pool - paid to validator
-    poolInitMbr: uint64 - mbr needed to initStorage() of pool - paid to pool itself
-    addStakerMbr: uint64 - mbr staker needs to add to first staking payment (stays w/ validator)
-    ]
-
+     * Returns the MBR amounts needed for various actions:
+     * [
+     *  addValidatorMbr: uint64 - mbr needed to add a new validator - paid to validator contract
+     *  addPoolMbr: uint64 - mbr needed to add a new pool - paid to validator
+     *  poolInitMbr: uint64 - mbr needed to initStorage() of pool - paid to pool itself
+     *  addStakerMbr: uint64 - mbr staker needs to add to first staking payment (stays w/ validator)
+     * ]
      *
      * @param params The params for the smart contract call
      * @returns The call transaction
@@ -2033,7 +1991,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Returns the protocol constraints so that UIs can limit what users specify for validator configuration parameters.
@@ -2047,7 +2005,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getNumValidators()uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Returns the current number of validators
@@ -2061,7 +2019,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2073,7 +2031,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getValidatorState(uint64)(uint16,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2085,7 +2043,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getValidatorOwnerAndManager(uint64)(address,address)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2097,7 +2055,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getPools(uint64)(uint64,uint16,uint64)[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Return list of all pools for this validator.
@@ -2111,13 +2069,12 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getPoolAppId(uint64,uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
-    * getPoolAppId is useful for callers to determine app to call for removing stake if they don't have staking or
-    want to get staker list for an account.  The staking pool also uses it to get the app id of staking pool 1
-    (which contains reward tokens if being used) so that the amount available can be determined.
-
+     * getPoolAppId is useful for callers to determine app to call for removing stake if they don't have staking or
+     * want to get staker list for an account.  The staking pool also uses it to get the app id of staking pool 1
+     * (which contains reward tokens if being used) so that the amount available can be determined.
      *
      * @param params The params for the smart contract call
      * @returns The call transaction
@@ -2128,7 +2085,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2140,13 +2097,12 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getCurMaxStakePerPool(uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
-    * Calculate the maximum stake per pool for a given validator.
-    Normally this would be maxAlgoPerPool, but it should also never go above MaxAllowedStake / numPools so
-    as pools are added the max allowed per pool can reduce.
-
+     * Calculate the maximum stake per pool for a given validator.
+     * Normally this would be maxAlgoPerPool, but it should also never go above MaxAllowedStake / numPools so
+     * as pools are added the max allowed per pool can reduce.
      *
      * @param params The params for the smart contract call
      * @returns The call transaction
@@ -2157,7 +2113,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `doesStakerNeedToPayMBR(address)bool` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Helper callers can call w/ simulate to determine if 'AddStaker' MBR should be included w/ staking amount
@@ -2171,7 +2127,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Retrieves the staked pools for an account.
@@ -2185,12 +2141,11 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getTokenPayoutRatio(uint64)(uint64[24],uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
-    * Retrieves the token payout ratio for a given validator - returning the pool ratios of whole so that token
-    payouts across pools can be based on a stable snaphost of stake.
-
+     * Retrieves the token payout ratio for a given validator - returning the pool ratios of whole so that token
+     * payouts across pools can be based on a stable snaphost of stake.
      *
      * @param params The params for the smart contract call
      * @returns The call transaction
@@ -2201,7 +2156,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getNodePoolAssignments(uint64)((uint64[3])[8])` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2213,7 +2168,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getNFDRegistryID()uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2226,9 +2181,8 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64` ABI method.
      *
-    * Adds a new validator
-    Requires at least 10 ALGO as the 'fee' for the transaction to help dissuade spammed validator adds.
-
+     * Adds a new validator
+     * Requires at least 10 ALGO as the 'fee' for the transaction to help dissuade spammed validator adds.
      *
      * @param params The params for the smart contract call
      * @returns The call transaction: uint64 validator id
@@ -2240,9 +2194,8 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `changeValidatorManager(uint64,address)void` ABI method.
      *
-    * Changes the Validator manager for a specific Validator id.
-    [ ONLY OWNER CAN CHANGE ]
-
+     * Changes the Validator manager for a specific Validator id.
+     * [ ONLY OWNER CAN CHANGE ]
      *
      * @param params The params for the smart contract call
      * @returns The call transaction
@@ -2254,9 +2207,8 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `changeValidatorSunsetInfo(uint64,uint64,uint64)void` ABI method.
      *
-    * Updates the sunset information for a given validator.
-    [ ONLY OWNER CAN CHANGE ]
-
+     * Updates the sunset information for a given validator.
+     * [ ONLY OWNER CAN CHANGE ]
      *
      * @param params The params for the smart contract call
      * @returns The call transaction
@@ -2268,9 +2220,8 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `changeValidatorNFD(uint64,uint64,string)void` ABI method.
      *
-    * Changes the NFD for a validator in the validatorList contract.
-    [ ONLY OWNER CAN CHANGE ]
-
+     * Changes the NFD for a validator in the validatorList contract.
+     * [ ONLY OWNER CAN CHANGE ]
      *
      * @param params The params for the smart contract call
      * @returns The call transaction
@@ -2282,9 +2233,8 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `changeValidatorCommissionAddress(uint64,address)void` ABI method.
      *
-    * Change the commission address that validator rewards are sent to.
-        [ ONLY OWNER CAN CHANGE ]
-
+     * Change the commission address that validator rewards are sent to.
+     *      [ ONLY OWNER CAN CHANGE ]
      *
      * @param params The params for the smart contract call
      * @returns The call transaction
@@ -2296,9 +2246,8 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void` ABI method.
      *
-    * Allow the additional rewards (gating entry, additional token rewards) information be changed at will.
-    [ ONLY OWNER CAN CHANGE ]
-
+     * Allow the additional rewards (gating entry, additional token rewards) information be changed at will.
+     * [ ONLY OWNER CAN CHANGE ]
      *
      * @param params The params for the smart contract call
      * @returns The call transaction
@@ -2310,12 +2259,11 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `addPool(pay,uint64,uint64)(uint64,uint64,uint64)` ABI method.
      *
-    * Adds a new pool to a validator's pool set, returning the 'key' to reference the pool in the future for staking, etc.
-    The caller must pay the cost of the validators MBR increase as well as the MBR that will be needed for the pool itself.
-    
-    
-    [ ONLY OWNER OR MANAGER CAN call ]
-
+     * Adds a new pool to a validator's pool set, returning the 'key' to reference the pool in the future for staking, etc.
+     * The caller must pay the cost of the validators MBR increase as well as the MBR that will be needed for the pool itself.
+     *
+     *
+     * [ ONLY OWNER OR MANAGER CAN call ]
      *
      * @param params The params for the smart contract call
      * @returns The call transaction: ValidatorPoolKey pool key to created pool
@@ -2339,18 +2287,17 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `setTokenPayoutRatio(uint64)(uint64[24],uint64)` ABI method.
      *
-    * setTokenPayoutRatio is called by Staking Pool # 1 (ONLY) to ask the validator (us) to calculate the ratios
-    of stake in the pools for subsequent token payouts (ie: 2 pools, '100' algo total staked, 60 in pool 1, and 40
-    in pool 2)  This is done so we have a stable snapshot of stake - taken once per epoch - only triggered by
-    pool 1 doing payout.  pools other than 1 doing payout call pool 1 to ask it do it first.
-    It would be 60/40% in the poolPctOfWhole values.  The token reward payouts then use these values instead of
-    their 'current' stake which changes as part of the payouts themselves (and people could be changing stake
-    during the epoch updates across pools)
-    
-    
-    Multiple pools will call us via pool 1 (pool2-pool1-validator, etc.) so don't assert on pool1 calling multiple
-    times in same epoch.  Just return.
-
+     * setTokenPayoutRatio is called by Staking Pool # 1 (ONLY) to ask the validator (us) to calculate the ratios
+     * of stake in the pools for subsequent token payouts (ie: 2 pools, '100' algo total staked, 60 in pool 1, and 40
+     * in pool 2)  This is done so we have a stable snapshot of stake - taken once per epoch - only triggered by
+     * pool 1 doing payout.  pools other than 1 doing payout call pool 1 to ask it do it first.
+     * It would be 60/40% in the poolPctOfWhole values.  The token reward payouts then use these values instead of
+     * their 'current' stake which changes as part of the payouts themselves (and people could be changing stake
+     * during the epoch updates across pools)
+     *
+     *
+     * Multiple pools will call us via pool 1 (pool2-pool1-validator, etc.) so don't assert on pool1 calling multiple
+     * times in same epoch.  Just return.
      *
      * @param params The params for the smart contract call
      * @returns The call transaction: PoolTokenPayoutRatio - the finished ratio data
@@ -2362,10 +2309,9 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void` ABI method.
      *
-    * stakeUpdatedViaRewards is called by Staking pools to inform the validator (us) that a particular amount of total
-    stake has been added to the specified pool.  This is used to update the stats we have in our PoolInfo storage.
-    The calling App id is validated against our pool list as well.
-
+     * stakeUpdatedViaRewards is called by Staking pools to inform the validator (us) that a particular amount of total
+     * stake has been added to the specified pool.  This is used to update the stats we have in our PoolInfo storage.
+     * The calling App id is validated against our pool list as well.
      *
      * @param params The params for the smart contract call
      * @returns The call transaction
@@ -2377,11 +2323,10 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void` ABI method.
      *
-    * stakeRemoved is called by Staking pools to inform the validator (us) that a particular amount of total stake has been removed
-    from the specified pool.  This is used to update the stats we have in our PoolInfo storage.
-    If any amount of rewardRemoved is specified, then that amount of reward is sent to the use
-    The calling App id is validated against our pool list as well.
-
+     * stakeRemoved is called by Staking pools to inform the validator (us) that a particular amount of total stake has been removed
+     * from the specified pool.  This is used to update the stats we have in our PoolInfo storage.
+     * If any amount of rewardRemoved is specified, then that amount of reward is sent to the use
+     * The calling App id is validated against our pool list as well.
      *
      * @param params The params for the smart contract call
      * @returns The call transaction
@@ -2392,18 +2337,16 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
-    * Finds the pool for a staker based on the provided validator id, staker address, and amount to stake.
-    First checks the stakers 'already staked list' for the validator preferring those (adding if possible) then adds
-    to new pool if necessary.
-
+     * Finds the pool for a staker based on the provided validator id, staker address, and amount to stake.
+     * First checks the stakers 'already staked list' for the validator preferring those (adding if possible) then adds
+     * to new pool if necessary.
      *
      * @param params The params for the smart contract call
-    * @returns The call transaction: ValidatorPoolKey, boolean, boolean - The pool for the staker, true/false on whether the staker is 'new'
-    to this VALIDATOR, and true/false if staker is new to the protocol.
-
+     * @returns The call transaction: ValidatorPoolKey, boolean, boolean - The pool for the staker, true/false on whether the staker is 'new'
+     * to this VALIDATOR, and true/false if staker is new to the protocol.
      */
     findPoolForStaker: (params: CallParams<ValidatorRegistryArgs['obj']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)'] | ValidatorRegistryArgs['tuple']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)']> & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       return this.appClient.createTransaction.call(ValidatorRegistryParamsFactory.findPoolForStaker(params))
@@ -2412,12 +2355,11 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `movePoolToNode(uint64,uint64,uint64)void` ABI method.
      *
-    * Find the specified pool (in any node number) and move it to the specified node.
-    The pool account is forced offline if moved so prior node will still run for 320 rounds but
-    new key goes online on new node soon after (320 rounds after it goes online)
-    No-op if success, asserts if not found or can't move  (no space in target)
-    [ ONLY OWNER OR MANAGER CAN CHANGE ]
-
+     * Find the specified pool (in any node number) and move it to the specified node.
+     * The pool account is forced offline if moved so prior node will still run for 320 rounds but
+     * new key goes online on new node soon after (320 rounds after it goes online)
+     * No-op if success, asserts if not found or can't move  (no space in target)
+     * [ ONLY OWNER OR MANAGER CAN CHANGE ]
      *
      * @param params The params for the smart contract call
      * @returns The call transaction
@@ -2429,12 +2371,11 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `emptyTokenRewards(uint64,address)uint64` ABI method.
      *
-    * Sends the reward tokens held in pool 1 to specified receiver.
-    This is intended to be used by the owner when they want to get reward tokens 'back' which they sent to
-    the first pool (likely because validator is sunsetting.  Any tokens currently 'reserved' for stakers to claim will
-    NOT be sent as they must be held back for stakers to later claim.
-    [ ONLY OWNER CAN CALL]
-
+     * Sends the reward tokens held in pool 1 to specified receiver.
+     * This is intended to be used by the owner when they want to get reward tokens 'back' which they sent to
+     * the first pool (likely because validator is sunsetting.  Any tokens currently 'reserved' for stakers to claim will
+     * NOT be sent as they must be held back for stakers to later claim.
+     * [ ONLY OWNER CAN CALL]
      *
      * @param params The params for the smart contract call
      * @returns The call transaction: uint64 the amount of reward token sent
@@ -2507,17 +2448,16 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getMbrAmounts()(uint64,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
-    * Returns the MBR amounts needed for various actions:
-    [
-    addValidatorMbr: uint64 - mbr needed to add a new validator - paid to validator contract
-    addPoolMbr: uint64 - mbr needed to add a new pool - paid to validator
-    poolInitMbr: uint64 - mbr needed to initStorage() of pool - paid to pool itself
-    addStakerMbr: uint64 - mbr staker needs to add to first staking payment (stays w/ validator)
-    ]
-
+     * Returns the MBR amounts needed for various actions:
+     * [
+     *  addValidatorMbr: uint64 - mbr needed to add a new validator - paid to validator contract
+     *  addPoolMbr: uint64 - mbr needed to add a new pool - paid to validator
+     *  poolInitMbr: uint64 - mbr needed to initStorage() of pool - paid to pool itself
+     *  addStakerMbr: uint64 - mbr staker needs to add to first staking payment (stays w/ validator)
+     * ]
      *
      * @param params The params for the smart contract call
      * @returns The call result
@@ -2529,7 +2469,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Returns the protocol constraints so that UIs can limit what users specify for validator configuration parameters.
@@ -2544,7 +2484,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getNumValidators()uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Returns the current number of validators
@@ -2559,7 +2499,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2572,7 +2512,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getValidatorState(uint64)(uint16,uint64,uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2585,7 +2525,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getValidatorOwnerAndManager(uint64)(address,address)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2598,7 +2538,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getPools(uint64)(uint64,uint16,uint64)[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Return list of all pools for this validator.
@@ -2613,13 +2553,12 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getPoolAppId(uint64,uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
-    * getPoolAppId is useful for callers to determine app to call for removing stake if they don't have staking or
-    want to get staker list for an account.  The staking pool also uses it to get the app id of staking pool 1
-    (which contains reward tokens if being used) so that the amount available can be determined.
-
+     * getPoolAppId is useful for callers to determine app to call for removing stake if they don't have staking or
+     * want to get staker list for an account.  The staking pool also uses it to get the app id of staking pool 1
+     * (which contains reward tokens if being used) so that the amount available can be determined.
      *
      * @param params The params for the smart contract call
      * @returns The call result
@@ -2631,7 +2570,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2644,13 +2583,12 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getCurMaxStakePerPool(uint64)uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
-    * Calculate the maximum stake per pool for a given validator.
-    Normally this would be maxAlgoPerPool, but it should also never go above MaxAllowedStake / numPools so
-    as pools are added the max allowed per pool can reduce.
-
+     * Calculate the maximum stake per pool for a given validator.
+     * Normally this would be maxAlgoPerPool, but it should also never go above MaxAllowedStake / numPools so
+     * as pools are added the max allowed per pool can reduce.
      *
      * @param params The params for the smart contract call
      * @returns The call result
@@ -2662,7 +2600,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `doesStakerNeedToPayMBR(address)bool` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Helper callers can call w/ simulate to determine if 'AddStaker' MBR should be included w/ staking amount
@@ -2677,7 +2615,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Retrieves the staked pools for an account.
@@ -2692,12 +2630,11 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getTokenPayoutRatio(uint64)(uint64[24],uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
-    * Retrieves the token payout ratio for a given validator - returning the pool ratios of whole so that token
-    payouts across pools can be based on a stable snaphost of stake.
-
+     * Retrieves the token payout ratio for a given validator - returning the pool ratios of whole so that token
+     * payouts across pools can be based on a stable snaphost of stake.
      *
      * @param params The params for the smart contract call
      * @returns The call result
@@ -2709,7 +2646,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getNodePoolAssignments(uint64)((uint64[3])[8])` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2722,7 +2659,7 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `getNFDRegistryID()uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2736,9 +2673,8 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64` ABI method.
      *
-    * Adds a new validator
-    Requires at least 10 ALGO as the 'fee' for the transaction to help dissuade spammed validator adds.
-
+     * Adds a new validator
+     * Requires at least 10 ALGO as the 'fee' for the transaction to help dissuade spammed validator adds.
      *
      * @param params The params for the smart contract call
      * @returns The call result: uint64 validator id
@@ -2751,9 +2687,8 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `changeValidatorManager(uint64,address)void` ABI method.
      *
-    * Changes the Validator manager for a specific Validator id.
-    [ ONLY OWNER CAN CHANGE ]
-
+     * Changes the Validator manager for a specific Validator id.
+     * [ ONLY OWNER CAN CHANGE ]
      *
      * @param params The params for the smart contract call
      * @returns The call result
@@ -2766,9 +2701,8 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `changeValidatorSunsetInfo(uint64,uint64,uint64)void` ABI method.
      *
-    * Updates the sunset information for a given validator.
-    [ ONLY OWNER CAN CHANGE ]
-
+     * Updates the sunset information for a given validator.
+     * [ ONLY OWNER CAN CHANGE ]
      *
      * @param params The params for the smart contract call
      * @returns The call result
@@ -2781,9 +2715,8 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `changeValidatorNFD(uint64,uint64,string)void` ABI method.
      *
-    * Changes the NFD for a validator in the validatorList contract.
-    [ ONLY OWNER CAN CHANGE ]
-
+     * Changes the NFD for a validator in the validatorList contract.
+     * [ ONLY OWNER CAN CHANGE ]
      *
      * @param params The params for the smart contract call
      * @returns The call result
@@ -2796,9 +2729,8 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `changeValidatorCommissionAddress(uint64,address)void` ABI method.
      *
-    * Change the commission address that validator rewards are sent to.
-        [ ONLY OWNER CAN CHANGE ]
-
+     * Change the commission address that validator rewards are sent to.
+     *      [ ONLY OWNER CAN CHANGE ]
      *
      * @param params The params for the smart contract call
      * @returns The call result
@@ -2811,9 +2743,8 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void` ABI method.
      *
-    * Allow the additional rewards (gating entry, additional token rewards) information be changed at will.
-    [ ONLY OWNER CAN CHANGE ]
-
+     * Allow the additional rewards (gating entry, additional token rewards) information be changed at will.
+     * [ ONLY OWNER CAN CHANGE ]
      *
      * @param params The params for the smart contract call
      * @returns The call result
@@ -2826,12 +2757,11 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `addPool(pay,uint64,uint64)(uint64,uint64,uint64)` ABI method.
      *
-    * Adds a new pool to a validator's pool set, returning the 'key' to reference the pool in the future for staking, etc.
-    The caller must pay the cost of the validators MBR increase as well as the MBR that will be needed for the pool itself.
-    
-    
-    [ ONLY OWNER OR MANAGER CAN call ]
-
+     * Adds a new pool to a validator's pool set, returning the 'key' to reference the pool in the future for staking, etc.
+     * The caller must pay the cost of the validators MBR increase as well as the MBR that will be needed for the pool itself.
+     *
+     *
+     * [ ONLY OWNER OR MANAGER CAN call ]
      *
      * @param params The params for the smart contract call
      * @returns The call result: ValidatorPoolKey pool key to created pool
@@ -2857,18 +2787,17 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `setTokenPayoutRatio(uint64)(uint64[24],uint64)` ABI method.
      *
-    * setTokenPayoutRatio is called by Staking Pool # 1 (ONLY) to ask the validator (us) to calculate the ratios
-    of stake in the pools for subsequent token payouts (ie: 2 pools, '100' algo total staked, 60 in pool 1, and 40
-    in pool 2)  This is done so we have a stable snapshot of stake - taken once per epoch - only triggered by
-    pool 1 doing payout.  pools other than 1 doing payout call pool 1 to ask it do it first.
-    It would be 60/40% in the poolPctOfWhole values.  The token reward payouts then use these values instead of
-    their 'current' stake which changes as part of the payouts themselves (and people could be changing stake
-    during the epoch updates across pools)
-    
-    
-    Multiple pools will call us via pool 1 (pool2-pool1-validator, etc.) so don't assert on pool1 calling multiple
-    times in same epoch.  Just return.
-
+     * setTokenPayoutRatio is called by Staking Pool # 1 (ONLY) to ask the validator (us) to calculate the ratios
+     * of stake in the pools for subsequent token payouts (ie: 2 pools, '100' algo total staked, 60 in pool 1, and 40
+     * in pool 2)  This is done so we have a stable snapshot of stake - taken once per epoch - only triggered by
+     * pool 1 doing payout.  pools other than 1 doing payout call pool 1 to ask it do it first.
+     * It would be 60/40% in the poolPctOfWhole values.  The token reward payouts then use these values instead of
+     * their 'current' stake which changes as part of the payouts themselves (and people could be changing stake
+     * during the epoch updates across pools)
+     *
+     *
+     * Multiple pools will call us via pool 1 (pool2-pool1-validator, etc.) so don't assert on pool1 calling multiple
+     * times in same epoch.  Just return.
      *
      * @param params The params for the smart contract call
      * @returns The call result: PoolTokenPayoutRatio - the finished ratio data
@@ -2881,10 +2810,9 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void` ABI method.
      *
-    * stakeUpdatedViaRewards is called by Staking pools to inform the validator (us) that a particular amount of total
-    stake has been added to the specified pool.  This is used to update the stats we have in our PoolInfo storage.
-    The calling App id is validated against our pool list as well.
-
+     * stakeUpdatedViaRewards is called by Staking pools to inform the validator (us) that a particular amount of total
+     * stake has been added to the specified pool.  This is used to update the stats we have in our PoolInfo storage.
+     * The calling App id is validated against our pool list as well.
      *
      * @param params The params for the smart contract call
      * @returns The call result
@@ -2897,11 +2825,10 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void` ABI method.
      *
-    * stakeRemoved is called by Staking pools to inform the validator (us) that a particular amount of total stake has been removed
-    from the specified pool.  This is used to update the stats we have in our PoolInfo storage.
-    If any amount of rewardRemoved is specified, then that amount of reward is sent to the use
-    The calling App id is validated against our pool list as well.
-
+     * stakeRemoved is called by Staking pools to inform the validator (us) that a particular amount of total stake has been removed
+     * from the specified pool.  This is used to update the stats we have in our PoolInfo storage.
+     * If any amount of rewardRemoved is specified, then that amount of reward is sent to the use
+     * The calling App id is validated against our pool list as well.
      *
      * @param params The params for the smart contract call
      * @returns The call result
@@ -2913,18 +2840,16 @@ export class ValidatorRegistryClient {
 
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
-    * Finds the pool for a staker based on the provided validator id, staker address, and amount to stake.
-    First checks the stakers 'already staked list' for the validator preferring those (adding if possible) then adds
-    to new pool if necessary.
-
+     * Finds the pool for a staker based on the provided validator id, staker address, and amount to stake.
+     * First checks the stakers 'already staked list' for the validator preferring those (adding if possible) then adds
+     * to new pool if necessary.
      *
      * @param params The params for the smart contract call
-    * @returns The call result: ValidatorPoolKey, boolean, boolean - The pool for the staker, true/false on whether the staker is 'new'
-    to this VALIDATOR, and true/false if staker is new to the protocol.
-
+     * @returns The call result: ValidatorPoolKey, boolean, boolean - The pool for the staker, true/false on whether the staker is 'new'
+     * to this VALIDATOR, and true/false if staker is new to the protocol.
      */
     findPoolForStaker: async (params: CallParams<ValidatorRegistryArgs['obj']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)'] | ValidatorRegistryArgs['tuple']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)']> & SendParams & {onComplete?: OnApplicationComplete.NoOpOC}) => {
       const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.findPoolForStaker(params))
@@ -2934,12 +2859,11 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `movePoolToNode(uint64,uint64,uint64)void` ABI method.
      *
-    * Find the specified pool (in any node number) and move it to the specified node.
-    The pool account is forced offline if moved so prior node will still run for 320 rounds but
-    new key goes online on new node soon after (320 rounds after it goes online)
-    No-op if success, asserts if not found or can't move  (no space in target)
-    [ ONLY OWNER OR MANAGER CAN CHANGE ]
-
+     * Find the specified pool (in any node number) and move it to the specified node.
+     * The pool account is forced offline if moved so prior node will still run for 320 rounds but
+     * new key goes online on new node soon after (320 rounds after it goes online)
+     * No-op if success, asserts if not found or can't move  (no space in target)
+     * [ ONLY OWNER OR MANAGER CAN CHANGE ]
      *
      * @param params The params for the smart contract call
      * @returns The call result
@@ -2952,12 +2876,11 @@ export class ValidatorRegistryClient {
     /**
      * Makes a call to the ValidatorRegistry smart contract using the `emptyTokenRewards(uint64,address)uint64` ABI method.
      *
-    * Sends the reward tokens held in pool 1 to specified receiver.
-    This is intended to be used by the owner when they want to get reward tokens 'back' which they sent to
-    the first pool (likely because validator is sunsetting.  Any tokens currently 'reserved' for stakers to claim will
-    NOT be sent as they must be held back for stakers to later claim.
-    [ ONLY OWNER CAN CALL]
-
+     * Sends the reward tokens held in pool 1 to specified receiver.
+     * This is intended to be used by the owner when they want to get reward tokens 'back' which they sent to
+     * the first pool (likely because validator is sunsetting.  Any tokens currently 'reserved' for stakers to claim will
+     * NOT be sent as they must be held back for stakers to later claim.
+     * [ ONLY OWNER CAN CALL]
      *
      * @param params The params for the smart contract call
      * @returns The call result: uint64 the amount of reward token sent
@@ -2981,17 +2904,16 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getMbrAmounts()(uint64,uint64,uint64,uint64)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
-  * Returns the MBR amounts needed for various actions:
-  [
-  addValidatorMbr: uint64 - mbr needed to add a new validator - paid to validator contract
-  addPoolMbr: uint64 - mbr needed to add a new pool - paid to validator
-  poolInitMbr: uint64 - mbr needed to initStorage() of pool - paid to pool itself
-  addStakerMbr: uint64 - mbr staker needs to add to first staking payment (stays w/ validator)
-  ]
-
+   * Returns the MBR amounts needed for various actions:
+   * [
+   *  addValidatorMbr: uint64 - mbr needed to add a new validator - paid to validator contract
+   *  addPoolMbr: uint64 - mbr needed to add a new pool - paid to validator
+   *  poolInitMbr: uint64 - mbr needed to initStorage() of pool - paid to pool itself
+   *  addStakerMbr: uint64 - mbr staker needs to add to first staking payment (stays w/ validator)
+   * ]
    *
    * @param params The params for the smart contract call
    * @returns The call result
@@ -3003,7 +2925,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getProtocolConstraints()(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Returns the protocol constraints so that UIs can limit what users specify for validator configuration parameters.
@@ -3018,7 +2940,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getNumValidators()uint64` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Returns the current number of validators
@@ -3033,7 +2955,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getValidatorConfig(uint64)(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -3046,7 +2968,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getValidatorState(uint64)(uint16,uint64,uint64,uint64)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -3059,7 +2981,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getValidatorOwnerAndManager(uint64)(address,address)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -3072,7 +2994,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getPools(uint64)(uint64,uint16,uint64)[]` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Return list of all pools for this validator.
@@ -3087,13 +3009,12 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getPoolAppId(uint64,uint64)uint64` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
-  * getPoolAppId is useful for callers to determine app to call for removing stake if they don't have staking or
-  want to get staker list for an account.  The staking pool also uses it to get the app id of staking pool 1
-  (which contains reward tokens if being used) so that the amount available can be determined.
-
+   * getPoolAppId is useful for callers to determine app to call for removing stake if they don't have staking or
+   * want to get staker list for an account.  The staking pool also uses it to get the app id of staking pool 1
+   * (which contains reward tokens if being used) so that the amount available can be determined.
    *
    * @param params The params for the smart contract call
    * @returns The call result
@@ -3105,7 +3026,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getPoolInfo((uint64,uint64,uint64))(uint64,uint16,uint64)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -3118,13 +3039,12 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getCurMaxStakePerPool(uint64)uint64` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
-  * Calculate the maximum stake per pool for a given validator.
-  Normally this would be maxAlgoPerPool, but it should also never go above MaxAllowedStake / numPools so
-  as pools are added the max allowed per pool can reduce.
-
+   * Calculate the maximum stake per pool for a given validator.
+   * Normally this would be maxAlgoPerPool, but it should also never go above MaxAllowedStake / numPools so
+   * as pools are added the max allowed per pool can reduce.
    *
    * @param params The params for the smart contract call
    * @returns The call result
@@ -3136,7 +3056,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `doesStakerNeedToPayMBR(address)bool` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Helper callers can call w/ simulate to determine if 'AddStaker' MBR should be included w/ staking amount
@@ -3151,7 +3071,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getStakedPoolsForAccount(address)(uint64,uint64,uint64)[]` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Retrieves the staked pools for an account.
@@ -3166,12 +3086,11 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getTokenPayoutRatio(uint64)(uint64[24],uint64)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
-  * Retrieves the token payout ratio for a given validator - returning the pool ratios of whole so that token
-  payouts across pools can be based on a stable snaphost of stake.
-
+   * Retrieves the token payout ratio for a given validator - returning the pool ratios of whole so that token
+   * payouts across pools can be based on a stable snaphost of stake.
    *
    * @param params The params for the smart contract call
    * @returns The call result
@@ -3183,7 +3102,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getNodePoolAssignments(uint64)((uint64[3])[8])` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -3196,7 +3115,7 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `getNFDRegistryID()uint64` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -3209,18 +3128,16 @@ export class ValidatorRegistryClient {
 
   /**
    * Makes a readonly (simulated) call to the ValidatorRegistry smart contract using the `findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
-  * Finds the pool for a staker based on the provided validator id, staker address, and amount to stake.
-  First checks the stakers 'already staked list' for the validator preferring those (adding if possible) then adds
-  to new pool if necessary.
-
+   * Finds the pool for a staker based on the provided validator id, staker address, and amount to stake.
+   * First checks the stakers 'already staked list' for the validator preferring those (adding if possible) then adds
+   * to new pool if necessary.
    *
    * @param params The params for the smart contract call
-  * @returns The call result: ValidatorPoolKey, boolean, boolean - The pool for the staker, true/false on whether the staker is 'new'
-  to this VALIDATOR, and true/false if staker is new to the protocol.
-
+   * @returns The call result: ValidatorPoolKey, boolean, boolean - The pool for the staker, true/false on whether the staker is 'new'
+   * to this VALIDATOR, and true/false if staker is new to the protocol.
    */
   async findPoolForStaker(params: CallParams<ValidatorRegistryArgs['obj']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)'] | ValidatorRegistryArgs['tuple']['findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool)']>) {
     const result = await this.appClient.send.call(ValidatorRegistryParamsFactory.findPoolForStaker(params))
@@ -3656,14 +3573,13 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
   /**
    * Calls the getMbrAmounts()(uint64,uint64,uint64,uint64) ABI method.
    *
-  * Returns the MBR amounts needed for various actions:
-  [
-  addValidatorMbr: uint64 - mbr needed to add a new validator - paid to validator contract
-  addPoolMbr: uint64 - mbr needed to add a new pool - paid to validator
-  poolInitMbr: uint64 - mbr needed to initStorage() of pool - paid to pool itself
-  addStakerMbr: uint64 - mbr staker needs to add to first staking payment (stays w/ validator)
-  ]
-
+   * Returns the MBR amounts needed for various actions:
+   * [
+   *  addValidatorMbr: uint64 - mbr needed to add a new validator - paid to validator contract
+   *  addPoolMbr: uint64 - mbr needed to add a new pool - paid to validator
+   *  poolInitMbr: uint64 - mbr needed to initStorage() of pool - paid to pool itself
+   *  addStakerMbr: uint64 - mbr staker needs to add to first staking payment (stays w/ validator)
+   * ]
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call
@@ -3734,10 +3650,9 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
   /**
    * Calls the getPoolAppId(uint64,uint64)uint64 ABI method.
    *
-  * getPoolAppId is useful for callers to determine app to call for removing stake if they don't have staking or
-  want to get staker list for an account.  The staking pool also uses it to get the app id of staking pool 1
-  (which contains reward tokens if being used) so that the amount available can be determined.
-
+   * getPoolAppId is useful for callers to determine app to call for removing stake if they don't have staking or
+   * want to get staker list for an account.  The staking pool also uses it to get the app id of staking pool 1
+   * (which contains reward tokens if being used) so that the amount available can be determined.
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call
@@ -3757,10 +3672,9 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
   /**
    * Calls the getCurMaxStakePerPool(uint64)uint64 ABI method.
    *
-  * Calculate the maximum stake per pool for a given validator.
-  Normally this would be maxAlgoPerPool, but it should also never go above MaxAllowedStake / numPools so
-  as pools are added the max allowed per pool can reduce.
-
+   * Calculate the maximum stake per pool for a given validator.
+   * Normally this would be maxAlgoPerPool, but it should also never go above MaxAllowedStake / numPools so
+   * as pools are added the max allowed per pool can reduce.
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call
@@ -3793,9 +3707,8 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
   /**
    * Calls the getTokenPayoutRatio(uint64)(uint64[24],uint64) ABI method.
    *
-  * Retrieves the token payout ratio for a given validator - returning the pool ratios of whole so that token
-  payouts across pools can be based on a stable snaphost of stake.
-
+   * Retrieves the token payout ratio for a given validator - returning the pool ratios of whole so that token
+   * payouts across pools can be based on a stable snaphost of stake.
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call
@@ -3824,9 +3737,8 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
   /**
    * Calls the addValidator(pay,string,(uint64,address,address,uint64,uint8,address,uint64[4],uint64,uint64,uint64,uint32,uint32,address,uint64,uint64,uint8,uint64,uint64))uint64 ABI method.
    *
-  * Adds a new validator
-  Requires at least 10 ALGO as the 'fee' for the transaction to help dissuade spammed validator adds.
-
+   * Adds a new validator
+   * Requires at least 10 ALGO as the 'fee' for the transaction to help dissuade spammed validator adds.
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call
@@ -3837,9 +3749,8 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
   /**
    * Calls the changeValidatorManager(uint64,address)void ABI method.
    *
-  * Changes the Validator manager for a specific Validator id.
-  [ ONLY OWNER CAN CHANGE ]
-
+   * Changes the Validator manager for a specific Validator id.
+   * [ ONLY OWNER CAN CHANGE ]
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call
@@ -3850,9 +3761,8 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
   /**
    * Calls the changeValidatorSunsetInfo(uint64,uint64,uint64)void ABI method.
    *
-  * Updates the sunset information for a given validator.
-  [ ONLY OWNER CAN CHANGE ]
-
+   * Updates the sunset information for a given validator.
+   * [ ONLY OWNER CAN CHANGE ]
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call
@@ -3863,9 +3773,8 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
   /**
    * Calls the changeValidatorNFD(uint64,uint64,string)void ABI method.
    *
-  * Changes the NFD for a validator in the validatorList contract.
-  [ ONLY OWNER CAN CHANGE ]
-
+   * Changes the NFD for a validator in the validatorList contract.
+   * [ ONLY OWNER CAN CHANGE ]
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call
@@ -3876,9 +3785,8 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
   /**
    * Calls the changeValidatorCommissionAddress(uint64,address)void ABI method.
    *
-  * Change the commission address that validator rewards are sent to.
-      [ ONLY OWNER CAN CHANGE ]
-
+   * Change the commission address that validator rewards are sent to.
+   *      [ ONLY OWNER CAN CHANGE ]
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call
@@ -3889,9 +3797,8 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
   /**
    * Calls the changeValidatorRewardInfo(uint64,uint8,address,uint64[4],uint64,uint64)void ABI method.
    *
-  * Allow the additional rewards (gating entry, additional token rewards) information be changed at will.
-  [ ONLY OWNER CAN CHANGE ]
-
+   * Allow the additional rewards (gating entry, additional token rewards) information be changed at will.
+   * [ ONLY OWNER CAN CHANGE ]
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call
@@ -3902,12 +3809,11 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
   /**
    * Calls the addPool(pay,uint64,uint64)(uint64,uint64,uint64) ABI method.
    *
-  * Adds a new pool to a validator's pool set, returning the 'key' to reference the pool in the future for staking, etc.
-  The caller must pay the cost of the validators MBR increase as well as the MBR that will be needed for the pool itself.
-  
-  
-  [ ONLY OWNER OR MANAGER CAN call ]
-
+   * Adds a new pool to a validator's pool set, returning the 'key' to reference the pool in the future for staking, etc.
+   * The caller must pay the cost of the validators MBR increase as well as the MBR that will be needed for the pool itself.
+   *
+   *
+   * [ ONLY OWNER OR MANAGER CAN call ]
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call
@@ -3929,18 +3835,17 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
   /**
    * Calls the setTokenPayoutRatio(uint64)(uint64[24],uint64) ABI method.
    *
-  * setTokenPayoutRatio is called by Staking Pool # 1 (ONLY) to ask the validator (us) to calculate the ratios
-  of stake in the pools for subsequent token payouts (ie: 2 pools, '100' algo total staked, 60 in pool 1, and 40
-  in pool 2)  This is done so we have a stable snapshot of stake - taken once per epoch - only triggered by
-  pool 1 doing payout.  pools other than 1 doing payout call pool 1 to ask it do it first.
-  It would be 60/40% in the poolPctOfWhole values.  The token reward payouts then use these values instead of
-  their 'current' stake which changes as part of the payouts themselves (and people could be changing stake
-  during the epoch updates across pools)
-  
-  
-  Multiple pools will call us via pool 1 (pool2-pool1-validator, etc.) so don't assert on pool1 calling multiple
-  times in same epoch.  Just return.
-
+   * setTokenPayoutRatio is called by Staking Pool # 1 (ONLY) to ask the validator (us) to calculate the ratios
+   * of stake in the pools for subsequent token payouts (ie: 2 pools, '100' algo total staked, 60 in pool 1, and 40
+   * in pool 2)  This is done so we have a stable snapshot of stake - taken once per epoch - only triggered by
+   * pool 1 doing payout.  pools other than 1 doing payout call pool 1 to ask it do it first.
+   * It would be 60/40% in the poolPctOfWhole values.  The token reward payouts then use these values instead of
+   * their 'current' stake which changes as part of the payouts themselves (and people could be changing stake
+   * during the epoch updates across pools)
+   *
+   *
+   * Multiple pools will call us via pool 1 (pool2-pool1-validator, etc.) so don't assert on pool1 calling multiple
+   * times in same epoch.  Just return.
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call
@@ -3951,10 +3856,9 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
   /**
    * Calls the stakeUpdatedViaRewards((uint64,uint64,uint64),uint64,uint64,uint64,uint64)void ABI method.
    *
-  * stakeUpdatedViaRewards is called by Staking pools to inform the validator (us) that a particular amount of total
-  stake has been added to the specified pool.  This is used to update the stats we have in our PoolInfo storage.
-  The calling App id is validated against our pool list as well.
-
+   * stakeUpdatedViaRewards is called by Staking pools to inform the validator (us) that a particular amount of total
+   * stake has been added to the specified pool.  This is used to update the stats we have in our PoolInfo storage.
+   * The calling App id is validated against our pool list as well.
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call
@@ -3965,11 +3869,10 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
   /**
    * Calls the stakeRemoved((uint64,uint64,uint64),address,uint64,uint64,bool)void ABI method.
    *
-  * stakeRemoved is called by Staking pools to inform the validator (us) that a particular amount of total stake has been removed
-  from the specified pool.  This is used to update the stats we have in our PoolInfo storage.
-  If any amount of rewardRemoved is specified, then that amount of reward is sent to the use
-  The calling App id is validated against our pool list as well.
-
+   * stakeRemoved is called by Staking pools to inform the validator (us) that a particular amount of total stake has been removed
+   * from the specified pool.  This is used to update the stats we have in our PoolInfo storage.
+   * If any amount of rewardRemoved is specified, then that amount of reward is sent to the use
+   * The calling App id is validated against our pool list as well.
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call
@@ -3980,10 +3883,9 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
   /**
    * Calls the findPoolForStaker(uint64,address,uint64)((uint64,uint64,uint64),bool,bool) ABI method.
    *
-  * Finds the pool for a staker based on the provided validator id, staker address, and amount to stake.
-  First checks the stakers 'already staked list' for the validator preferring those (adding if possible) then adds
-  to new pool if necessary.
-
+   * Finds the pool for a staker based on the provided validator id, staker address, and amount to stake.
+   * First checks the stakers 'already staked list' for the validator preferring those (adding if possible) then adds
+   * to new pool if necessary.
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call
@@ -3994,12 +3896,11 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
   /**
    * Calls the movePoolToNode(uint64,uint64,uint64)void ABI method.
    *
-  * Find the specified pool (in any node number) and move it to the specified node.
-  The pool account is forced offline if moved so prior node will still run for 320 rounds but
-  new key goes online on new node soon after (320 rounds after it goes online)
-  No-op if success, asserts if not found or can't move  (no space in target)
-  [ ONLY OWNER OR MANAGER CAN CHANGE ]
-
+   * Find the specified pool (in any node number) and move it to the specified node.
+   * The pool account is forced offline if moved so prior node will still run for 320 rounds but
+   * new key goes online on new node soon after (320 rounds after it goes online)
+   * No-op if success, asserts if not found or can't move  (no space in target)
+   * [ ONLY OWNER OR MANAGER CAN CHANGE ]
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call
@@ -4010,12 +3911,11 @@ export type ValidatorRegistryComposer<TReturns extends [...any[]] = []> = {
   /**
    * Calls the emptyTokenRewards(uint64,address)uint64 ABI method.
    *
-  * Sends the reward tokens held in pool 1 to specified receiver.
-  This is intended to be used by the owner when they want to get reward tokens 'back' which they sent to
-  the first pool (likely because validator is sunsetting.  Any tokens currently 'reserved' for stakers to claim will
-  NOT be sent as they must be held back for stakers to later claim.
-  [ ONLY OWNER CAN CALL]
-
+   * Sends the reward tokens held in pool 1 to specified receiver.
+   * This is intended to be used by the owner when they want to get reward tokens 'back' which they sent to
+   * the first pool (likely because validator is sunsetting.  Any tokens currently 'reserved' for stakers to claim will
+   * NOT be sent as they must be held back for stakers to later claim.
+   * [ ONLY OWNER CAN CALL]
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call

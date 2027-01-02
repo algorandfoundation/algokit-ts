@@ -1,72 +1,82 @@
-import { camelCase, pascalCase } from 'change-case'
 import { GeneratorOptions } from '../client/generator-context'
+import {
+  getUniqueNames,
+  isValidIdentifier,
+  toCamelCaseIdentifier,
+  toPreservedTypeIdentifier,
+  toPreservedVariableIdentifier,
+  toSafePascalCaseTypeIdentifier,
+  toSafeVariableIdentifier,
+} from './identifier-naming'
+import { bracketPropertyKey, PROTO, PROTO_DECLARATION, toLiteral, toSingleQuotedLiteral } from './source-escaping'
 
-const replaceInvalidWithUnderscore = (value: string) => value.replace(/[^a-z0-9_$]+/gi, '_')
+/** Renders an exact property or method name for use in generated types and objects */
+export const renderPropertyIdentifier = (name: string) => {
+  // Object literal properties named __proto__ set the prototype even when quoted, so a computed key is required
+  if (name === PROTO) return PROTO_DECLARATION
+  return isValidIdentifier(name) ? name : toLiteral(name)
+}
 
-const escapeQuotes = (value: string) => value.replace(/['"]/g, (val) => `\\${val}`)
+const GRAMMAR_SPECIAL_METHOD_NAMES: ReadonlySet<string> = new Set([PROTO, 'constructor', 'new', 'prototype'])
 
-const removeEnclosingQuotes = (value: string) => value.replace(/^"|"$/g, '')
+/**
+ * Renders an exact method name for use in declarations. Grammar-special names are emitted as computed keys so
+ * they remain ordinary methods rather than constructors, construct signatures or prototype setters.
+ */
+export const renderMethodIdentifier = (name: string) => {
+  if (GRAMMAR_SPECIAL_METHOD_NAMES.has(name)) return bracketPropertyKey(name)
+  return renderPropertyIdentifier(name)
+}
+
+/** Converts a list of raw property names to unique exact property names */
+export const getUniquePropertyNames = (names: string[], sanitizer: Sanitizer) =>
+  getUniqueNames(names, (name) => sanitizer.makeSafePropertyIdentifier(name))
+
+/** Converts a list of raw struct names to unique sanitized type names */
+export const getUniqueTypeNames = (names: string[], sanitizer: Sanitizer) =>
+  getUniqueNames(names, (name) => sanitizer.makeSafeTypeIdentifier(name))
+
+/** Converts a list of raw method names to unique exact method names */
+export const getUniqueMethodNames = (names: string[], sanitizer: Sanitizer) =>
+  getUniqueNames(names, (name) => sanitizer.makeSafeMethodIdentifier(name))
+
+/** Converts a list of raw argument names to unique sanitized variable names */
+export const getUniqueVariableNames = (names: string[], sanitizer: Sanitizer) =>
+  getUniqueNames(names, (name) => sanitizer.makeSafeVariableIdentifier(name))
 
 export interface Sanitizer {
-  makeSafeTypeIdentifier(value: string): string
+  makeSafeTypeIdentifier(value: string, options?: { allowEmpty?: boolean }): string
+  /** Returns the exact method name to declare; render it with `renderMethodIdentifier` and access it via `getSafeMemberAccessor` */
   makeSafeMethodIdentifier(value: string): string
   makeSafeVariableIdentifier(value: string): string
+  /** Returns the exact property name to declare; render it with `renderPropertyIdentifier` and access it via `getSafeMemberAccessor` */
   makeSafePropertyIdentifier(value: string): string
+  /** Returns a complete string literal, including the enclosing quotes */
   makeSafeStringTypeLiteral(value: string): string
+  /** Returns an accessor for the property with exactly the given name */
   getSafeMemberAccessor(value: string): string
-  isSafeVariableIdentifier(value: string): boolean
 }
 
-const defaultSanitiser: Sanitizer = {
-  makeSafePropertyIdentifier(value: string) {
-    const options = value.startsWith('_') ? { prefixCharacters: '_' } : {}
-    return camelCase(replaceInvalidWithUnderscore(value), options)
-  },
-  makeSafeTypeIdentifier(value: string) {
-    const options = value.startsWith('_') ? { prefixCharacters: '_' } : {}
-    return pascalCase(replaceInvalidWithUnderscore(value), options)
-  },
-  makeSafeMethodIdentifier(value: string) {
-    const options = value.startsWith('_') ? { prefixCharacters: '_' } : {}
-    return camelCase(replaceInvalidWithUnderscore(value), options)
-  },
-  isSafeVariableIdentifier(value: string) {
-    return /^[a-z$_][a-z0-9_$]*$/i.test(value)
-  },
-  makeSafeVariableIdentifier(value: string) {
-    const options = value.startsWith('_') ? { prefixCharacters: '_' } : {}
-    return camelCase(replaceInvalidWithUnderscore(value), options)
-  },
-  makeSafeStringTypeLiteral(value: string): string {
-    return escapeQuotes(value)
-  },
-  getSafeMemberAccessor(value: string): string {
-    return this.isSafeVariableIdentifier(value) ? `.${value}` : `['${this.makeSafeStringTypeLiteral(value)}']`
-  },
+const sharedSanitizer: Pick<Sanitizer, 'makeSafeStringTypeLiteral' | 'getSafeMemberAccessor'> = {
+  makeSafeStringTypeLiteral: toSingleQuotedLiteral,
+  getSafeMemberAccessor: (value: string) =>
+    isValidIdentifier(value) && !(value in Object.prototype) ? `.${value}` : bracketPropertyKey(value),
 }
 
-const preservingSanitiser: Sanitizer = {
-  isSafeVariableIdentifier(value: string): boolean {
-    return /^[a-z$_][a-z0-9_$]*$/i.test(value)
-  },
-  makeSafeMethodIdentifier(value: string): string {
-    return this.isSafeVariableIdentifier(value) ? value : `"${this.makeSafeStringTypeLiteral(value)}"`
-  },
-  makeSafePropertyIdentifier(value: string): string {
-    return this.isSafeVariableIdentifier(value) ? value : `"${this.makeSafeStringTypeLiteral(value)}"`
-  },
-  makeSafeTypeIdentifier(value: string): string {
-    return replaceInvalidWithUnderscore(value)
-  },
-  makeSafeVariableIdentifier(value: string): string {
-    return replaceInvalidWithUnderscore(value)
-  },
-  makeSafeStringTypeLiteral(value: string): string {
-    return escapeQuotes(value)
-  },
-  getSafeMemberAccessor(value: string): string {
-    return this.isSafeVariableIdentifier(value) ? `.${value}` : `['${removeEnclosingQuotes(value)}']`
-  },
+const defaultSanitizer: Sanitizer = {
+  ...sharedSanitizer,
+  makeSafePropertyIdentifier: toCamelCaseIdentifier,
+  makeSafeTypeIdentifier: toSafePascalCaseTypeIdentifier,
+  makeSafeMethodIdentifier: toCamelCaseIdentifier,
+  makeSafeVariableIdentifier: toSafeVariableIdentifier,
 }
 
-export const getSanitizer = (options: GeneratorOptions) => (options.preserveNames ? preservingSanitiser : defaultSanitiser)
+const preservingSanitizer: Sanitizer = {
+  ...sharedSanitizer,
+  makeSafeMethodIdentifier: (value) => value,
+  makeSafePropertyIdentifier: (value) => value,
+  makeSafeTypeIdentifier: toPreservedTypeIdentifier,
+  makeSafeVariableIdentifier: toPreservedVariableIdentifier,
+}
+
+export const getSanitizer = (options: GeneratorOptions) => (options.preserveNames ? preservingSanitizer : defaultSanitizer)

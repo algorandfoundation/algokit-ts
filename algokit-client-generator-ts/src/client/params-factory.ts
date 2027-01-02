@@ -5,16 +5,18 @@ import { getCreateOnCompleteOptions } from './deploy-types'
 import { Sanitizer } from '../util/sanitization'
 import { Method } from '@algorandfoundation/algokit-utils/types/app-arc56'
 import { ABIMethod } from 'algosdk'
+import { getMethodArgPropertyNames, getMethodNames } from './helpers/method-metadata'
 
 export function* paramsFactory(ctx: GeneratorContext): DocumentParts {
+  const asObject = usesObjectParamsFactory(ctx)
   yield* jsDoc(`Exposes methods for constructing \`AppClient\` params objects for ABI calls to the ${ctx.name} smart contract`)
-  yield `export abstract class ${ctx.name}ParamsFactory {`
+  yield `${asObject ? `export const ${ctx.name}ParamsFactory = {` : `export abstract class ${ctx.name}ParamsFactory {`}`
   yield IncIndent
 
-  yield* opMethods(ctx)
+  yield* opMethods(ctx, asObject)
 
   for (const method of ctx.app.methods) {
-    yield* callFactoryMethod(ctx, method)
+    yield* callFactoryMethod(ctx, method, asObject)
   }
 
   yield DecIndent
@@ -22,46 +24,71 @@ export function* paramsFactory(ctx: GeneratorContext): DocumentParts {
   yield '}'
 }
 
-function* opMethods(ctx: GeneratorContext): DocumentParts {
+/** A class cannot declare a static method named `prototype`, so fall back to an object with the same API */
+const usesObjectParamsFactory = (ctx: GeneratorContext) =>
+  Object.entries(ctx.methodSignatureToSanitizedMethodName).some(
+    ([signature, name]) => ctx.callConfig.callMethods.includes(signature) && name === 'prototype',
+  )
+
+function* opMethods(ctx: GeneratorContext, asObject: boolean): DocumentParts {
   const { app, callConfig } = ctx
 
   if (ctx.mode === 'full') {
-    yield* operationMethod(
-      ctx,
-      `Constructs create ABI call params for the ${app.name} smart contract`,
-      callConfig.createMethods,
-      'create',
-      true,
-    )
-    yield* operationMethod(
-      ctx,
-      `Constructs update ABI call params for the ${app.name} smart contract`,
-      callConfig.updateMethods,
-      'update',
-      true,
-    )
-    yield* operationMethod(ctx, `Constructs delete ABI call params for the ${app.name} smart contract`, callConfig.deleteMethods, 'delete')
+    yield* operationMethod(ctx, {
+      description: `Constructs create ABI call params for the ${app.name} smart contract`,
+      methods: callConfig.createMethods,
+      verb: 'create',
+      includeCompilation: true,
+      asObject,
+    })
+    yield* operationMethod(ctx, {
+      description: `Constructs update ABI call params for the ${app.name} smart contract`,
+      methods: callConfig.updateMethods,
+      verb: 'update',
+      includeCompilation: true,
+      asObject,
+    })
+    yield* operationMethod(ctx, {
+      description: `Constructs delete ABI call params for the ${app.name} smart contract`,
+      methods: callConfig.deleteMethods,
+      verb: 'delete',
+      asObject,
+    })
   }
-  yield* operationMethod(ctx, `Constructs opt-in ABI call params for the ${app.name} smart contract`, callConfig.optInMethods, 'optIn')
-  yield* operationMethod(
-    ctx,
-    `Constructs close out ABI call params for the ${app.name} smart contract`,
-    callConfig.closeOutMethods,
-    'closeOut',
-  )
+  yield* operationMethod(ctx, {
+    description: `Constructs opt-in ABI call params for the ${app.name} smart contract`,
+    methods: callConfig.optInMethods,
+    verb: 'optIn',
+    asObject,
+  })
+  yield* operationMethod(ctx, {
+    description: `Constructs close out ABI call params for the ${app.name} smart contract`,
+    methods: callConfig.closeOutMethods,
+    verb: 'closeOut',
+    asObject,
+  })
 }
 
 function* operationMethod(
   ctx: GeneratorContext,
-  description: string,
-  methods: MethodList,
-  verb: 'create' | 'update' | 'optIn' | 'closeOut' | 'delete',
-  includeCompilation?: boolean,
+  {
+    description,
+    methods,
+    verb,
+    includeCompilation = false,
+    asObject,
+  }: {
+    description: string
+    methods: MethodList
+    verb: 'create' | 'update' | 'optIn' | 'closeOut' | 'delete'
+    includeCompilation?: boolean
+    asObject: boolean
+  },
 ): DocumentParts {
-  const { app, methodSignatureToUniqueName, sanitizer, name } = ctx
+  const { app, methodSignatureToRawUniqueName, sanitizer, name } = ctx
   if (methods.length > 0 && methods.some((m) => m !== BARE_CALL)) {
     yield* jsDoc(`Gets available ${verb} ABI call param factories`)
-    yield `static get ${verb}() {`
+    yield `${asObject ? '' : 'static '}get ${verb}() {`
     yield IncIndent
     yield `return {`
     yield IncIndent
@@ -75,14 +102,12 @@ function* operationMethod(
       for (const methodSig of methods) {
         if (methodSig === BARE_CALL) continue
 
-        const uniqueName = methodSignatureToUniqueName[methodSig]
-        if (uniqueName !== methodSig) {
-          yield `case '${sanitizer.makeSafeStringTypeLiteral(uniqueName)}':`
+        const rawName = methodSignatureToRawUniqueName[methodSig]
+        if (rawName !== methodSig) {
+          yield `case ${sanitizer.makeSafeStringTypeLiteral(rawName)}:`
         }
-        yield `case '${sanitizer.makeSafeStringTypeLiteral(methodSig)}':`
-        yield* indent(
-          `return ${ctx.name}ParamsFactory.${verb}${sanitizer.getSafeMemberAccessor(sanitizer.makeSafeMethodIdentifier(uniqueName))}(params)`,
-        )
+        yield `case ${sanitizer.makeSafeStringTypeLiteral(methodSig)}:`
+        yield* indent(`return ${ctx.name}ParamsFactory.${verb}${getMethodNames(ctx, methodSig).accessor}(params)`)
       }
       yield DecIndentAndCloseBlock
 
@@ -97,7 +122,6 @@ function* operationMethod(
       const onComplete = verb === 'create' ? getCreateOnCompleteOptions(methodSig, app) : undefined
       if (methodSig !== BARE_CALL) {
         const method = app.methods.find((m) => new ABIMethod(m).getSignature() === methodSig)!
-        const uniqueName = methodSignatureToUniqueName[methodSig]
         yield* jsDoc({
           description: `${description} using the ${methodSig} ABI method`,
           params: {
@@ -106,9 +130,9 @@ function* operationMethod(
           returns: 'An `AppClientMethodCallParams` object for the call',
         })
         yield* factoryMethod({
-          isNested: true,
+          staticMethod: false,
           sanitizer,
-          name: sanitizer.makeSafeMethodIdentifier(uniqueName),
+          name: getMethodNames(ctx, methodSig).declarationName,
           signature: methodSig,
           args: method.args,
           additionalParamTypes: `${includeCompilation ? ' & AppClientCompilationParams' : ''}${
@@ -119,12 +143,19 @@ function* operationMethod(
       }
     }
     yield DecIndentAndCloseBlock
-    yield DecIndentAndCloseBlock
-    yield NewLine
+    if (asObject) {
+      yield DecIndent
+      yield '},'
+      yield NewLine
+    } else {
+      yield DecIndentAndCloseBlock
+      yield NewLine
+    }
   }
 }
 
-function* callFactoryMethod({ methodSignatureToUniqueName, callConfig, sanitizer, name }: GeneratorContext, method: Method) {
+function* callFactoryMethod(ctx: GeneratorContext, method: Method, asObject: boolean) {
+  const { callConfig, sanitizer, name } = ctx
   const methodSignature = new ABIMethod(method).getSignature()
   if (!callConfig.callMethods.includes(methodSignature)) return
 
@@ -137,9 +168,9 @@ function* callFactoryMethod({ methodSignatureToUniqueName, callConfig, sanitizer
     returns: 'An `AppClientMethodCallParams` object for the call',
   })
   yield* factoryMethod({
-    isNested: false,
+    staticMethod: !asObject,
     sanitizer,
-    name: sanitizer.makeSafeMethodIdentifier(methodSignatureToUniqueName[methodSignature]),
+    name: getMethodNames(ctx, methodSignature).declarationName,
     signature: methodSignature,
     args: method.args,
     additionalParamTypes: ' & CallOnComplete',
@@ -148,7 +179,7 @@ function* callFactoryMethod({ methodSignatureToUniqueName, callConfig, sanitizer
 }
 
 function* factoryMethod(m: {
-  isNested: boolean
+  staticMethod: boolean
   name?: string
   signature: string
   args: Array<{ name?: string }>
@@ -156,19 +187,20 @@ function* factoryMethod(m: {
   sanitizer: Sanitizer
   contractName: string
 }) {
-  const { isNested, name, signature, args, additionalParamTypes, sanitizer, contractName } = m
+  const { staticMethod, name, signature, args, additionalParamTypes, sanitizer, contractName } = m
   const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(signature)
-  yield `${isNested ? '' : 'static '}${name}(params: CallParams<${contractName}Args['obj']['${methodSigSafe}'] | ${contractName}Args['tuple']['${methodSigSafe}']>${additionalParamTypes}): AppClientMethodCallParams${additionalParamTypes} {`
+  const argPropertyNames = getMethodArgPropertyNames(args, sanitizer)
+  yield `${staticMethod ? 'static ' : ''}${name}(params: CallParams<${contractName}Args['obj'][${methodSigSafe}] | ${contractName}Args['tuple'][${methodSigSafe}]>${additionalParamTypes}): AppClientMethodCallParams${additionalParamTypes} {`
   yield IncIndent
   yield `return {`
   yield IncIndent
   yield '...params,'
-  yield `method: '${methodSigSafe}' as const,`
+  yield `method: ${methodSigSafe} as const,`
   yield `args: Array.isArray(params.args) ? params.args : [${args
-    .map((a, i) => `params.args${sanitizer.getSafeMemberAccessor(sanitizer.makeSafePropertyIdentifier(a.name ?? `arg${i + 1}`))}`)
+    .map((_, i) => `params.args${sanitizer.getSafeMemberAccessor(argPropertyNames[i])}`)
     .join(', ')}],`
   yield DecIndent
   yield '}'
   yield DecIndent
-  yield `}${isNested ? ',' : ''}`
+  yield `}${staticMethod ? '' : ','}`
 }

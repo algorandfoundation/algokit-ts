@@ -13,7 +13,6 @@ import {
   ABIUintType,
   abiTypeIsTransaction,
 } from 'algosdk'
-import { Sanitizer } from '../../util/sanitization'
 
 const bigIntOrNumberType = 'bigint | number'
 const bytesOrStringType = 'Uint8Array | string'
@@ -21,9 +20,9 @@ const bytesOrStringType = 'Uint8Array | string'
 export function getEquivalentType(
   abiTypeStr: string,
   ioType: 'input' | 'output',
-  ctx: { app: Arc56Contract; sanitizer: Sanitizer },
+  ctx: { app: Arc56Contract; structNameToSafeName: Record<string, string> },
 ): string {
-  const { app, sanitizer } = ctx
+  const { app, structNameToSafeName } = ctx
   if (abiTypeStr == 'void') {
     return 'void'
   }
@@ -46,7 +45,7 @@ export function getEquivalentType(
     return 'bigint'
   }
   if (Object.keys(app.structs).includes(abiTypeStr)) {
-    return sanitizer.makeSafeTypeIdentifier(abiTypeStr)
+    return structNameToSafeName[abiTypeStr]
   }
 
   const abiType = ABIType.from(abiTypeStr)

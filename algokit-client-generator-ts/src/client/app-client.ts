@@ -7,6 +7,10 @@ import { ABIMethod } from 'algosdk'
 import { Method } from '@algorandfoundation/algokit-utils/types/app-arc56'
 import { getEquivalentType } from './helpers/get-equivalent-type'
 import { containsNonVoidMethod } from './helpers/contains-non-void-method'
+import { renderPropertyIdentifier } from '../util/sanitization'
+import { toLiteral } from '../util/source-escaping'
+import { getStateNames } from './helpers/state-names'
+import { getMethodNames } from './helpers/method-metadata'
 
 export function* appClient(ctx: GeneratorContext): DocumentParts {
   const { app, name } = ctx
@@ -209,7 +213,7 @@ function* bareMethodCall({
 }
 
 function* abiMethodCall({
-  generator: { app, methodSignatureToUniqueName, name, sanitizer },
+  generator,
   method,
   description,
   verb,
@@ -225,8 +229,8 @@ function* abiMethodCall({
   includeCompilation?: boolean
   readonly?: boolean
 }) {
+  const { app, name, sanitizer } = generator
   const methodSig = new ABIMethod(method).getSignature()
-  const uniqueName = methodSignatureToUniqueName[methodSig]
   const onComplete =
     verb === 'create'
       ? getCreateOnCompleteOptions(methodSig, app)
@@ -248,10 +252,9 @@ function* abiMethodCall({
     },
     returns: `The ${verb} ${type === 'params' ? 'params' : type === 'createTransaction' ? 'transaction' : 'result'}${method?.returns?.desc ? `: ${method.returns.desc}` : ''}`,
   })
-  const methodName = sanitizer.makeSafeMethodIdentifier(uniqueName)
-  const methodNameAccessor = sanitizer.getSafeMemberAccessor(methodName)
+  const { declarationName: methodName, accessor: methodNameAccessor } = getMethodNames(generator, methodSig)
   const methodSigSafe = sanitizer.makeSafeStringTypeLiteral(methodSig)
-  yield `${!readonly ? `${methodName}: ` : ''}${type === 'send' ? 'async ' : ''}${readonly ? `${methodName}` : ''}(params: CallParams<${name}Args['obj']['${methodSigSafe}'] | ${name}Args['tuple']['${methodSigSafe}']>${
+  yield `${!readonly ? `${methodName}: ` : ''}${type === 'send' ? 'async ' : ''}${readonly ? `${methodName}` : ''}(params: CallParams<${name}Args['obj'][${methodSigSafe}] | ${name}Args['tuple'][${methodSigSafe}]>${
     includeCompilation ? ' &' + ' AppClientCompilationParams' : ''
   }${
     verb === 'create' ? ' & CreateSchema' : ''
@@ -260,8 +263,8 @@ function* abiMethodCall({
     yield* indent(
       `const result = await this.appClient.${type}.${verb}(${name}ParamsFactory${verb !== 'call' ? `.${verb}` : ''}${methodNameAccessor}(params))`,
       readonly
-        ? `return result.return as unknown as ${name}Returns['${methodSigSafe}']`
-        : `return {...result, return: result.return as unknown as (undefined | ${name}Returns['${methodSigSafe}'])}`,
+        ? `return result.return as unknown as ${name}Returns[${methodSigSafe}]`
+        : `return {...result, return: result.return as unknown as (undefined | ${name}Returns[${methodSigSafe}])}`,
     )
   } else {
     yield* indent(
@@ -373,7 +376,8 @@ function* noopMethods(generator: GeneratorContext, type: 'params' | 'createTrans
   }
 }
 
-function* getStateMethods({ app, sanitizer }: GeneratorContext): DocumentParts {
+function* getStateMethods(ctx: GeneratorContext): DocumentParts {
+  const { app, sanitizer } = ctx
   if (Object.keys(app.state).length === 0) return
 
   yield* jsDoc(`Methods to access state for the current ${app.name} app`)
@@ -386,6 +390,7 @@ function* getStateMethods({ app, sanitizer }: GeneratorContext): DocumentParts {
     const hasKeys = Object.keys(app.state.keys[storageType]).length > 0
     const hasMaps = Object.keys(app.state.maps[storageType]).length > 0
     if (!hasKeys && !hasMaps) continue
+    const stateNames = getStateNames(sanitizer, app.state.keys[storageType], app.state.maps[storageType])
 
     yield* jsDoc(`Methods to access ${storageType} state for the current ${app.name} app`)
     yield `${storageType}${storageType === 'local' ? ': (address: string | Address) => {' : ': {'}`
@@ -402,31 +407,31 @@ function* getStateMethods({ app, sanitizer }: GeneratorContext): DocumentParts {
       `const result = await this.appClient.state.${storageType}${storageType === 'local' ? '(encodedAddress)' : ''}.getAll()`,
       `return {`,
       ...Object.keys(app.state.keys[storageType]).map((n) => {
-        return `  ${sanitizer.makeSafePropertyIdentifier(n)}: ${app.state.keys[storageType][n].valueType === 'AVMBytes' ? `new BinaryStateValue(result${sanitizer.getSafeMemberAccessor(n)})` : `result${sanitizer.getSafeMemberAccessor(n)}`},`
+        return `  ${renderPropertyIdentifier(stateNames.keys[n])}: ${app.state.keys[storageType][n].valueType === 'AVMBytes' ? `new BinaryStateValue(result${sanitizer.getSafeMemberAccessor(n)})` : `result${sanitizer.getSafeMemberAccessor(n)}`},`
       }),
       `}`,
     )
     yield `},`
 
     for (const n of Object.keys(app.state.keys[storageType])) {
-      const name = sanitizer.makeSafePropertyIdentifier(n)
+      const name = renderPropertyIdentifier(stateNames.keys[n])
       const k = app.state.keys[storageType][n]
       yield* jsDoc(`Get the current value of the ${n} key in ${storageType} state`)
-      yield `${name}: async (): Promise<${k.valueType === 'AVMBytes' ? 'BinaryState' : `${getEquivalentType(k.valueType, 'output', { app, sanitizer })} | undefined`}> => { return ${k.valueType === 'AVMBytes' ? 'new BinaryStateValue(' : ''}(await this.appClient.state.${storageType}${storageType === 'local' ? '(encodedAddress)' : ''}.getValue("${sanitizer.makeSafeStringTypeLiteral(n)}"))${k.valueType === 'AVMBytes' ? ' as Uint8Array | undefined)' : ` as ${getEquivalentType(k.valueType, 'output', { app, sanitizer })} | undefined`} },`
+      yield `${name}: async (): Promise<${k.valueType === 'AVMBytes' ? 'BinaryState' : `${getEquivalentType(k.valueType, 'output', ctx)} | undefined`}> => { return ${k.valueType === 'AVMBytes' ? 'new BinaryStateValue(' : ''}(await this.appClient.state.${storageType}${storageType === 'local' ? '(encodedAddress)' : ''}.getValue(${toLiteral(n)}))${k.valueType === 'AVMBytes' ? ' as Uint8Array | undefined)' : ` as ${getEquivalentType(k.valueType, 'output', ctx)} | undefined`} },`
     }
 
     for (const n of Object.keys(app.state.maps[storageType])) {
-      const name = sanitizer.makeSafePropertyIdentifier(app.state.keys[storageType][n] ? `${n}Map` : n)
+      const name = renderPropertyIdentifier(stateNames.maps[n])
       const m = app.state.maps[storageType][n]
       yield* jsDoc(`Get values from the ${n} map in ${storageType} state`)
       yield `${name}: {`
       yield IncIndent
 
       yield* jsDoc(`Get all current values of the ${n} map in ${storageType} state`)
-      yield `getMap: async (): Promise<Map<${getEquivalentType(m.keyType, 'output', { app, sanitizer })}, ${getEquivalentType(m.valueType, 'output', { app, sanitizer })}>> => { return (await this.appClient.state.${storageType}${storageType === 'local' ? '(encodedAddress)' : ''}.getMap("${sanitizer.makeSafeStringTypeLiteral(n)}")) as Map<${getEquivalentType(m.keyType, 'output', { app, sanitizer })}, ${getEquivalentType(m.valueType, 'output', { app, sanitizer })}> },`
+      yield `getMap: async (): Promise<Map<${getEquivalentType(m.keyType, 'output', ctx)}, ${getEquivalentType(m.valueType, 'output', ctx)}>> => { return (await this.appClient.state.${storageType}${storageType === 'local' ? '(encodedAddress)' : ''}.getMap(${toLiteral(n)})) as Map<${getEquivalentType(m.keyType, 'output', ctx)}, ${getEquivalentType(m.valueType, 'output', ctx)}> },`
 
       yield* jsDoc(`Get a current value of the ${n} map by key from ${storageType} state`)
-      yield `value: async (key: ${getEquivalentType(m.keyType, 'input', { app, sanitizer })}): Promise<${getEquivalentType(m.valueType, 'output', { app, sanitizer })} | undefined> => { return await this.appClient.state.${storageType}${storageType === 'local' ? '(encodedAddress)' : ''}.getMapValue("${sanitizer.makeSafeStringTypeLiteral(n)}", key) as ${getEquivalentType(m.valueType, 'output', { app, sanitizer })} | undefined },`
+      yield `value: async (key: ${getEquivalentType(m.keyType, 'input', ctx)}): Promise<${getEquivalentType(m.valueType, 'output', ctx)} | undefined> => { return await this.appClient.state.${storageType}${storageType === 'local' ? '(encodedAddress)' : ''}.getMapValue(${toLiteral(n)}, key) as ${getEquivalentType(m.valueType, 'output', ctx)} | undefined },`
 
       yield DecIndent
       yield `},`

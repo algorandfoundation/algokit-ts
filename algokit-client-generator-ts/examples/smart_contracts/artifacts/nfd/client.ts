@@ -189,9 +189,8 @@ export type NfdInstanceArgs = {
     }
     'registryAddingVerifiedAddress(string,string)bool': {
       /**
-      * - MUST START with u.cav. (!)
-      gets 'added' to 'set' in next arg - must be fixed-sized bytes
-
+       * - MUST START with u.cav. (!)
+       * gets 'added' to 'set' in next arg - must be fixed-sized bytes
        */
       fieldBeingVerified: string
       /**
@@ -209,9 +208,8 @@ export type NfdInstanceArgs = {
        */
       address: string
       /**
-      * the address to send reclaimed MBR (if any)
-      boolean - true if valid removed
-
+       * the address to send reclaimed MBR (if any)
+       *  boolean - true if valid removed
        */
       mbrRefundDest: string
     }
@@ -833,23 +831,22 @@ export abstract class NfdInstanceParamsFactory {
   /**
    * Constructs a no op call for the renew(pay)void ABI method
    *
-  * Renew adds more time to an existing NFDs expiration, or renews it if expired.
-  
-  
-  As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
-  to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
-  
-  
-  If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
-  Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
-  
-  
-  IF the NFD is expired:
-     x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
-     get it back as-is.
-     x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
-     'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
-
+   * Renew adds more time to an existing NFDs expiration, or renews it if expired.
+   *
+   *
+   * As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
+   * to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
+   *
+   *
+   * If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
+   * Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
+   *
+   *
+   * IF the NFD is expired:
+   *     x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
+   *     get it back as-is.
+   *     x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
+   *     'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
@@ -877,9 +874,8 @@ export abstract class NfdInstanceParamsFactory {
   /**
    * Constructs a no op call for the registryAddingVerifiedAddress(string,string)bool ABI method
    *
-  * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
-  verified field.
-
+   * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
+   * verified field.
    *
    * @param params Parameters for the call
    * @returns An `AppClientMethodCallParams` object for the call
@@ -1221,7 +1217,7 @@ export class NfdInstanceClient {
 
     /**
      * Makes a call to the NFDInstance smart contract using the `getFieldUpdateCost(byte[][])uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1243,7 +1239,7 @@ export class NfdInstanceClient {
 
     /**
      * Makes a call to the NFDInstance smart contract using the `readField(byte[])byte[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1305,7 +1301,7 @@ export class NfdInstanceClient {
 
     /**
      * Makes a call to the NFDInstance smart contract using the `isAddressInField(string,address)bool` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1317,7 +1313,7 @@ export class NfdInstanceClient {
 
     /**
      * Makes a call to the NFDInstance smart contract using the `getRenewPrice()uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1390,23 +1386,22 @@ export class NfdInstanceClient {
     /**
      * Makes a call to the NFDInstance smart contract using the `renew(pay)void` ABI method.
      *
-    * Renew adds more time to an existing NFDs expiration, or renews it if expired.
-    
-    
-    As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
-    to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
-    
-    
-    If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
-    Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
-    
-    
-    IF the NFD is expired:
-       x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
-       get it back as-is.
-       x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
-       'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
-
+     * Renew adds more time to an existing NFDs expiration, or renews it if expired.
+     *
+     *
+     * As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
+     * to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
+     *
+     *
+     * If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
+     * Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
+     *
+     *
+     * IF the NFD is expired:
+     *     x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
+     *     get it back as-is.
+     *     x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
+     *     'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
      *
      * @param params The params for the smart contract call
      * @returns The call params
@@ -1428,9 +1423,8 @@ export class NfdInstanceClient {
     /**
      * Makes a call to the NFDInstance smart contract using the `registryAddingVerifiedAddress(string,string)bool` ABI method.
      *
-    * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
-    verified field.
-
+     * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
+     * verified field.
      *
      * @param params The params for the smart contract call
      * @returns The call params: true if added or already present, false otherwise
@@ -1525,7 +1519,7 @@ export class NfdInstanceClient {
 
     /**
      * Makes a call to the NFDInstance smart contract using the `getFieldUpdateCost(byte[][])uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1547,7 +1541,7 @@ export class NfdInstanceClient {
 
     /**
      * Makes a call to the NFDInstance smart contract using the `readField(byte[])byte[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1609,7 +1603,7 @@ export class NfdInstanceClient {
 
     /**
      * Makes a call to the NFDInstance smart contract using the `isAddressInField(string,address)bool` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1621,7 +1615,7 @@ export class NfdInstanceClient {
 
     /**
      * Makes a call to the NFDInstance smart contract using the `getRenewPrice()uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1694,23 +1688,22 @@ export class NfdInstanceClient {
     /**
      * Makes a call to the NFDInstance smart contract using the `renew(pay)void` ABI method.
      *
-    * Renew adds more time to an existing NFDs expiration, or renews it if expired.
-    
-    
-    As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
-    to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
-    
-    
-    If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
-    Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
-    
-    
-    IF the NFD is expired:
-       x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
-       get it back as-is.
-       x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
-       'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
-
+     * Renew adds more time to an existing NFDs expiration, or renews it if expired.
+     *
+     *
+     * As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
+     * to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
+     *
+     *
+     * If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
+     * Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
+     *
+     *
+     * IF the NFD is expired:
+     *     x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
+     *     get it back as-is.
+     *     x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
+     *     'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
      *
      * @param params The params for the smart contract call
      * @returns The call transaction
@@ -1732,9 +1725,8 @@ export class NfdInstanceClient {
     /**
      * Makes a call to the NFDInstance smart contract using the `registryAddingVerifiedAddress(string,string)bool` ABI method.
      *
-    * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
-    verified field.
-
+     * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
+     * verified field.
      *
      * @param params The params for the smart contract call
      * @returns The call transaction: true if added or already present, false otherwise
@@ -1834,7 +1826,7 @@ export class NfdInstanceClient {
 
     /**
      * Makes a call to the NFDInstance smart contract using the `getFieldUpdateCost(byte[][])uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1858,7 +1850,7 @@ export class NfdInstanceClient {
 
     /**
      * Makes a call to the NFDInstance smart contract using the `readField(byte[])byte[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1926,7 +1918,7 @@ export class NfdInstanceClient {
 
     /**
      * Makes a call to the NFDInstance smart contract using the `isAddressInField(string,address)bool` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -1939,7 +1931,7 @@ export class NfdInstanceClient {
 
     /**
      * Makes a call to the NFDInstance smart contract using the `getRenewPrice()uint64` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * @param params The params for the smart contract call
@@ -2019,23 +2011,22 @@ export class NfdInstanceClient {
     /**
      * Makes a call to the NFDInstance smart contract using the `renew(pay)void` ABI method.
      *
-    * Renew adds more time to an existing NFDs expiration, or renews it if expired.
-    
-    
-    As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
-    to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
-    
-    
-    If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
-    Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
-    
-    
-    IF the NFD is expired:
-       x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
-       get it back as-is.
-       x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
-       'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
-
+     * Renew adds more time to an existing NFDs expiration, or renews it if expired.
+     *
+     *
+     * As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
+     * to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
+     *
+     *
+     * If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
+     * Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
+     *
+     *
+     * IF the NFD is expired:
+     *     x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
+     *     get it back as-is.
+     *     x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
+     *     'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
      *
      * @param params The params for the smart contract call
      * @returns The call result
@@ -2059,9 +2050,8 @@ export class NfdInstanceClient {
     /**
      * Makes a call to the NFDInstance smart contract using the `registryAddingVerifiedAddress(string,string)bool` ABI method.
      *
-    * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
-    verified field.
-
+     * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
+     * verified field.
      *
      * @param params The params for the smart contract call
      * @returns The call result: true if added or already present, false otherwise
@@ -2098,7 +2088,7 @@ export class NfdInstanceClient {
 
   /**
    * Makes a readonly (simulated) call to the NFDInstance smart contract using the `getFieldUpdateCost(byte[][])uint64` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -2111,7 +2101,7 @@ export class NfdInstanceClient {
 
   /**
    * Makes a readonly (simulated) call to the NFDInstance smart contract using the `readField(byte[])byte[]` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -2124,7 +2114,7 @@ export class NfdInstanceClient {
 
   /**
    * Makes a readonly (simulated) call to the NFDInstance smart contract using the `isAddressInField(string,address)bool` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -2137,7 +2127,7 @@ export class NfdInstanceClient {
 
   /**
    * Makes a readonly (simulated) call to the NFDInstance smart contract using the `getRenewPrice()uint64` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * @param params The params for the smart contract call
@@ -2631,23 +2621,22 @@ export type NfdInstanceComposer<TReturns extends [...any[]] = []> = {
   /**
    * Calls the renew(pay)void ABI method.
    *
-  * Renew adds more time to an existing NFDs expiration, or renews it if expired.
-  
-  
-  As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
-  to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
-  
-  
-  If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
-  Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
-  
-  
-  IF the NFD is expired:
-     x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
-     get it back as-is.
-     x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
-     'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
-
+   * Renew adds more time to an existing NFDs expiration, or renews it if expired.
+   *
+   *
+   * As part of v2-v3 upgrade, the NFDs are converted from lifetime NFDs to renewal NFDs. The v2 contract is upgraded
+   * to v3, then renew is called on the (now v3) nfd to turn it into a renewal (note the if curExpiration === 0 check)
+   *
+   *
+   * If already renewal, then it extends the current expiration time by the time specified (minimum 1 yr) (365 / price paid * mint price)
+   * Expirations can never be more than NFD_MAX_EXPIRATION_DAYS days in the future.
+   *
+   *
+   * IF the NFD is expired:
+   *     x The current owner can take it back over at base price - and NFD metadata doesn't have to be cleared - they
+   *     get it back as-is.
+   *     x If not current owner, then the price goes from high of base price * 10,000 down to base price over 24 hrs where
+   *     'buyer' has to pay at least that price.  The NFD MUST ALREADY HAVE ITS METADATA CLEARED!
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call
@@ -2667,9 +2656,8 @@ export type NfdInstanceComposer<TReturns extends [...any[]] = []> = {
   /**
    * Calls the registryAddingVerifiedAddress(string,string)bool ABI method.
    *
-  * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
-  verified field.
-
+   * Approved call from registry instructing us to move the specified u.cav.xx field and add to the specified
+   * verified field.
    *
    * @param args The arguments for the contract call
    * @param params Any additional parameters for the call

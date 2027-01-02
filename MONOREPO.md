@@ -23,7 +23,7 @@ pnpm --filter ./algokit-utils-ts run test   # run a script in a single package
 
 Packages that depend on each other use the local copy via `workspace:*`: `algokit-client-generator-ts` uses `algokit-utils-ts`, and `algokit-subscriber-ts` uses both. These links point at each dependency's built `dist/` folder, so run `pnpm run build` after a fresh clone, and after changing a package, before type-checking or testing the packages that depend on it. The root `build` script builds the packages in dependency order.
 
-Workspace-wide settings (the dependency catalog, overrides, `minimumReleaseAge`, allowed build scripts, peer dependency rules and accepted audit findings) live in `pnpm-workspace.yaml`.
+Workspace-wide settings (the dependency catalog, overrides, `minimumReleaseAge`, `minimumReleaseAgeExclude`, allowed build scripts, peer dependency rules and accepted audit findings) live in `pnpm-workspace.yaml`.
 
 Dependency versions are defined once in the `catalog` in `pnpm-workspace.yaml`, and each `package.json` references them with `"<dep>": "catalog:"`. `catalogMode: strict` means you should add and update dependencies with pnpm rather than editing `package.json` by hand:
 
@@ -71,6 +71,9 @@ Fragment sections and the version bump each one triggers:
 | `Breaking Changes` | major |
 | `Features` | minor |
 | `Fixes` | patch |
+| `Tests` | none |
+
+Use `Tests` for changes that only touch tests. These entries appear in the changelog but not in the release notes, and don't trigger a release on their own: the fragment stays in `changelog.d/` until the package's next release.
 
 The release workflow (`.github/workflows/release.yml`) runs after CI passes. It releases the packages one at a time, in dependency order: utils, client-generator, then subscriber. Each package with pending fragments is released like this:
 
@@ -184,7 +187,7 @@ The projects previously used npm, each with its own `package-lock.json`. They ar
 Configuration that moved to the root:
 
 - **Lockfiles**: the per-package `package-lock.json` files and the docs sites' own `pnpm-lock.yaml` files were replaced by the root `pnpm-lock.yaml`.
-- **Release age**: the per-package `.npmrc` setting `min-release-age=7` became `minimumReleaseAge: 10080` (7 days, in minutes) in `pnpm-workspace.yaml`.
+- **Release age**: the per-package `.npmrc` setting `min-release-age=7` became `minimumReleaseAge: 10080` (7 days, in minutes) in `pnpm-workspace.yaml`. Security fixes newer than the release-age window can be listed in `minimumReleaseAgeExclude`; remove them from that list once the old versions are beyond the window.
 - **Overrides**: the npm `overrides` from each `package.json` were merged into `overrides` in `pnpm-workspace.yaml`. pnpm applies them to the whole workspace; where packages disagreed, the stricter range was kept.
 - **Install scripts**: pnpm only runs dependency install scripts that are explicitly allowed. `allowBuilds` in `pnpm-workspace.yaml` allows them for prisma, esbuild and sharp.
 - **Docs packages**: both docs sites were named `docs`. They are now `algokit-utils-docs` and `algokit-subscriber-docs`, marked private, and no longer pin their own `packageManager`.

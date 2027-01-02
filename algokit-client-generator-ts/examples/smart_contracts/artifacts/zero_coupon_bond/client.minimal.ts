@@ -1100,7 +1100,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get account's units current value and accrued interest
@@ -1114,7 +1114,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_payment_amount(address)(uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get the next payment amount
@@ -1248,7 +1248,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get D-ASA info
@@ -1262,7 +1262,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_account_info(address)(address,uint64,uint64,uint64,bool)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get account info
@@ -1276,7 +1276,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_time_events()uint64[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get D-ASA time events
@@ -1290,7 +1290,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_secondary_market_schedule()uint64[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get secondary market schedule
@@ -1304,7 +1304,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get D-ASA metadata
@@ -1358,7 +1358,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get account's units current value and accrued interest
@@ -1372,7 +1372,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_payment_amount(address)(uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get the next payment amount
@@ -1506,7 +1506,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get D-ASA info
@@ -1520,7 +1520,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_account_info(address)(address,uint64,uint64,uint64,bool)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get account info
@@ -1534,7 +1534,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_time_events()uint64[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get D-ASA time events
@@ -1548,7 +1548,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_secondary_market_schedule()uint64[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get secondary market schedule
@@ -1562,7 +1562,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get D-ASA metadata
@@ -1618,7 +1618,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get account's units current value and accrued interest
@@ -1633,7 +1633,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_payment_amount(address)(uint64,uint64)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get the next payment amount
@@ -1778,7 +1778,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get D-ASA info
@@ -1793,7 +1793,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_account_info(address)(address,uint64,uint64,uint64,bool)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get account info
@@ -1808,7 +1808,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_time_events()uint64[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get D-ASA time events
@@ -1823,7 +1823,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_secondary_market_schedule()uint64[]` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get secondary market schedule
@@ -1838,7 +1838,7 @@ export class ZeroCouponBondClient {
 
     /**
      * Makes a call to the ZeroCouponBond smart contract using the `get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)` ABI method.
-     * 
+     *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
      * Get D-ASA metadata
@@ -1865,7 +1865,7 @@ export class ZeroCouponBondClient {
 
   /**
    * Makes a readonly (simulated) call to the ZeroCouponBond smart contract using the `get_account_units_current_value(address,uint64)(uint64,uint64,(uint64,uint64))` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Get account's units current value and accrued interest
@@ -1880,7 +1880,7 @@ export class ZeroCouponBondClient {
 
   /**
    * Makes a readonly (simulated) call to the ZeroCouponBond smart contract using the `get_payment_amount(address)(uint64,uint64)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Get the next payment amount
@@ -1895,7 +1895,7 @@ export class ZeroCouponBondClient {
 
   /**
    * Makes a readonly (simulated) call to the ZeroCouponBond smart contract using the `get_asset_info()(uint64,uint64,uint64,uint64,uint8,uint16,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint8)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Get D-ASA info
@@ -1910,7 +1910,7 @@ export class ZeroCouponBondClient {
 
   /**
    * Makes a readonly (simulated) call to the ZeroCouponBond smart contract using the `get_account_info(address)(address,uint64,uint64,uint64,bool)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Get account info
@@ -1925,7 +1925,7 @@ export class ZeroCouponBondClient {
 
   /**
    * Makes a readonly (simulated) call to the ZeroCouponBond smart contract using the `get_time_events()uint64[]` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Get D-ASA time events
@@ -1940,7 +1940,7 @@ export class ZeroCouponBondClient {
 
   /**
    * Makes a readonly (simulated) call to the ZeroCouponBond smart contract using the `get_secondary_market_schedule()uint64[]` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Get secondary market schedule
@@ -1955,7 +1955,7 @@ export class ZeroCouponBondClient {
 
   /**
    * Makes a readonly (simulated) call to the ZeroCouponBond smart contract using the `get_asset_metadata()(uint8,uint8,uint8,uint8,uint8,uint8,byte[32],string)` ABI method.
-   * 
+   *
    * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
    *
    * Get D-ASA metadata

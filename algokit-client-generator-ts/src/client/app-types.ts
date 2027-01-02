@@ -1,42 +1,11 @@
 import { GeneratorContext } from './generator-context'
 import { DecIndent, DecIndentAndCloseBlock, DocumentParts, IncIndent, indent, inline, jsDoc, NewLine } from '../output/writer'
 import { getEquivalentType } from './helpers/get-equivalent-type'
-import algosdk, { ABIMethod } from 'algosdk'
-import { Arc56Contract, Method, StorageKey, StorageMap, StructField } from '@algorandfoundation/algokit-utils/types/app-arc56'
-import { Sanitizer } from '../util/sanitization'
-import { Expand } from '@algorandfoundation/algokit-utils/types/expand'
+import { StorageKey, StorageMap, StructField } from '@algorandfoundation/algokit-utils/types/app-arc56'
+import { renderPropertyIdentifier } from '../util/sanitization'
 import { containsNonVoidMethod } from './helpers/contains-non-void-method'
-
-function getMethodMetadata(method: Method, ctx: GeneratorContext) {
-  const { methodSignatureToUniqueName } = ctx
-  const methodSig = new ABIMethod(method).getSignature()
-  const uniqueName = methodSignatureToUniqueName[methodSig]
-
-  let hasAppCallArgToTheRight = false
-  const argsMeta = new Array<Expand<Omit<(typeof method.args)[0], 'name'> & { name: string; isOptional: boolean; tsType: string }>>()
-
-  for (let i = (method.args ?? []).length - 1; i >= 0; i--) {
-    const arg = method.args[i]
-
-    argsMeta.push({
-      ...arg,
-      name: arg.name ?? `arg${i + 1}`,
-      isOptional: !!arg.defaultValue || (hasAppCallArgToTheRight && algosdk.abiTypeIsTransaction(arg.type)),
-      tsType: getEquivalentType(arg.struct ?? arg.type, 'input', ctx),
-    })
-
-    if (
-      !hasAppCallArgToTheRight &&
-      algosdk.abiTypeIsTransaction(arg.type) &&
-      [algosdk.ABITransactionType.appl, algosdk.ABITransactionType.any].includes(arg.type)
-    ) {
-      hasAppCallArgToTheRight = true
-    }
-  }
-  argsMeta.reverse()
-
-  return { methodSig, uniqueName, argsMeta }
-}
+import { getStateNames } from './helpers/state-names'
+import { getMethodMetadata } from './helpers/method-metadata'
 
 export function* appTypes(ctx: GeneratorContext): DocumentParts {
   yield* structTypes(ctx)
@@ -53,15 +22,15 @@ export function* appTypes(ctx: GeneratorContext): DocumentParts {
   for (const method of app.methods) {
     const { methodSig, argsMeta } = getMethodMetadata(method, ctx)
     if (argsMeta.length) {
-      yield `'${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}': {`
+      yield `${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}: {`
       yield IncIndent
       for (const arg of argsMeta) {
         if (arg.desc) yield* jsDoc(arg.desc)
-        yield `${ctx.sanitizer.makeSafePropertyIdentifier(arg.name)}${arg.isOptional ? '?' : ''}: ${arg.tsType}`
+        yield `${renderPropertyIdentifier(arg.propertyName)}${arg.isOptional ? '?' : ''}: ${arg.tsType}`
       }
       yield DecIndentAndCloseBlock
     } else {
-      yield `'${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}': Record<string, never>`
+      yield `${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}: Record<string, never>`
     }
   }
   yield DecIndentAndCloseBlock
@@ -72,10 +41,8 @@ export function* appTypes(ctx: GeneratorContext): DocumentParts {
   for (const method of app.methods) {
     const { methodSig, argsMeta } = getMethodMetadata(method, ctx)
     yield* inline(
-      `'${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}': [`,
-      argsMeta
-        .map((arg) => `${ctx.sanitizer.makeSafeVariableIdentifier(arg.name)}: ${arg.tsType}${arg.isOptional ? ' | undefined' : ''}`)
-        .join(', '),
+      `${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}: [`,
+      argsMeta.map((arg) => `${arg.tupleName}: ${arg.tsType}${arg.isOptional ? ' | undefined' : ''}`).join(', '),
       ']',
     )
   }
@@ -90,7 +57,7 @@ export function* appTypes(ctx: GeneratorContext): DocumentParts {
   for (const method of app.methods) {
     const { methodSig } = getMethodMetadata(method, ctx)
     yield* inline(
-      `'${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}': ${getEquivalentType(method.returns.struct ?? method.returns.type ?? 'void', 'output', ctx)}`,
+      `${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}: ${getEquivalentType(method.returns.struct ?? method.returns.type ?? 'void', 'output', ctx)}`,
     )
   }
   yield DecIndentAndCloseBlock
@@ -107,14 +74,14 @@ export function* appTypes(ctx: GeneratorContext): DocumentParts {
   }
   yield IncIndent
   for (const method of app.methods) {
-    const { methodSig, uniqueName } = getMethodMetadata(method, ctx)
-    yield `& Record<'${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}'${methodSig !== uniqueName ? ` | '${ctx.sanitizer.makeSafeStringTypeLiteral(uniqueName)}'` : ''}, {`
+    const { methodSig, rawUniqueName } = getMethodMetadata(method, ctx)
+    yield `& Record<${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}${methodSig !== rawUniqueName ? ` | ${ctx.sanitizer.makeSafeStringTypeLiteral(rawUniqueName)}` : ''}, {`
     yield IncIndent
-    yield `argsObj: ${name}Args['obj']['${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}']`
-    yield `argsTuple: ${name}Args['tuple']['${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}']`
+    yield `argsObj: ${name}Args['obj'][${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}]`
+    yield `argsTuple: ${name}Args['tuple'][${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}]`
 
     if (method.returns.desc) yield* jsDoc(method.returns.desc)
-    yield `returns: ${name}Returns['${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}']`
+    yield `returns: ${name}Returns[${ctx.sanitizer.makeSafeStringTypeLiteral(methodSig)}]`
 
     yield DecIndent
     yield '}>'
@@ -199,11 +166,21 @@ export function* appTypes(ctx: GeneratorContext): DocumentParts {
   yield NewLine
 }
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-function getStructAsObject(struct: StructField[], ctx: GeneratorContext): Record<string, any> {
+type StructTypeDefinition = string | { [name: string]: StructTypeDefinition }
+
+function getStructAsObject(struct: StructField[], ctx: GeneratorContext): Record<string, StructTypeDefinition> {
   return Object.fromEntries(
     struct.map((s) => [s.name, typeof s.type === 'string' ? getEquivalentType(s.type, 'output', ctx) : getStructAsObject(s.type, ctx)]),
   )
+}
+
+function renderStructType(struct: Record<string, StructTypeDefinition>, indent = ''): string {
+  const fields = Object.entries(struct).map(([name, type]) => {
+    // Field names have already been sanitized, so only quote them if needed
+    const key = renderPropertyIdentifier(name)
+    return `${indent}  ${key}: ${typeof type === 'string' ? type : renderStructType(type, `${indent}  `)}`
+  })
+  return fields.length ? `{\n${fields.join(',\n')}\n${indent}}` : '{}'
 }
 
 function getStructAsTupleTypes(struct: StructField[], ctx: GeneratorContext): string {
@@ -224,27 +201,24 @@ function getStructAsTupleTypes(struct: StructField[], ctx: GeneratorContext): st
 }
 
 function* structTypes(ctx: GeneratorContext): DocumentParts {
-  const { app, sanitizer } = ctx
+  const { app, sanitizer, structNameToSafeName } = ctx
   if (Object.keys(app.structs).length === 0) return
 
   yield '// Type definitions for ARC-56 structs'
   yield NewLine
 
   for (const structName of Object.keys(app.structs)) {
+    const safeName = structNameToSafeName[structName]
     // Emit the struct type
 
-    yield `export type ${sanitizer.makeSafeTypeIdentifier(structName)} = ${JSON.stringify(getStructAsObject(app.structs[structName], ctx), null, 2).replace(/"/g, '')}`
+    yield `export type ${safeName} = ${renderStructType(getStructAsObject(app.structs[structName], ctx))}`
     yield NewLine
 
     // Emit method that converts ABI tuple to the struct object
     yield* jsDoc(`Converts the ABI tuple representation of a ${structName} to the struct representation`)
-    yield* inline(
-      `export function ${sanitizer.makeSafeTypeIdentifier(structName)}FromTuple(`,
-      `abiTuple: ${getStructAsTupleTypes(app.structs[structName], ctx)}`,
-      `) {`,
-    )
+    yield* inline(`export function ${safeName}FromTuple(`, `abiTuple: ${getStructAsTupleTypes(app.structs[structName], ctx)}`, `) {`)
     yield* indent(
-      `return getABIStructFromABITuple(abiTuple, APP_SPEC.structs${sanitizer.getSafeMemberAccessor(structName)}, APP_SPEC.structs) as ${sanitizer.makeSafeTypeIdentifier(structName)}`,
+      `return getABIStructFromABITuple(abiTuple, APP_SPEC.structs${sanitizer.getSafeMemberAccessor(structName)}, APP_SPEC.structs) as ${safeName}`,
     )
     yield '}'
     yield NewLine
@@ -261,7 +235,9 @@ function* templateVariableTypes(ctx: GeneratorContext): DocumentParts {
   yield IncIndent
 
   for (const name of Object.keys(ctx.app.templateVariables ?? {})) {
-    yield `${name}: ${getEquivalentType(ctx.app.templateVariables![name].type, 'output', ctx)},`
+    // Keep the exact name, as it must match the TMPL_ variable in the TEAL
+    const key = renderPropertyIdentifier(name)
+    yield `${key}: ${getEquivalentType(ctx.app.templateVariables![name].type, 'output', ctx)},`
   }
 
   yield DecIndentAndCloseBlock
@@ -269,8 +245,7 @@ function* templateVariableTypes(ctx: GeneratorContext): DocumentParts {
 }
 
 function* keysAndMaps(
-  app: Arc56Contract,
-  sanitizer: Sanitizer,
+  ctx: GeneratorContext,
   keys: {
     [name: string]: StorageKey
   },
@@ -278,6 +253,8 @@ function* keysAndMaps(
     [name: string]: StorageMap
   },
 ): DocumentParts {
+  const { sanitizer } = ctx
+  const stateNames = getStateNames(sanitizer, keys ?? {}, maps ?? {})
   if (keys && Object.keys(keys).length) {
     yield 'keys: {'
     yield IncIndent
@@ -286,9 +263,9 @@ function* keysAndMaps(
       if (prop.desc) {
         yield* jsDoc(prop.desc)
       }
-      const keySafe = sanitizer.makeSafePropertyIdentifier(name)
+      const keySafe = renderPropertyIdentifier(stateNames.keys[name])
 
-      yield `${keySafe}: ${prop.valueType === 'AVMBytes' ? 'BinaryState' : getEquivalentType(prop.valueType, 'output', { app, sanitizer })}`
+      yield `${keySafe}: ${prop.valueType === 'AVMBytes' ? 'BinaryState' : getEquivalentType(prop.valueType, 'output', ctx)}`
     }
     yield DecIndentAndCloseBlock
   } else {
@@ -303,9 +280,9 @@ function* keysAndMaps(
       if (prop.desc) {
         yield* jsDoc(prop.desc)
       }
-      const keySafe = sanitizer.makeSafePropertyIdentifier(name)
+      const keySafe = renderPropertyIdentifier(stateNames.maps[name])
 
-      yield `${keySafe}: Map<${getEquivalentType(prop.keyType, 'input', { app, sanitizer })}, ${getEquivalentType(prop.valueType, 'output', { app, sanitizer })}>`
+      yield `${keySafe}: Map<${getEquivalentType(prop.keyType, 'input', ctx)}, ${getEquivalentType(prop.valueType, 'output', ctx)}>`
     }
     yield DecIndentAndCloseBlock
   } else {
@@ -313,10 +290,8 @@ function* keysAndMaps(
   }
 }
 
-function* appState(
-  { app, sanitizer }: GeneratorContext,
-  stateFlags: { hasLocal: boolean; hasGlobal: boolean; hasBox: boolean },
-): DocumentParts {
+function* appState(ctx: GeneratorContext, stateFlags: { hasLocal: boolean; hasGlobal: boolean; hasBox: boolean }): DocumentParts {
+  const { app } = ctx
   const { hasBox, hasGlobal, hasLocal } = stateFlags
 
   if (hasLocal || hasGlobal || hasBox) {
@@ -326,19 +301,19 @@ function* appState(
     if (hasGlobal) {
       yield 'global: {'
       yield IncIndent
-      yield* keysAndMaps(app, sanitizer, app.state.keys.global, app.state.maps.global)
+      yield* keysAndMaps(ctx, app.state.keys.global, app.state.maps.global)
       yield DecIndentAndCloseBlock
     }
     if (hasLocal) {
       yield 'local: {'
       yield IncIndent
-      yield* keysAndMaps(app, sanitizer, app.state.keys.local, app.state.maps.local)
+      yield* keysAndMaps(ctx, app.state.keys.local, app.state.maps.local)
       yield DecIndentAndCloseBlock
     }
     if (hasBox) {
       yield 'box: {'
       yield IncIndent
-      yield* keysAndMaps(app, sanitizer, app.state.keys.box, app.state.maps.box)
+      yield* keysAndMaps(ctx, app.state.keys.box, app.state.maps.box)
       yield DecIndentAndCloseBlock
     }
     yield DecIndentAndCloseBlock

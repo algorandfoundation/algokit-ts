@@ -89,6 +89,7 @@ Any pull request that modifies a package's `src/` directory must include a chang
 | `Breaking Changes` | `major`      |
 | `Features`         | `minor`      |
 | `Fixes`            | `patch`      |
+| `Tests`            | `none`       |
 
 - **Beta releases**: Pushing to `main` automatically merges pending fragments into each package's `CHANGELOG.md` and publishes a beta version to npm under the `main` dist-tag.
 - **Stable releases**: Running the [Release workflow](./.github/workflows/release.yml) manually with *Stable release?* checked promotes pending beta versions to a stable release on npm under the `latest` dist-tag.
